@@ -1,12 +1,10 @@
-
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 public class Inventory : MonoBehaviour
 {
     public static Inventory instance;
-
+    [SerializeField] private List<ItemData> startingEquipment;
     public List<InventoryItem> equipment;
     public Dictionary<ItemData_Equipment, InventoryItem> equipmentDictionary;
 
@@ -45,11 +43,21 @@ public class Inventory : MonoBehaviour
         equipmentDictionary = new Dictionary<ItemData_Equipment, InventoryItem>();
         inventoryDictionary = new Dictionary<ItemData, InventoryItem>();
         stashDictionary = new Dictionary<ItemData, InventoryItem>();
-        
+
         inventoryItemSlots = inventorySlotParent.GetComponentsInChildren<UI_ItemSlot>();
         stashItemSlots = stashSlotParent.GetComponentsInChildren<UI_ItemSlot>();
         equipmentSlots = equipmentSlotParent.GetComponentsInChildren<UI_EquipmentSlot>();
         // Find all the component and add all of it into array. 
+
+        AddStartingEquipment();
+    }
+
+    private void AddStartingEquipment()
+    {
+        for (int i = 0; i < startingEquipment.Count; i++)
+        {
+            AddItem(startingEquipment[i]);
+        }
     }
 
     public void EquipItem(ItemData item)
@@ -235,4 +243,7 @@ public class Inventory : MonoBehaviour
         AddItem(itemToCraft);
         return true;
     }
+
+    public List<InventoryItem> GetEquipmentList() => equipment;
+    public List<InventoryItem> GetStashList() => stash;
 }

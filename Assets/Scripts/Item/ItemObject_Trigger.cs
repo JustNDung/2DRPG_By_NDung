@@ -7,6 +7,7 @@ public class ItemObject_Trigger : MonoBehaviour
     {
         if (other.TryGetComponent(out Player player))
         {
+            if (other.GetComponent<CharacterStats>().isDead) return;
             itemObject.PickupItem();
         }
     }

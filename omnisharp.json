@@ -1,0 +1,25 @@
+{
+  "RoslynExtensionsOptions": {
+    "enableAnalyzersSupport": true
+  },
+  "FormattingOptions": {
+    "enableEditorConfigSupport": true
+  },
+  "FileOptions": {
+    "systemExcludeSearchPatterns": [
+      "**/node_modules/**/*",
+      "**/bin/**/*",
+      "**/obj/**/*",
+      "**/Library/**/*",
+      "**/Temp/**/*"
+    ],
+    "excludeSearchPatterns": []
+  },
+  "RenameOptions": {
+    "renamedFileCodeCheckEnabled": true
+  },
+  "MsBuild": {
+    "enabled": true,
+    "loadProjectsOnDemand": true
+  }
+}
