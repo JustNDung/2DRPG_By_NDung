@@ -15,7 +15,7 @@ public class ItemDrop : MonoBehaviour
     /// Checks all items in possibleDrop and adds them to dropList if the dropChance is higher than a random number.
     /// Then, for the amount specified in amountOfItems, it randomly selects an item from dropList and drops it via DropItem.
     /// </summary>
-    public void GenerateDrop() {
+    public virtual void GenerateDrop() {
         dropList.Clear();
         
         foreach (var item in possibleDrop) {
