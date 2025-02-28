@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public enum EquipmentType
@@ -29,6 +30,9 @@ public class ItemData_Equipment : ItemData
     [Header("Magic stats")] public float fireDamage;
     public float iceDamage;
     public float lightDamage;
+
+    [Header("Craft requirements")]
+    public List<InventoryItem> craftingMaterials;
 
     public void AddModifiers()
     {

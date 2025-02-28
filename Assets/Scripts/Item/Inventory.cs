@@ -203,4 +203,38 @@ public class Inventory : MonoBehaviour
         
         UpdateUISlot();
     }
+
+    
+    /// <summary>
+    /// Check if the player can craft a certain item.
+    /// </summary>
+    /// <param name="itemToCraft">The item to craft.</param>
+    /// <param name="materials">The materials required to craft the item.</param>
+    /// <returns>True if the player can craft the item, false otherwise.</returns>
+    public bool CanCraft(ItemData_Equipment itemToCraft, List<InventoryItem> materials)
+    {
+        List<InventoryItem> materialsToRemove = new List<InventoryItem>();
+        for (int i = 0; i < materials.Count; i++)
+        {
+            if (stashDictionary.TryGetValue(materials[i].data, out InventoryItem value)) {
+                // Add this to used materials
+                if (value.stackSize < materials[i].stackSize) {
+                    return false;
+                } else {
+                    materialsToRemove.Add(value);
+                }
+            } else {
+                Debug.Log("Not enough material");
+                return false;
+            }
+        }
+        // Remove used materials
+        for (int i = 0; i < materialsToRemove.Count; i++) {
+            RemoveItem(materialsToRemove[i].data);
+        }
+
+        AddItem(itemToCraft);
+        Debug.Log("Crafted " + itemToCraft.itemName);
+        return true;
+    }
 }
