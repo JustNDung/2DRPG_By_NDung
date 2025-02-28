@@ -1908,6 +1908,7 @@ GameObject:
   - component: {fileID: 322639806}
   - component: {fileID: 322639802}
   - component: {fileID: 322639807}
+  - component: {fileID: 322639808}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -2139,6 +2140,24 @@ MonoBehaviour:
   evasionBoostWhenShocked: 20
   armorReductionWhenChilled: 0.8
   currentHp: 0
+--- !u!114 &322639808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 322639801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6d3d235fe208054d9573d7b998c1a28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  amountOfItems: 0
+  possibleDrop: []
+  itemData: {fileID: 0}
+  dropPrefab: {fileID: 342222071935648446, guid: 27d09520a16880748ab64a637786f02d, type: 3}
+  chanceToLoseItem: 99
+  chanceToLoseMaterial: 99
 --- !u!224 &377909138 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 716213236486213146, guid: 59a11fbabfa8c0a4685a8b75d7cc514e, type: 3}
@@ -5427,6 +5446,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a30e3d8b1a2220340b46d22fcbfafa4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  startingEquipment:
+  - {fileID: 11400000, guid: 120344c8bd163954f8956eb5f1d16f95, type: 2}
+  - {fileID: 11400000, guid: 120344c8bd163954f8956eb5f1d16f95, type: 2}
+  - {fileID: 11400000, guid: 9ce6471d3b0264d4180109987289798d, type: 2}
+  - {fileID: 11400000, guid: c34a08e9a844b8c4d85a91c70411acfd, type: 2}
+  - {fileID: 11400000, guid: 65fd820c7490e9045902c4df33427f95, type: 2}
+  - {fileID: 11400000, guid: d8905be6697ecd14bb1051b3ebf425c9, type: 2}
+  - {fileID: 11400000, guid: 120344c8bd163954f8956eb5f1d16f95, type: 2}
+  - {fileID: 11400000, guid: 9ce6471d3b0264d4180109987289798d, type: 2}
   equipment: []
   inventory: []
   stash: []
