@@ -17,6 +17,8 @@ public class PlayerAnimationTriggers : MonoBehaviour
             {
                 EnemyStats target = enemy.GetComponent<EnemyStats>();
                 player.characterStats.DoDamage(target);
+
+                Inventory.instance.GetEquipment(EquipmentType.Weapon).ExecuteItemEffect();
             }
         }
     }

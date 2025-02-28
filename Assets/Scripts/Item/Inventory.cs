@@ -60,6 +60,13 @@ public class Inventory : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Equip an item into the player's equipment.
+    /// </summary>
+    /// <param name="item">The item to be equipped.</param>
+    /// <remarks>
+    /// If the player already has an item equipped with the same type of the item to be equipped, it will be unequipped and placed into the inventory.
+    /// </remarks>
     public void EquipItem(ItemData item)
     {
         // Can not equip an equipment which is the same type as an equipment player has equipped.
@@ -132,7 +139,7 @@ public class Inventory : MonoBehaviour
                     equipmentSlots[i].UpdateSlot(_equipment.Value);
                 }
             }
-        }
+        } 
     }
 
     public void AddItem(ItemData itemData)
@@ -246,4 +253,18 @@ public class Inventory : MonoBehaviour
 
     public List<InventoryItem> GetEquipmentList() => equipment;
     public List<InventoryItem> GetStashList() => stash;
+
+    public ItemData_Equipment GetEquipment(EquipmentType equipmentType) {
+
+        ItemData_Equipment equipedItem = null;
+
+        foreach (KeyValuePair<ItemData_Equipment, InventoryItem> _equipment in equipmentDictionary)
+        {
+            if (_equipment.Key.equipmentType == equipmentType)
+            {
+                equipedItem = _equipment.Key;
+            }
+        }
+        return equipedItem;
+    }
 }

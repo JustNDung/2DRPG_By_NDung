@@ -5455,6 +5455,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d8905be6697ecd14bb1051b3ebf425c9, type: 2}
   - {fileID: 11400000, guid: 120344c8bd163954f8956eb5f1d16f95, type: 2}
   - {fileID: 11400000, guid: 9ce6471d3b0264d4180109987289798d, type: 2}
+  - {fileID: 11400000, guid: b0b9b5ffcd52e5c458944d590dbf058f, type: 2}
   equipment: []
   inventory: []
   stash: []

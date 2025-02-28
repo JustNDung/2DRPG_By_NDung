@@ -13,6 +13,8 @@ public class ItemData_Equipment : ItemData
 {
     public EquipmentType equipmentType;
 
+    public ItemEffect[] itemEffects;
+
     [Header("Major stats")] public float strength;
     public float agility;
     public float intelligence;
@@ -33,6 +35,12 @@ public class ItemData_Equipment : ItemData
 
     [Header("Craft requirements")]
     public List<InventoryItem> craftingMaterials;
+
+    public void ExecuteItemEffect() {
+        foreach (ItemEffect effect in itemEffects) {
+            effect.ExecuteEffect();
+        }
+    }
 
     public void AddModifiers()
     {
