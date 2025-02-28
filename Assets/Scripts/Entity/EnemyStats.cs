@@ -1,13 +1,11 @@
 
-using System.Security.Cryptography.X509Certificates;
 using UnityEngine;
 
 public class EnemyStats : CharacterStats
 {
     private Enemy enemy;
-
+    private ItemDrop itemDrop;
     [Header("Level details")] [SerializeField] private int level;
-
     [Range(0f, 1f)] [SerializeField] private float percentageModifier;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected override void Start()
@@ -16,6 +14,7 @@ public class EnemyStats : CharacterStats
 
         base.Start();
         enemy = GetComponent<Enemy>();
+        itemDrop = GetComponent<ItemDrop>();
     }
 
     private void ApplyLevelModifiers()
@@ -56,5 +55,6 @@ public class EnemyStats : CharacterStats
     {
         base.Die();
         enemy.Die();
+        itemDrop.DropItem();
     }
 }
