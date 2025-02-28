@@ -224,7 +224,6 @@ public class Inventory : MonoBehaviour
                     materialsToRemove.Add(value);
                 }
             } else {
-                Debug.Log("Not enough material");
                 return false;
             }
         }
@@ -234,7 +233,6 @@ public class Inventory : MonoBehaviour
         }
 
         AddItem(itemToCraft);
-        Debug.Log("Crafted " + itemToCraft.itemName);
         return true;
     }
 }
