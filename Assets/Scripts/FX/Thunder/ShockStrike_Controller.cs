@@ -25,7 +25,6 @@ public class ShockStrike_Controller : MonoBehaviour
         this.characterStats = characterStats;
         
     }
-
     private void Update()
     {
         if (!characterStats)
