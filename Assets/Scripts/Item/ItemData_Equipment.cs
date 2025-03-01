@@ -38,6 +38,7 @@ public class ItemData_Equipment : ItemData
 
     public void Effect(Transform enemyPosition) {
         foreach (ItemEffect effect in itemEffects) {
+            effect.Initialize();
             effect.ExecuteEffect(enemyPosition);
         }
     }
