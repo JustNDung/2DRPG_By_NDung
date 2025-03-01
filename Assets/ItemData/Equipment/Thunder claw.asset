@@ -18,7 +18,7 @@ MonoBehaviour:
   dropChance: 0
   equipmentType: 0
   itemEffects:
-  - {fileID: 11400000, guid: e18c631e832c12046bf70bc9673d7f50, type: 2}
+  - {fileID: 11400000, guid: 4fa2066e2df58a947b7030c7ac224761, type: 2}
   strength: 0
   agility: 0
   intelligence: 0
