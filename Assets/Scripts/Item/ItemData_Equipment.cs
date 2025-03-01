@@ -36,9 +36,9 @@ public class ItemData_Equipment : ItemData
     [Header("Craft requirements")]
     public List<InventoryItem> craftingMaterials;
 
-    public void ExecuteItemEffect() {
+    public void Effect(Transform enemyPosition) {
         foreach (ItemEffect effect in itemEffects) {
-            effect.ExecuteEffect();
+            effect.ExecuteEffect(enemyPosition);
         }
     }
 
