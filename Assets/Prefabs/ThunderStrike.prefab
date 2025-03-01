@@ -92,7 +92,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4194630812638033251}
   - component: {fileID: 525384978194504668}
-  - component: {fileID: 3112269344726458834}
+  - component: {fileID: 8074790382241193780}
   m_Layer: 0
   m_Name: Animator
   m_TagString: Untagged
@@ -170,7 +170,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!95 &3112269344726458834
+--- !u!95 &8074790382241193780
 Animator:
   serializedVersion: 7
   m_ObjectHideFlags: 0
