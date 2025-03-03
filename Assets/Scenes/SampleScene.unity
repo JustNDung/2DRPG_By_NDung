@@ -2096,7 +2096,7 @@ MonoBehaviour:
     modifiers: []
   healthIncreasePerVitality: 5
   maxHp:
-    baseValue: 150
+    baseValue: 1000
     modifiers: []
   armor:
     baseValue: 0
@@ -2113,13 +2113,13 @@ MonoBehaviour:
   shockStrikePrefab: {fileID: 4268879827457491755, guid: 6b892129566ea9d45b5d5ea1ad51d72d, type: 3}
   shockDamage: 0
   fireDamage:
-    baseValue: 5
+    baseValue: 0
     modifiers: []
   iceDamage:
     baseValue: 3
     modifiers: []
   lightningDamage:
-    baseValue: 4
+    baseValue: 0
     modifiers: []
   isIgnited: 0
   isChilled: 0
@@ -2129,7 +2129,7 @@ MonoBehaviour:
   ignitedDamage: 0
   defaultCritChance: 150
   damage:
-    baseValue: 1000
+    baseValue: 10
     modifiers: []
   critChance:
     baseValue: 0
@@ -4027,7 +4027,7 @@ MonoBehaviour:
     modifiers: []
   healthIncreasePerVitality: 5
   maxHp:
-    baseValue: 50
+    baseValue: 1000
     modifiers: []
   armor:
     baseValue: 0
@@ -4047,7 +4047,7 @@ MonoBehaviour:
     baseValue: 0
     modifiers: []
   iceDamage:
-    baseValue: 2
+    baseValue: 0
     modifiers: []
   lightningDamage:
     baseValue: 0
@@ -4060,7 +4060,7 @@ MonoBehaviour:
   ignitedDamage: 0
   defaultCritChance: 150
   damage:
-    baseValue: 10
+    baseValue: 0
     modifiers: []
   critChance:
     baseValue: 99
@@ -5456,6 +5456,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 120344c8bd163954f8956eb5f1d16f95, type: 2}
   - {fileID: 11400000, guid: 9ce6471d3b0264d4180109987289798d, type: 2}
   - {fileID: 11400000, guid: b0b9b5ffcd52e5c458944d590dbf058f, type: 2}
+  - {fileID: 11400000, guid: 3b6ef4dcdc7db1441ba0b8a0865268c0, type: 2}
   equipment: []
   inventory: []
   stash: []
