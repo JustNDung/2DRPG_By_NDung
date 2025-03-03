@@ -4,7 +4,7 @@ using UnityEngine;
 public class PlayerPrimaryAttackState : PlayerState
 {
     [SerializeField] private String comboCounterStr = "ComboCounter";
-    private int comboCounter;
+    public int comboCounter { get; private set; }
     private float lastTimeAttacked;
     [SerializeField] private float comboWindow = 2;
     public PlayerPrimaryAttackState(Player _player, PlayerStateMachine _stateMachine, string _animBoolName) 

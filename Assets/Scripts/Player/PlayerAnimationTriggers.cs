@@ -13,16 +13,21 @@ public class PlayerAnimationTriggers : MonoBehaviour
             Physics2D.OverlapCircleAll(player.attackCheck.position, player.attackCheckRadius);
         foreach (var detectedObject in detectedObjects)
         {
+            // Phải đánh trúng enemy mới dùng đc effect
+            // Có thể thay đổi logic trên để dùng effect thoải mái
             if (detectedObject.TryGetComponent(out Enemy enemy))
             {
-                EnemyStats target = enemy.GetComponent<EnemyStats>();
-                player.characterStats.DoDamage(target);
-
-                var equipment = Inventory.instance?.GetEquipment(EquipmentType.Weapon);
-                if (equipment != null)
+                if (enemy.TryGetComponent(out EnemyStats target))
                 {
-                    equipment.Effect(target.transform);
+                    player.characterStats.DoDamage(target);
+
+                    var equipment = Inventory.instance?.GetEquipment(EquipmentType.Weapon);
+                    if (equipment != null)
+                    {
+                       equipment.Effect(target.transform);
+                    }            
                 }
+        
             }
         }
     }

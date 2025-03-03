@@ -10,7 +10,6 @@ public class GameObjectPooling
     
     private float defaultLifeTime = 10f;
 
-
     public GameObjectPooling(GameObject prefab, int initialSize, Transform parent = null, float defaultLifeTime = 10f)
     {
         this.prefab = prefab;
