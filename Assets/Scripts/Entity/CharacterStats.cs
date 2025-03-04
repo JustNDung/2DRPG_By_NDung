@@ -358,6 +358,19 @@ public class CharacterStats : MonoBehaviour
         // giảm máu chir là giảm máu đơn thuaanf thôi chứ ko apply effect.
     }
 
+    public virtual void IncreaseHealthBy(float amount)
+    {
+        currentHp += amount;
+
+        if (currentHp > GetMaxHp()) {
+            currentHp = GetMaxHp();
+        }
+
+        if (onHealthChanged != null) {
+            onHealthChanged();
+        }
+    }
+
     private float CalculateTotalDamageWithCritical(float damage)
     {
         float totalCritPower = (critPower.GetValue() + strength.GetValue()) * .01f; 
