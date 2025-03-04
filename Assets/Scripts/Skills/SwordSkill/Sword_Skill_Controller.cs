@@ -229,6 +229,12 @@ public class Sword_Skill_Controller : MonoBehaviour
     {
         player.characterStats.DoDamage(enemy.GetComponent<CharacterStats>());
         enemy.StartCoroutine("FreezeTimeFor", freezeTimeDuration);
+
+        ItemData_Equipment equipmentAmulet = Inventory.instance.GetEquipment(EquipmentType.Amulet);
+
+        if (equipmentAmulet != null) {
+            equipmentAmulet.Effect(enemy.transform);
+        }
     }
 
     private void SetupTargetsForBounce(Collider2D other)
