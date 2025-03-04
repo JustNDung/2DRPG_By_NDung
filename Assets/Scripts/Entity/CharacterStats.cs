@@ -105,7 +105,7 @@ public class CharacterStats : MonoBehaviour
             totalDamage = CalculateTotalDamageWithCritical(totalDamage);
         }
         target.TakeDamage(totalDamage);
-        // DoMagicalDamage(target);
+        DoMagicalDamage(target);
     }
     
     protected virtual void Die()

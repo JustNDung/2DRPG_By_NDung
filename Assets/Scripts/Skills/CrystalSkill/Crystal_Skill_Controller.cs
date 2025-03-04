@@ -78,8 +78,13 @@ public class Crystal_Skill_Controller : MonoBehaviour
         {
             if (detectedObject.TryGetComponent(out Enemy enemy))
             {
-                // enemy.DamageEffect();
                 player.characterStats.DoMagicalDamage(detectedObject.GetComponent<CharacterStats>());
+                ItemData_Equipment equipmentAmulet = Inventory.instance.GetEquipment(EquipmentType.Amulet);
+
+                if (equipmentAmulet != null)
+                {
+                    equipmentAmulet.Effect(detectedObject.transform);
+                }
             }
         }
     }

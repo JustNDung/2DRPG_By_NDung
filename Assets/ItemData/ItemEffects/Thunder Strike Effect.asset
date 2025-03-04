@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dec8ec1223f5547469caf6300b752755, type: 3}
   m_Name: Thunder Strike Effect
   m_EditorClassIdentifier: 
-  thunderStrikePrefab: {fileID: 0}
+  thunderStrikePrefab: {fileID: 4875453929356626603, guid: d025a21792887f34fa7a09b41668ca5d, type: 3}
