@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class CharacterStats : MonoBehaviour
@@ -87,6 +88,16 @@ public class CharacterStats : MonoBehaviour
         {
             ApplyIgniteDamage();
         }
+    }
+
+    public virtual void IncreaseStatBy(float modifier, float duration, Stat statToModify) {
+        StartCoroutine(StatModifyCoroutine(modifier, duration, statToModify));
+    }
+
+    private IEnumerator StatModifyCoroutine(float modifier, float duration, Stat statToModify) {
+        statToModify.AddModifier(modifier);
+        yield return new WaitForSeconds(duration);
+        statToModify.RemoveModifier(modifier);
     }
 
     public virtual void DoDamage(CharacterStats target)
