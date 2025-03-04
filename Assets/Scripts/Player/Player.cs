@@ -90,6 +90,10 @@ public class Player : Entity
         base.Update();
         stateMachine.currentState.Update();
         CheckForDashInput();
+
+        if (Input.GetKeyDown(KeyCode.Alpha1)) {
+            Inventory.instance.UseFlask();
+        }
         
     }
 

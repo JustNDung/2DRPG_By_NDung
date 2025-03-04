@@ -4171,7 +4171,7 @@ MonoBehaviour:
   ignitedDamage: 0
   defaultCritChance: 150
   damage:
-    baseValue: 0
+    baseValue: 1
     modifiers: []
   critChance:
     baseValue: 99
@@ -5569,6 +5569,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b0b9b5ffcd52e5c458944d590dbf058f, type: 2}
   - {fileID: 11400000, guid: 3b6ef4dcdc7db1441ba0b8a0865268c0, type: 2}
   - {fileID: 11400000, guid: 3344dee5088c07f4782dd3b323a4dc55, type: 2}
+  - {fileID: 11400000, guid: d0d52643cac15294ba7cba6e09f13daf, type: 2}
+  - {fileID: 11400000, guid: 51afed37212031d41988d1005b482f13, type: 2}
   equipment: []
   inventory: []
   stash: []
@@ -8331,7 +8333,7 @@ MonoBehaviour:
   ignitedDamage: 0
   defaultCritChance: 150
   damage:
-    baseValue: 0
+    baseValue: 10
     modifiers: []
   critChance:
     baseValue: 99

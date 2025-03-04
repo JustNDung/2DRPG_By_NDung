@@ -21,6 +21,10 @@ public class Inventory : MonoBehaviour
     private UI_ItemSlot[] inventoryItemSlots;
     private UI_ItemSlot[] stashItemSlots;
     private UI_EquipmentSlot[] equipmentSlots;
+
+    [Header("Item cooldown")]
+    private float flaskCooldown;
+    private float lastTimeFlaskUsed;
     
     private void Awake()
     {
@@ -266,5 +270,25 @@ public class Inventory : MonoBehaviour
             }
         }
         return equipedItem;
+    }
+
+    public void UseFlask() {
+
+        ItemData_Equipment flask = GetEquipment(EquipmentType.Flask);
+
+        if (flask == null) {
+            Debug.Log("No flask equipped"); 
+            return;
+        }
+
+        bool canUseFlask = Time.time > lastTimeFlaskUsed  + flask.itemCoolDown;
+
+        if (canUseFlask) {
+            flask.Effect(null);
+            lastTimeFlaskUsed = Time.time;
+        } else {
+            Debug.Log("Flask is on cooldown");
+        }
+
     }
 }
