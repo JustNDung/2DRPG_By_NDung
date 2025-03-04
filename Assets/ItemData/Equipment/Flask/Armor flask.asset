@@ -10,15 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a266391d58d963240a47d87cfab8f95c, type: 3}
-  m_Name: Ice and Fire
+  m_Name: Armor flask
   m_EditorClassIdentifier: 
   itemType: 1
-  itemName: 
-  icon: {fileID: 1398721256, guid: a9ca9a41598dd2e44b125928045c518f, type: 3}
-  dropChance: 6
-  equipmentType: 0
+  itemName: Armor flask
+  icon: {fileID: -165920498, guid: a9ca9a41598dd2e44b125928045c518f, type: 3}
+  dropChance: 0
+  equipmentType: 3
+  itemCoolDown: 5
   itemEffects:
-  - {fileID: 11400000, guid: db32af03fe49a1b4a93d607718fbc48b, type: 2}
+  - {fileID: 11400000, guid: 93e2c15b5ef947e47a2a658d1d4fd117, type: 2}
+  - {fileID: 11400000, guid: 89b4342db877a1849afa18ec0bd66d41, type: 2}
   strength: 0
   agility: 0
   intelligence: 0
@@ -30,7 +32,7 @@ MonoBehaviour:
   armor: 0
   evasion: 0
   magicResistance: 0
-  fireDamage: 5
-  iceDamage: 5
+  fireDamage: 0
+  iceDamage: 0
   lightDamage: 0
   craftingMaterials: []

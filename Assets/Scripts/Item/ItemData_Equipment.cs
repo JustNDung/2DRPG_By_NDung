@@ -63,6 +63,7 @@ public class ItemData_Equipment : ItemData
         playerStats.magicResistance.AddModifier(magicResistance);
 
         playerStats.fireDamage.AddModifier(fireDamage);
+        playerStats.iceDamage.AddModifier(iceDamage);
         playerStats.lightningDamage.AddModifier(lightDamage);
     }
 
@@ -85,6 +86,7 @@ public class ItemData_Equipment : ItemData
         playerStats.magicResistance.RemoveModifier(magicResistance);
 
         playerStats.fireDamage.AddModifier(fireDamage);
+        playerStats.iceDamage.RemoveModifier(iceDamage);
         playerStats.lightningDamage.RemoveModifier(lightDamage);
     }
 }
