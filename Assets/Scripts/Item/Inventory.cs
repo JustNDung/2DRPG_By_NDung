@@ -25,6 +25,7 @@ public class Inventory : MonoBehaviour
     [Header("Item cooldown")]
     private float flaskCooldown;
     private float lastTimeFlaskUsed;
+    private float lastTimeUseArmor;
     
     private void Awake()
     {
@@ -290,5 +291,15 @@ public class Inventory : MonoBehaviour
             Debug.Log("Flask is on cooldown");
         }
 
+    }
+
+    public bool CanUseArmor() {
+        ItemData_Equipment currentArmor = GetEquipment(EquipmentType.Armor);
+        if (Time.time > lastTimeUseArmor + currentArmor.itemCoolDown) {
+            lastTimeUseArmor = Time.time;
+            return true;
+        }
+        Debug.Log("Armor is on cooldown");
+        return false;
     }
 }

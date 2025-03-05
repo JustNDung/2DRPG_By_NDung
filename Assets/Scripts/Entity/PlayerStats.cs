@@ -22,4 +22,12 @@ public class PlayerStats : CharacterStats
         player.Die();
         GetComponent<ItemDrop>()?.GenerateDrop();
     }
+
+    protected override void DecreaseHealthBy(float damage)
+    {
+        base.DecreaseHealthBy(damage);
+
+        ItemData_Equipment currentArmor = Inventory.instance.GetEquipment(EquipmentType.Armor);
+        if (currentArmor != null) currentArmor.Effect(player.transform);
+    }
 }
