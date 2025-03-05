@@ -24,6 +24,7 @@ public class Inventory : MonoBehaviour
 
     [Header("Item cooldown")]
     private float flaskCooldown;
+    private float armorCooldown;
     private float lastTimeFlaskUsed;
     private float lastTimeUseArmor;
     
@@ -282,9 +283,10 @@ public class Inventory : MonoBehaviour
             return;
         }
 
-        bool canUseFlask = Time.time > lastTimeFlaskUsed  + flask.itemCoolDown;
+        bool canUseFlask = Time.time > lastTimeFlaskUsed  + flaskCooldown;
 
         if (canUseFlask) {
+            flaskCooldown = flask.itemCoolDown;
             flask.Effect(null);
             lastTimeFlaskUsed = Time.time;
         } else {
@@ -295,7 +297,8 @@ public class Inventory : MonoBehaviour
 
     public bool CanUseArmor() {
         ItemData_Equipment currentArmor = GetEquipment(EquipmentType.Armor);
-        if (Time.time > lastTimeUseArmor + currentArmor.itemCoolDown) {
+        if (Time.time > lastTimeUseArmor + armorCooldown) {
+            armorCooldown = currentArmor.itemCoolDown;
             lastTimeUseArmor = Time.time;
             return true;
         }
