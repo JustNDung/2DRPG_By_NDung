@@ -45,6 +45,7 @@ public class UI_ItemSlot : MonoBehaviour, IPointerDownHandler
     /// <param name="eventData">The pointer event data.</param>
     public virtual void OnPointerDown(PointerEventData eventData)
     {
+        if (item == null) return;
         if (Input.GetKey(KeyCode.LeftControl)) {
             Inventory.instance.RemoveItem(item.data);
             return;
