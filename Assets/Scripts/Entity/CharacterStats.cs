@@ -1,6 +1,22 @@
 using System.Collections;
 using UnityEngine;
 
+public enum StatType {
+    Strength,
+    Agility,
+    Intelligence,
+    Vitality,
+    Damage,
+    CritChance,
+    CritPower,
+    Health,
+    Armor,
+    Evasion,
+    MagicResistance,
+    FireDamage,
+    IceDamage,
+    LightningDamage
+}
 public class CharacterStats : MonoBehaviour
 {
     private EntityFX entityFX;
@@ -312,6 +328,8 @@ public class CharacterStats : MonoBehaviour
     #endregion
 
     #region Calculate character stats
+
+
     
     public virtual void TakeDamage(float damage)
     {
@@ -411,4 +429,39 @@ public class CharacterStats : MonoBehaviour
     }
 
     #endregion
+
+    public Stat StatOfType(StatType statType) {
+        switch (statType) {
+            case StatType.Strength:
+                return strength;
+            case StatType.Agility:
+                return agility;
+            case StatType.Intelligence:
+                return intelligence;
+            case StatType.Vitality:
+                return vitality;
+            case StatType.Damage:
+                return damage;
+            case StatType.CritChance:
+                return critChance;
+            case StatType.CritPower:
+                return critPower;
+            case StatType.Health:
+                return maxHp;
+            case StatType.Armor:
+                return armor;
+            case StatType.Evasion:
+                return evasion;
+            case StatType.MagicResistance:
+                return magicResistance;
+            case StatType.FireDamage:
+                return fireDamage;
+            case StatType.IceDamage:
+                return iceDamage;
+            case StatType.LightningDamage:
+                return lightningDamage;
+            default:
+                return null;
+        }
+    }
 }
