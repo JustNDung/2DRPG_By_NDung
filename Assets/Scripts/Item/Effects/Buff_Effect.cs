@@ -10,7 +10,7 @@ public class Buff_Effect : ItemEffect
     [SerializeField] private float buffDuration;
     public override void ExecuteEffect(Transform enemyPosition) {
         playerStats = PlayerManager.instance.player.GetComponent<PlayerStats>();
-        playerStats.IncreaseStatBy(buffAmount, buffDuration, playerStats.StatOfType(buffType));
+        playerStats.IncreaseStatBy(buffAmount, buffDuration, playerStats.GetStat(buffType));
     }
     
 }

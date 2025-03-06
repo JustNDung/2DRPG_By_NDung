@@ -430,7 +430,7 @@ public class CharacterStats : MonoBehaviour
 
     #endregion
 
-    public Stat StatOfType(StatType statType) {
+    public Stat GetStat(StatType statType) {
         switch (statType) {
             case StatType.Strength:
                 return strength;
