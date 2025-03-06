@@ -17,10 +17,12 @@ public class Inventory : MonoBehaviour
     [SerializeField] private Transform inventorySlotParent;
     [SerializeField] private Transform stashSlotParent;
     [SerializeField] private Transform equipmentSlotParent;
+    [SerializeField] private Transform statSlotParent;
 
     private UI_ItemSlot[] inventoryItemSlots;
     private UI_ItemSlot[] stashItemSlots;
     private UI_EquipmentSlot[] equipmentSlots;
+    private UI_StatSlot[] statSlots;
 
     [Header("Item cooldown")]
     private float flaskCooldown;
@@ -53,6 +55,7 @@ public class Inventory : MonoBehaviour
         inventoryItemSlots = inventorySlotParent.GetComponentsInChildren<UI_ItemSlot>();
         stashItemSlots = stashSlotParent.GetComponentsInChildren<UI_ItemSlot>();
         equipmentSlots = equipmentSlotParent.GetComponentsInChildren<UI_EquipmentSlot>();
+        statSlots = statSlotParent.GetComponentsInChildren<UI_StatSlot>();
         // Find all the component and add all of it into array. 
 
         AddStartingEquipment();
@@ -146,6 +149,11 @@ public class Inventory : MonoBehaviour
                 }
             }
         } 
+
+        for (int i = 0; i < statSlots.Length; i++) {
+            // Update info stats in character UI
+            statSlots[i].UpdateStatValueUI();  
+        }
     }
 
     public void AddItem(ItemData itemData)
