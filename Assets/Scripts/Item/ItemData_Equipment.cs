@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public enum EquipmentType
 {
@@ -36,6 +38,8 @@ public class ItemData_Equipment : ItemData
 
     [Header("Craft requirements")]
     public List<InventoryItem> craftingMaterials;
+    private int descriptionLength;
+    [SerializeField] private int maxDescriptionLength = 5;
 
     public void Effect(Transform enemyPosition) {
         foreach (ItemEffect effect in itemEffects) {
@@ -87,5 +91,50 @@ public class ItemData_Equipment : ItemData
         playerStats.fireDamage.AddModifier(fireDamage);
         playerStats.iceDamage.RemoveModifier(iceDamage);
         playerStats.lightningDamage.RemoveModifier(lightDamage);
+    }
+
+    public override string GetDescription() {
+        sb.Length = 0;
+        descriptionLength = 0;
+
+        AddItemDescription(strength, "Strength");
+        AddItemDescription(agility, "Agility");
+        AddItemDescription(intelligence, "Intelligence");
+        AddItemDescription(vitality, "Vitality");
+
+        AddItemDescription(damage, "Damage");
+        AddItemDescription(critChance, "Crit Chance");
+        AddItemDescription(critPower, "Crit Power");
+
+        AddItemDescription(health, "Health");
+        AddItemDescription(armor, "Armor");
+        AddItemDescription(evasion, "Evasion");
+        AddItemDescription(magicResistance, "Magic Resistance");
+
+        AddItemDescription(fireDamage, "Fire Damage");
+        AddItemDescription(iceDamage, "Ice Damage");
+        AddItemDescription(lightDamage, "Lightning Damage");
+
+        if (descriptionLength < maxDescriptionLength) {
+            for (int i = 0; i < maxDescriptionLength - descriptionLength; i++) {
+                sb.AppendLine();
+                sb.Append("");
+            }
+        } 
+
+        return sb.ToString();
+    }
+
+    private void AddItemDescription(float value, string name) {
+        if (value != 0) {
+            if (sb.Length > 0) {
+                sb.AppendLine();
+            }
+
+            if (value > 0) {
+                sb.Append("+ " + value + " " + name);
+            }
+            descriptionLength++;
+        }
     }
 }
