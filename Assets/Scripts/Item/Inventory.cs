@@ -161,6 +161,7 @@ public class Inventory : MonoBehaviour
         switch (itemData.itemType)
         {
             case ItemType.Equipment:
+            if (CanAddItem())
                 AddToInventory(itemData);
                 break;
             case ItemType.Material:
@@ -170,6 +171,14 @@ public class Inventory : MonoBehaviour
         UpdateUISlot();
     }
 
+    public bool CanAddItem() {
+        if (inventory.Count >= inventoryItemSlots.Length) {
+            Debug.Log("No more space");
+            return false;
+        }
+
+        return true;
+    }
     // TODO 
     // Optimizing these 3 function to shorter function.
     private void AddToInventory(ItemData itemData)

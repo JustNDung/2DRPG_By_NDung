@@ -21,6 +21,11 @@ public class ItemObject : MonoBehaviour
 
     public void PickupItem()
     {
+        if (!Inventory.instance.CanAddItem() && itemData.itemType == ItemType.Equipment) {
+            Debug.Log("Pick up item!");
+            rb.linearVelocity = new Vector2(0, 7);
+            return;
+        }
         Inventory.instance.AddItem(itemData);
         Destroy(gameObject);
     }
