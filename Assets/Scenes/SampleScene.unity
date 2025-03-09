@@ -7235,6 +7235,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca4ac826a7ce1ed40820e911601736e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  characterUI: {fileID: 1337197979}
+  skillTreeUI: {fileID: 2059613650}
+  craftUI: {fileID: 2053143539}
+  optionUI: {fileID: 69420705}
   itemToolTip: {fileID: 1180753483}
   statToolTip: {fileID: 1243105454}
 --- !u!1 &619394800

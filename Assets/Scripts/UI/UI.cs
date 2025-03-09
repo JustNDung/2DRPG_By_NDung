@@ -1,20 +1,43 @@
+using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class UI : MonoBehaviour
 {
+    [SerializeField] private GameObject characterUI;
+    [SerializeField] private GameObject skillTreeUI;
+    [SerializeField] private GameObject craftUI;
+    [SerializeField] private GameObject optionUI;
     public UI_ItemToolTip itemToolTip;
     public UI_StatToolTip statToolTip;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        SwitchTo(null);
+
+        itemToolTip.gameObject.SetActive(false);
+        statToolTip.gameObject.SetActive(false);
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        if (Input.GetKeyDown(KeyCode.C)) {
+            SwitchWithKeyTo(characterUI);
+        }
+
+        if (Input.GetKeyDown(KeyCode.B)) {
+            SwitchWithKeyTo(craftUI);
+        }
+
+        if (Input.GetKeyDown(KeyCode.K)) {
+            SwitchWithKeyTo(skillTreeUI);
+        }
+
+        if (Input.GetKeyDown(KeyCode.O)) {
+            SwitchWithKeyTo(optionUI);
+        }
     }
 
     /// <summary>
@@ -29,5 +52,19 @@ public class UI : MonoBehaviour
         if (menu != null) {
             menu.SetActive(true);
         }
+    }
+
+    /// <summary>
+    /// Toggles the visibility of the specified menu. If the menu is already active, it will be hidden.
+    /// Otherwise, it switches to the specified menu by calling SwitchTo.
+    /// </summary>
+    /// <param name="menu">The menu to toggle visibility for.</param>
+    public void SwitchWithKeyTo(GameObject menu) {
+        if (menu != null && menu.activeSelf) {
+            menu.SetActive(false);
+            return;
+        }
+
+        SwitchTo(menu);
     }
 }
