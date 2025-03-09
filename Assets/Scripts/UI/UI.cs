@@ -4,6 +4,7 @@ using UnityEngine;
 public class UI : MonoBehaviour
 {
     public UI_ItemToolTip itemToolTip;
+    public UI_StatToolTip statToolTip;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

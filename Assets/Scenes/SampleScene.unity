@@ -156,10 +156,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1180753482}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 175, y: -152.445}
+  m_SizeDelta: {x: 330, y: 140.85}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &15453425
 MonoBehaviour:
@@ -673,6 +673,7 @@ MonoBehaviour:
   statType: 2
   statValueText: {fileID: 46528792}
   statNameText: {fileID: 807904632}
+  statDescription: 'Increase magical damage and resistance. '
 --- !u!114 &46528792
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2057,6 +2058,7 @@ MonoBehaviour:
   statType: 0
   statValueText: {fileID: 110821663}
   statNameText: {fileID: 733698097}
+  statDescription: Increase damage and cirtical power.
 --- !u!114 &110821663
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2725,6 +2727,7 @@ MonoBehaviour:
   statType: 4
   statValueText: {fileID: 168255253}
   statNameText: {fileID: 348132684}
+  statDescription: Amount of physical damage you do.
 --- !u!1 &177123163
 GameObject:
   m_ObjectHideFlags: 0
@@ -2954,6 +2957,7 @@ MonoBehaviour:
   statType: 7
   statValueText: {fileID: 224281666}
   statNameText: {fileID: 37188841}
+  statDescription: Amount of maximum health you have.
 --- !u!114 &224281666
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3110,6 +3114,7 @@ MonoBehaviour:
   statType: 5
   statValueText: {fileID: 231203568}
   statNameText: {fileID: 463127824}
+  statDescription: Chance to do critical damage.
 --- !u!114 &231203568
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4036,7 +4041,7 @@ MonoBehaviour:
     modifiers: []
   healthIncreasePerVitality: 5
   maxHp:
-    baseValue: 1000
+    baseValue: 100
     modifiers: []
   armor:
     baseValue: 0
@@ -4928,6 +4933,7 @@ MonoBehaviour:
   statType: 13
   statValueText: {fileID: 425771156}
   statNameText: {fileID: 1043956157}
+  statDescription: Amount of lightning damage you do.
 --- !u!114 &425771156
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7209,6 +7215,7 @@ RectTransform:
   - {fileID: 2053143542}
   - {fileID: 69420706}
   - {fileID: 1180753482}
+  - {fileID: 1243105453}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -7229,6 +7236,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemToolTip: {fileID: 1180753483}
+  statToolTip: {fileID: 1243105454}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -7639,6 +7647,7 @@ MonoBehaviour:
   statType: 1
   statValueText: {fileID: 649741726}
   statNameText: {fileID: 506558648}
+  statDescription: Increase evasion and critical chance.
 --- !u!114 &649741726
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8262,6 +8271,7 @@ MonoBehaviour:
   statType: 10
   statValueText: {fileID: 700077464}
   statNameText: {fileID: 1723513094}
+  statDescription: Decrease magicall damage you take.
 --- !u!114 &700077464
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9831,6 +9841,7 @@ MonoBehaviour:
   statType: 8
   statValueText: {fileID: 802424411}
   statNameText: {fileID: 352205457}
+  statDescription: Decrease physical damage you take.
 --- !u!114 &802424411
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10464,6 +10475,7 @@ MonoBehaviour:
   statType: 11
   statValueText: {fileID: 854890498}
   statNameText: {fileID: 756006537}
+  statDescription: Amount of fire damage you do.
 --- !u!114 &854890498
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10962,10 +10974,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1180753482}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 175, y: -65.215}
+  m_SizeDelta: {x: 330, y: 33.61}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &895035834
 MonoBehaviour:
@@ -11476,10 +11488,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1180753482}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 175, y: -29.205}
+  m_SizeDelta: {x: 330, y: 38.41}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &923221768
 MonoBehaviour:
@@ -13259,6 +13271,142 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1147179679
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1147179680}
+  - component: {fileID: 1147179682}
+  - component: {fileID: 1147179681}
+  m_Layer: 5
+  m_Name: StatDescription
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1147179680
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1147179679}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1243105453}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1147179681
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1147179679}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: Increase damage and crit power.
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 84bdc42b70bb5e54aa18bb33c1fa834e, type: 2}
+  m_sharedMaterial: {fileID: -8065883861848785263, guid: 84bdc42b70bb5e54aa18bb33c1fa834e, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 26
+  m_fontSizeBase: 26
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 1
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0.10546899, y: 0, z: 0.29896545, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &1147179682
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1147179679}
+  m_CullTransparentMesh: 1
 --- !u!1 &1156856341
 GameObject:
   m_ObjectHideFlags: 0
@@ -13502,7 +13650,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1180753482
 RectTransform:
   m_ObjectHideFlags: 0
@@ -13523,7 +13671,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: -517.9997}
-  m_SizeDelta: {x: 350, y: 0}
+  m_SizeDelta: {x: 350, y: 232.87001}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1180753483
 MonoBehaviour:
@@ -14507,6 +14655,96 @@ MonoBehaviour:
   m_MaximumFOV: 60
   m_MinimumOrthoSize: 1
   m_MaximumOrthoSize: 5000
+--- !u!1 &1243105452
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1243105453}
+  - component: {fileID: 1243105456}
+  - component: {fileID: 1243105455}
+  - component: {fileID: 1243105454}
+  m_Layer: 5
+  m_Name: Stat_ToolTip
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1243105453
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1243105452}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1147179680}
+  m_Father: {fileID: 593270038}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 481, y: -574}
+  m_SizeDelta: {x: 700, y: 160}
+  m_Pivot: {x: 0.5, y: 1}
+--- !u!114 &1243105454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1243105452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ccab6a3d1ca6094081ad6dee30f01db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  description: {fileID: 1147179681}
+--- !u!114 &1243105455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1243105452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.7058824}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -965596602, guid: 05cde80bbd6c9484e9d631b053c1e502, type: 3}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1243105456
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1243105452}
+  m_CullTransparentMesh: 1
 --- !u!224 &1245875103 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 716213236486213146, guid: 59a11fbabfa8c0a4685a8b75d7cc514e, type: 3}
@@ -14679,6 +14917,7 @@ MonoBehaviour:
   statType: 6
   statValueText: {fileID: 1261547884}
   statNameText: {fileID: 1521323786}
+  statDescription: Increase power of your critical attack.
 --- !u!114 &1261547884
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18231,6 +18470,7 @@ MonoBehaviour:
   statType: 12
   statValueText: {fileID: 1598675087}
   statNameText: {fileID: 550047512}
+  statDescription: Amount of ice damage you do.
 --- !u!114 &1598675087
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19225,6 +19465,7 @@ MonoBehaviour:
   statType: 9
   statValueText: {fileID: 1735917768}
   statNameText: {fileID: 479586369}
+  statDescription: Increase your chance to avoid attack.
 --- !u!114 &1735917768
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25629,6 +25870,7 @@ MonoBehaviour:
   statType: 3
   statValueText: {fileID: 2102967657}
   statNameText: {fileID: 992278932}
+  statDescription: Increase health.
 --- !u!114 &2102967657
 MonoBehaviour:
   m_ObjectHideFlags: 0
