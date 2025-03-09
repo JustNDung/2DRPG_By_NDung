@@ -7,27 +7,18 @@ public class UI_CraftList : MonoBehaviour, IPointerDownHandler
     [SerializeField] private Transform craftSlotParent;
     [SerializeField] private GameObject craftSlotPrefab;
     [SerializeField] private List<ItemData_Equipment> craftEquipment;
-    [SerializeField] private List<UI_CraftSlot> craftSlots;
 
-    private void Start()
-    {
-        AssignCraftSlots();
-    }
-
-    private void AssignCraftSlots()
-    {
-        for (int i = 0; i < craftSlotParent.childCount; i++)
-        {
-            craftSlots.Add(craftSlotParent.GetChild(i).GetComponent<UI_CraftSlot>());
-        }
+    private void Start() {
+        transform.parent.GetChild(0).GetComponent<UI_CraftList>().SetupCraftList();
+        SetupDefaultCraftWindow();
     }
 
     public void SetupCraftList() {
-        for (int i = 0; i < craftSlots.Count; i++) {
-            Destroy(craftSlots[i].gameObject);
+        for (int i = 0; i < craftSlotParent.childCount; i++) {
+            Destroy(craftSlotParent.GetChild(i).gameObject);
         }
 
-        craftSlots = new List<UI_CraftSlot>();
+
 
         for (int i = 0; i < craftEquipment.Count; i++) {
             GameObject newSlot = Instantiate(craftSlotPrefab, craftSlotParent);
@@ -38,4 +29,9 @@ public class UI_CraftList : MonoBehaviour, IPointerDownHandler
     public void OnPointerDown(PointerEventData eventData) {
         SetupCraftList();
     } 
+
+    public void SetupDefaultCraftWindow() {
+        if (craftEquipment[0] == null) return;
+        GetComponentInParent<UI>().craftWindow.SetupCraftWindow(craftEquipment[0]);
+    }
 }
