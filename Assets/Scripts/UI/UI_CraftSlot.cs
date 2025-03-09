@@ -2,8 +2,16 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 public class UI_CraftSlot : UI_ItemSlot
 {
-    private void OnEnable() {
-        UpdateSlot(item);
+    protected override void Start() {
+        base.Start();
+    }
+
+    public void SetupCraftSlot(ItemData_Equipment itemData) {
+        if (itemData == null) return;   
+        item.data = itemData;
+
+        itemImage.sprite = itemData.icon;
+        itemText.text = itemData.name;
     }
 
     public override void OnPointerDown(PointerEventData eventData) {
