@@ -2,17 +2,16 @@ using TMPro;
 using UnityEngine.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using Unity.VisualScripting.ReorderableList;
 
 public class UI_ItemSlot : MonoBehaviour, IPointerDownHandler, IPointerEnterHandler, IPointerExitHandler
 {
-    [SerializeField] private Image itemImage;
-    [SerializeField] private TextMeshProUGUI itemText;
-    private UI ui;
+    [SerializeField] protected Image itemImage;
+    [SerializeField] protected TextMeshProUGUI itemText;
+    protected UI ui;
 
     public InventoryItem item; 
 
-    private void Start() {
+    protected virtual void Start() {
         ui = GetComponentInParent<UI>();
     }
     
