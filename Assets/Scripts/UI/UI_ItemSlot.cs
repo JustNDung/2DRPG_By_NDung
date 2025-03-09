@@ -51,15 +51,19 @@ public class UI_ItemSlot : MonoBehaviour, IPointerDownHandler, IPointerEnterHand
     public virtual void OnPointerDown(PointerEventData eventData)
     {
         if (item == null) return;
+
         if (Input.GetKey(KeyCode.LeftControl)) {
             Inventory.instance.RemoveItem(item.data);
             return;
         }
+
         if (item.data.itemType == ItemType.Equipment)
         {
             //Debug.Log("Equip item");
             Inventory.instance.EquipItem(item.data);
         }
+
+        ui.itemToolTip.HideToolTip();
     }
 
     public virtual void OnPointerEnter(PointerEventData eventData)

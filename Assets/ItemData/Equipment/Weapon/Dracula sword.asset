@@ -34,4 +34,11 @@ MonoBehaviour:
   fireDamage: 0
   iceDamage: 0
   lightDamage: 0
-  craftingMaterials: []
+  craftingMaterials:
+  - data: {fileID: 11400000, guid: 9ce6471d3b0264d4180109987289798d, type: 2}
+    stackSize: 1
+  - data: {fileID: 11400000, guid: 9ce6471d3b0264d4180109987289798d, type: 2}
+    stackSize: 2
+  - data: {fileID: 11400000, guid: 120344c8bd163954f8956eb5f1d16f95, type: 2}
+    stackSize: 3
+  maxDescriptionLength: 5

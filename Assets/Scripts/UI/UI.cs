@@ -1,6 +1,4 @@
-using System.Diagnostics;
-using System.Diagnostics.CodeAnalysis;
-using System.Runtime.CompilerServices;
+
 using UnityEngine;
 
 public class UI : MonoBehaviour
@@ -11,6 +9,7 @@ public class UI : MonoBehaviour
     [SerializeField] private GameObject optionUI;
     public UI_ItemToolTip itemToolTip;
     public UI_StatToolTip statToolTip;
+    public UI_CraftWindow craftWindow;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
