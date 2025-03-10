@@ -18,8 +18,6 @@ public class UI_CraftList : MonoBehaviour, IPointerDownHandler
             Destroy(craftSlotParent.GetChild(i).gameObject);
         }
 
-
-
         for (int i = 0; i < craftEquipment.Count; i++) {
             GameObject newSlot = Instantiate(craftSlotPrefab, craftSlotParent);
             newSlot.GetComponent<UI_CraftSlot>().SetupCraftSlot(craftEquipment[i]);
