@@ -1,8 +1,10 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class UI_SkillTreeSlot : MonoBehaviour
+public class UI_SkillTreeSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
+    private UI ui;
     public bool unlocked;
 
     [SerializeField] private string skillName;
@@ -18,6 +20,8 @@ public class UI_SkillTreeSlot : MonoBehaviour
     }
     private void Start() {
         skillImage = GetComponent<Image>();
+        ui = GetComponentInParent<UI>();
+
         skillImage.color = lockedSkillColor;
         GetComponent<Button>().onClick.AddListener(() => UnlockSkillSlot());
     }
@@ -39,5 +43,36 @@ public class UI_SkillTreeSlot : MonoBehaviour
 
         unlocked = true;
         skillImage.color = Color.white;
+    }
+
+    /// <summary>
+    /// Called when the pointer enters this UI object. Shows a skill tooltip at the mouse position with an offset to avoid overlap.
+    /// Choose the offset based on the mouse position.
+    /// </summary>
+    /// <param name="eventData">The pointer event data.</param>
+    public void OnPointerEnter(PointerEventData eventData) {
+        ui.skillToolTip.ShowToolTip(skillDescription, skillName);
+        Vector2 mousePosition = Input.mousePosition;
+
+        float xOffset = 0;
+        float yOffset = 0;
+        
+        if (mousePosition.x > 600) {
+            xOffset = -150;
+        } else {
+            xOffset = 150;
+        }
+
+        if (mousePosition.y > 600) {
+            yOffset = -150;
+        } else {
+            yOffset = 150;
+        }
+
+        ui.skillToolTip.transform.position = new Vector2(mousePosition.x + xOffset, mousePosition.y + yOffset);
+    }
+
+    public void OnPointerExit(PointerEventData eventData) {
+        ui.skillToolTip.HideToolTip();
     }
 }
