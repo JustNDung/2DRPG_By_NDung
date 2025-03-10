@@ -5,13 +5,20 @@ public class UI_SkillTreeSlot : MonoBehaviour
 {
     public bool unlocked;
 
+    [SerializeField] private string skillName;
+    [TextArea]
+    [SerializeField] private string skillDescription;
+    [SerializeField] private Color lockedSkillColor;
     [SerializeField] private UI_SkillTreeSlot[]shouldBeUnlocked;
     [SerializeField] private UI_SkillTreeSlot[] shouldBeLocked;
     [SerializeField] private Image skillImage;
 
+    private void OnValidate() {
+        gameObject.name = "SkillTreeSlot_UI - " + skillName;
+    }
     private void Start() {
         skillImage = GetComponent<Image>();
-        skillImage.color = Color.red;
+        skillImage.color = lockedSkillColor;
         GetComponent<Button>().onClick.AddListener(() => UnlockSkillSlot());
     }
 
@@ -31,6 +38,6 @@ public class UI_SkillTreeSlot : MonoBehaviour
         }
 
         unlocked = true;
-        skillImage.color = Color.green;
+        skillImage.color = Color.white;
     }
 }
