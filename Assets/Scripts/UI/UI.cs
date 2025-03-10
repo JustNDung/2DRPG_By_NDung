@@ -10,6 +10,7 @@ public class UI : MonoBehaviour
     public UI_ItemToolTip itemToolTip;
     public UI_StatToolTip statToolTip;
     public UI_CraftWindow craftWindow;
+    public UI_SkillToolTip skillToolTip;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
