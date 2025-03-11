@@ -14,9 +14,12 @@ public enum EquipmentType
 public class ItemData_Equipment : ItemData
 {
     public EquipmentType equipmentType;
-    public float itemCoolDown;
 
+    [Header("Unique effect")]
+    public float itemCoolDown;
     public ItemEffect[] itemEffects;
+    [TextArea]
+    public string itemEffectDescription;
 
     [Header("Major stats")] public float strength;
     public float agility;
@@ -123,6 +126,10 @@ public class ItemData_Equipment : ItemData
             }
         } 
 
+        if (itemEffectDescription.Length > 0) {
+            sb.AppendLine();
+            sb.Append(itemEffectDescription);
+        }
         return sb.ToString();
     }
 
