@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public enum StatType {
     Strength,
@@ -70,6 +71,8 @@ public class CharacterStats : MonoBehaviour
     public float currentHp;
     public System.Action onHealthChanged;
     public bool isDead {get; private set;}
+    private bool isVulnerable;
+    [SerializeField] private float vulnerableDamageMutiplier = 1.1f;
     protected virtual void Start()
     {
         critChance.SetDefaultValue(defaultCritChance);
@@ -106,6 +109,15 @@ public class CharacterStats : MonoBehaviour
         }
     }
 
+    public void MakeVulnerableFor(float duration) {
+        StartCoroutine(VulnerableCoroutine(duration));
+    }
+
+    private IEnumerator VulnerableCoroutine(float duration) {
+        isVulnerable = true;
+        yield return new WaitForSeconds(duration);
+        isVulnerable = false;
+    }
     public virtual void IncreaseStatBy(float modifier, float duration, Stat statToModify) {
         StartCoroutine(StatModifyCoroutine(modifier, duration, statToModify));
     }
@@ -383,6 +395,10 @@ public class CharacterStats : MonoBehaviour
     
     protected virtual void DecreaseHealthBy(float damage)
     {
+        if (isVulnerable) {
+            damage *= vulnerableDamageMutiplier;
+        }
+
         currentHp -= damage;
         
         if (onHealthChanged != null)
