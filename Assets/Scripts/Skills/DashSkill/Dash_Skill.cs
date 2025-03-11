@@ -4,13 +4,13 @@ using UnityEngine.UI;
 public class Dash_Skill : Skill
 {
     [Header("Dash")]
-    public bool dashUnlocked;
+    public bool dashUnlocked { get; private set; }
     [SerializeField] private UI_SkillTreeSlot dashUnlockButton;
     [Header("Clone on dash")]
-    public bool cloneOnDashUnlocked;
+    public bool cloneOnDashUnlocked { get; private set; }
     [SerializeField] private UI_SkillTreeSlot cloneOnDashUnlockButton;
     [Header("Clone on arrival")]
-    public bool cloneOnArrivalUnlocked;
+    public bool cloneOnArrivalUnlocked { get; private set; }
     [SerializeField] private UI_SkillTreeSlot cloneOnArrivalUnlockButton;
 
     private void UnlockDash() {
