@@ -8060,6 +8060,7 @@ GameObject:
   - component: {fileID: 492267877}
   - component: {fileID: 492267878}
   - component: {fileID: 492267879}
+  - component: {fileID: 492267880}
   m_Layer: 0
   m_Name: SkillManager
   m_TagString: Untagged
@@ -8234,6 +8235,24 @@ MonoBehaviour:
   restoreUnlockButton: {fileID: 613255275}
   restoreHealthPercentage: 0.05
   parryMirageUnlockButton: {fileID: 44230502}
+--- !u!114 &492267880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 492267871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b81b785e118daaa4684f68b05773cb1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 0
+  unlockDodgeButton: {fileID: 1572424458}
+  evasionAmount: 10
+  dodgeUnlocked: 0
+  unlockMirageDodgeButton: {fileID: 59966946}
+  dodgeMirageUnlocked: 0
 --- !u!1 &501982500
 GameObject:
   m_ObjectHideFlags: 0

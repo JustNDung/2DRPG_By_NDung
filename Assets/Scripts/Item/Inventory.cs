@@ -125,17 +125,17 @@ public class Inventory : MonoBehaviour
         {
             inventoryItemSlots[i].CleanUpSlot();
         }
-         
+
         for (int i = 0; i < stashItemSlots.Length; i++)
         {
             stashItemSlots[i].CleanUpSlot();
         }
-        
+
         for (int i = 0; i < inventory.Count; i++)
         {
             inventoryItemSlots[i].UpdateSlot(inventory[i]);
         }
-        
+
         for (int i = 0; i < stash.Count; i++)
         {
             stashItemSlots[i].UpdateSlot(stash[i]);
@@ -150,11 +150,17 @@ public class Inventory : MonoBehaviour
                     equipmentSlots[i].UpdateSlot(_equipment.Value);
                 }
             }
-        } 
+        }
 
-        for (int i = 0; i < statSlots.Length; i++) {
+        UpdateStatsUI();
+    }
+
+    public void UpdateStatsUI()
+    {
+        for (int i = 0; i < statSlots.Length; i++)
+        {
             // Update info stats in character UI
-            statSlots[i].UpdateStatValueUI();  
+            statSlots[i].UpdateStatValueUI();
         }
     }
 

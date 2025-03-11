@@ -30,4 +30,10 @@ public class PlayerStats : CharacterStats
         ItemData_Equipment currentArmor = Inventory.instance.GetEquipment(EquipmentType.Armor);
         if (currentArmor != null) currentArmor.Effect(player.transform);
     }
+
+    public override void OnEvasion()
+    {
+        Debug.Log("Player avoid attack");
+        player.skillManager.dodge.CreateMirageOnDodge();
+    }
 }
