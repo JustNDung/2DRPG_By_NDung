@@ -28,10 +28,13 @@ public class PlayerCounterAttackState : PlayerState
                 {
                     stateTimer = 10; // any value bigger than 1
                     player.anim.SetBool("SuccessfulCounterAttack", true);
+
+                    player.skillManager.parry.UseSkill(); // going to use to restore health on parry.
+
                     if (canCreateClone)
                     {
                         canCreateClone = false;
-                        player.skillManager.clone.CreateCloneOnCounterAttack(detectedObject.transform);
+                        player.skillManager.parry.MakeMirageOnParry(detectedObject.transform);
                     }
                 }
             }

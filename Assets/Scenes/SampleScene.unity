@@ -8059,6 +8059,7 @@ GameObject:
   - component: {fileID: 492267876}
   - component: {fileID: 492267877}
   - component: {fileID: 492267878}
+  - component: {fileID: 492267879}
   m_Layer: 0
   m_Name: SkillManager
   m_TagString: Untagged
@@ -8094,11 +8095,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cooldown: 1.5
-  dashUnlocked: 0
   dashUnlockButton: {fileID: 1290670495}
-  cloneOnDashUnlocked: 0
   cloneOnDashUnlockButton: {fileID: 735962166}
-  cloneOnArrivalUnlocked: 0
   cloneOnArrivalUnlockButton: {fileID: 1249346298}
 --- !u!114 &492267874
 MonoBehaviour:
@@ -8131,7 +8129,6 @@ MonoBehaviour:
   canAttack: 0
   attackCheckRadius: 25
   cloneDelay: 0.4
-  createCloneOnCounterAttack: 0
   canDuplicateClone: 0
   createCloneRate: 35
   crystalInsteadOfClone: 0
@@ -8215,6 +8212,23 @@ MonoBehaviour:
   - {fileID: 923223968338680336, guid: 91f4fb8a3f459024f8ff0ab81be64aef, type: 3}
   - {fileID: 923223968338680336, guid: 91f4fb8a3f459024f8ff0ab81be64aef, type: 3}
   - {fileID: 923223968338680336, guid: 91f4fb8a3f459024f8ff0ab81be64aef, type: 3}
+--- !u!114 &492267879
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 492267871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1599825e78f0aa44eb9d243f1597dc99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 0
+  parryUnlockButton: {fileID: 1583858672}
+  restoreUnlockButton: {fileID: 613255275}
+  restoreHealthPercentage: 0.05
+  parryMirageUnlockButton: {fileID: 44230502}
 --- !u!1 &501982500
 GameObject:
   m_ObjectHideFlags: 0
