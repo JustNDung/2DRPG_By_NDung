@@ -4,6 +4,7 @@ public class PlayerManager : MonoBehaviour
 {
     public static PlayerManager instance;
     public Player player;
+    public int currency;
 
     private void Awake()
     {
@@ -15,5 +16,14 @@ public class PlayerManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+    }
+
+    public bool HaveEnoughMoney(int price) {
+        if (price > currency) {
+            Debug.Log("Not enough money");
+            return false;
+        }
+        currency -= price;
+        return true;
     }
 }

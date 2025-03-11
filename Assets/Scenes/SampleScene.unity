@@ -671,6 +671,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unlocked: 0
+  skillPrice: 0
   skillName: Parry with a mirage
   skillDescription: 
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
@@ -1251,6 +1252,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unlocked: 0
+  skillPrice: 0
   skillName: Dodge mirage
   skillDescription: 
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
@@ -2458,6 +2460,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unlocked: 0
+  skillPrice: 0
   skillName: Bullet sword
   skillDescription: 
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
@@ -3751,6 +3754,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unlocked: 0
+  skillPrice: 0
   skillName: Multiple mirage
   skillDescription: 
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
@@ -8090,6 +8094,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cooldown: 1.5
+  dashUnlocked: 0
+  dashUnlockButton: {fileID: 1290670495}
+  cloneOnDashUnlocked: 0
+  cloneOnDashUnlockButton: {fileID: 735962166}
+  cloneOnArrivalUnlocked: 0
+  cloneOnArrivalUnlockButton: {fileID: 1249346298}
 --- !u!114 &492267874
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8118,15 +8128,13 @@ MonoBehaviour:
   clonePrefab: {fileID: 6640543995736855837, guid: 5f5ff9e5ece7f2b489a264515ed3b819, type: 3}
   clonePoolSize: 10
   cloneDuration: 1.5
-  canAttack: 1
+  canAttack: 0
   attackCheckRadius: 25
   cloneDelay: 0.4
-  createCloneOnDashStart: 1
-  createCloneOnDashOver: 1
-  createCloneOnCounterAttack: 1
-  canDuplicateClone: 1
+  createCloneOnCounterAttack: 0
+  canDuplicateClone: 0
   createCloneRate: 35
-  crystalInsteadOfClone: 1
+  crystalInsteadOfClone: 0
 --- !u!114 &492267876
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8195,12 +8203,12 @@ MonoBehaviour:
   crystalDuration: 1.5
   crystalPrefab: {fileID: 923223968338680336, guid: 91f4fb8a3f459024f8ff0ab81be64aef, type: 3}
   cloneInsteadOfCrystal: 0
-  canExplode: 1
-  canMoveToEnemy: 1
+  canExplode: 0
+  canMoveToEnemy: 0
   moveSpeed: 5
   attackCheckRadius: 25
   amountOfStacks: 3
-  canUseMultiStacks: 1
+  canUseMultiStacks: 0
   multiStackCooldown: 4
   useTimeWindow: 2.5
   crystalLeft:
@@ -9522,6 +9530,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unlocked: 0
+  skillPrice: 0
   skillName: Parry - Hp/Energy
   skillDescription: 
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
@@ -11725,6 +11734,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unlocked: 0
+  skillPrice: 500
   skillName: Dash - "Here I am"
   skillDescription: 
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
@@ -13477,6 +13487,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unlocked: 0
+  skillPrice: 0
   skillName: Crystal
   skillDescription: 
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
@@ -15402,6 +15413,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unlocked: 0
+  skillPrice: 0
   skillName: Chainsaw sword
   skillDescription: 
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
@@ -16681,6 +16693,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unlocked: 0
+  skillPrice: 0
   skillName: Vulnerability
   skillDescription: 
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
@@ -17001,6 +17014,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unlocked: 0
+  skillPrice: 0
   skillName: Controlled destruction
   skillDescription: 
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
@@ -17281,6 +17295,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unlocked: 0
+  skillPrice: 0
   skillName: Mirage blink
   skillDescription: 
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
@@ -18925,6 +18940,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unlocked: 0
+  skillPrice: 5000
   skillName: Dash - "Actually here I am"
   skillDescription: 
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
@@ -19750,6 +19766,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unlocked: 0
+  skillPrice: 0
   skillName: Mutiple destruction
   skillDescription: 
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
@@ -20484,6 +20501,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unlocked: 0
+  skillPrice: 100
   skillName: Dash
   skillDescription: 
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
@@ -20942,6 +20960,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unlocked: 0
+  skillPrice: 0
   skillName: Time mirage
   skillDescription: 
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
@@ -21830,6 +21849,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unlocked: 0
+  skillPrice: 0
   skillName: Blackhole
   skillDescription: 
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
@@ -22336,6 +22356,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unlocked: 0
+  skillPrice: 0
   skillName: Bouncy sword
   skillDescription: 
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
@@ -22561,6 +22582,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unlocked: 0
+  skillPrice: 0
   skillName: Aggresive mirage
   skillDescription: 
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
@@ -23726,6 +23748,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unlocked: 0
+  skillPrice: 0
   skillName: Explosion
   skillDescription: 
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
@@ -23866,6 +23889,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 322639802}
+  currency: 10000
 --- !u!4 &1475798627
 Transform:
   m_ObjectHideFlags: 0
@@ -25087,6 +25111,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unlocked: 0
+  skillPrice: 0
   skillName: Dodge
   skillDescription: 
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
@@ -25335,6 +25360,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unlocked: 0
+  skillPrice: 0
   skillName: Parry
   skillDescription: 
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
@@ -25904,6 +25930,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unlocked: 0
+  skillPrice: 0
   skillName: Sword throw
   skillDescription: Throws a sword at specific direction.
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
@@ -26667,6 +26694,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unlocked: 0
+  skillPrice: 0
   skillName: Crystal mirage
   skillDescription: 
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
@@ -27020,6 +27048,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unlocked: 0
+  skillPrice: 0
   skillName: Time stop
   skillDescription: 'When enemy hit by sword, it''s time stops. '
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
