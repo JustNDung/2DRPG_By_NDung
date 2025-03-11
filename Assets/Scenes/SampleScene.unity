@@ -8199,11 +8199,16 @@ MonoBehaviour:
   cooldown: 0
   crystalDuration: 1.5
   crystalPrefab: {fileID: 923223968338680336, guid: 91f4fb8a3f459024f8ff0ab81be64aef, type: 3}
+  unlockCloneInsteadOfCrystalButton: {fileID: 1163160040}
   cloneInsteadOfCrystal: 0
+  unlockCrystalButton: {fileID: 868373496}
+  unlockExplodeButton: {fileID: 1474376354}
   canExplode: 0
+  unlockMovingCrystalButton: {fileID: 1150481798}
   canMoveToEnemy: 0
   moveSpeed: 5
   attackCheckRadius: 25
+  unlockMuiltiStackButton: {fileID: 1263207799}
   amountOfStacks: 3
   canUseMultiStacks: 0
   multiStackCooldown: 4

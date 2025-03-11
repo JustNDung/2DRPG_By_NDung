@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.UI;
 
 public class Crystal_Skill : Skill
 {
@@ -8,22 +9,71 @@ public class Crystal_Skill : Skill
     private GameObject currentCrystal;
 
     [Header("Crystal mirage")]
+    [SerializeField] private UI_SkillTreeSlot unlockCloneInsteadOfCrystalButton;
     [SerializeField] private bool cloneInsteadOfCrystal;
+    [Header("Crystal simple")]
+    [SerializeField] private UI_SkillTreeSlot unlockCrystalButton;
+    public bool crystalUnlocked { get; private set; }
     
     [Header("Explosive crystal")] 
+    [SerializeField] private UI_SkillTreeSlot unlockExplodeButton;
     [SerializeField] private bool canExplode;
 
     [Header("Moving crystal")] 
+    [SerializeField] private UI_SkillTreeSlot unlockMovingCrystalButton;
     [SerializeField] private bool canMoveToEnemy;
     [SerializeField] private float moveSpeed;
     [SerializeField] private float attackCheckRadius = 25f;
 
-    [Header("Multi stacking crystal")] [SerializeField]
-    private int amountOfStacks;
+    [Header("Multi stacking crystal")] 
+    [SerializeField] private UI_SkillTreeSlot unlockMuiltiStackButton;
+    [SerializeField] private int amountOfStacks;
     [SerializeField] private bool canUseMultiStacks;
     [SerializeField] private float multiStackCooldown;
     [SerializeField] private float useTimeWindow;
     [SerializeField] private List<GameObject> crystalLeft = new List<GameObject>();
+
+    protected override void Start() {
+        base.Start();
+
+        unlockCrystalButton.GetComponent<Button>().onClick.AddListener(() => UnlockCrystal());
+        unlockCloneInsteadOfCrystalButton.GetComponent<Button>().onClick.AddListener(() => UnlockCloneInsteadOfCrystal());
+        unlockExplodeButton.GetComponent<Button>().onClick.AddListener(() => UnlockExplode());
+        unlockMovingCrystalButton.GetComponent<Button>().onClick.AddListener(() => UnlockMovingCrystal());
+        unlockMuiltiStackButton.GetComponent<Button>().onClick.AddListener(() => UnlockMultiStack());
+    }
+
+    #region Unlock Skill Region
+    private void UnlockCrystal() {
+        if (unlockCrystalButton.unlocked) {
+            crystalUnlocked = true;
+        }
+    }
+
+    private void UnlockCloneInsteadOfCrystal() {
+        if (unlockCloneInsteadOfCrystalButton.unlocked) {
+            cloneInsteadOfCrystal = true;
+        }
+    }
+
+    private void UnlockExplode() {
+        if (unlockExplodeButton.unlocked) {
+            canExplode = true;
+        }
+    }
+
+    private void UnlockMovingCrystal() {
+        if (unlockMovingCrystalButton.unlocked) {
+            canMoveToEnemy = true;
+        }
+    }
+
+    private void UnlockMultiStack() {
+        if (unlockMuiltiStackButton.unlocked) {
+            canUseMultiStacks = true;
+        }
+    }
+    #endregion
     
     public override void UseSkill()
     {

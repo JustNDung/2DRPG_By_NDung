@@ -91,6 +91,10 @@ public class Player : Entity
         stateMachine.currentState.Update();
         CheckForDashInput();
 
+        if (Input.GetKeyDown(KeyCode.F) && skillManager.crystal.crystalUnlocked) {
+            skillManager.crystal.CanUseSkill();
+        }
+
         if (Input.GetKeyDown(KeyCode.Alpha1)) {
             Inventory.instance.UseFlask();
         }
