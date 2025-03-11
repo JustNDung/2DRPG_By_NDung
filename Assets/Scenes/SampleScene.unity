@@ -8125,14 +8125,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cooldown: 0
+  attackMultiplier: 0
   clonePrefab: {fileID: 6640543995736855837, guid: 5f5ff9e5ece7f2b489a264515ed3b819, type: 3}
   clonePoolSize: 10
   cloneDuration: 1.5
+  aggresiveCloneUnlockButton: {fileID: 1406672472}
+  aggresiveCloneAttackMultiplier: 0
+  cloneAttackUnlockButton: {fileID: 1306484096}
+  cloneAttackMultiplier: 0
   canAttack: 0
   attackCheckRadius: 25
   cloneDelay: 0.4
+  mutipleCloneUnlockButton: {fileID: 221087923}
+  mutipleCloneAttackMultiplier: 0
   canDuplicateClone: 0
   createCloneRate: 35
+  crystalInsteadOfCloneUnlockButton: {fileID: 1692111639}
   crystalInsteadOfClone: 0
 --- !u!114 &492267876
 MonoBehaviour:
