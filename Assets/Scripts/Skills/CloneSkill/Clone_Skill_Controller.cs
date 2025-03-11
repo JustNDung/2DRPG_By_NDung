@@ -7,6 +7,7 @@ public class Clone_Skill_Controller : MonoBehaviour
     private Animator anim;
     [SerializeField] private float colorLosingSpeed;
     private float cloneTimer;
+    private float attackMultiplier;
     private Color originalColor;
     [SerializeField] private Transform attackCheck;
     [SerializeField] private float attackCheckRadius = 0.8f;
@@ -38,15 +39,18 @@ public class Clone_Skill_Controller : MonoBehaviour
     }
     public void SetupClone(Transform newTransform, float cloneDuration, bool canAttack
         , Vector3 offset, Transform closestEnemy, bool canDuplicateClone
-        , float createClonerate, Player player)
+        , float createClonerate, Player player, float attackMultiplier)
     {
         if (canAttack)
         {
             anim.SetInteger(attackNumber, Random.Range(minAttackNumber, maxAttackNumber));
         }
+
         spriteRenderer.color = originalColor;
         transform.position = newTransform.position + offset;
         cloneTimer = cloneDuration;
+
+        this.attackMultiplier = attackMultiplier;
         this.closestEnemy = closestEnemy;
         this.canDuplicateClone = canDuplicateClone;
         this.createCloneRate = createClonerate;
@@ -68,8 +72,21 @@ public class Clone_Skill_Controller : MonoBehaviour
         {
             if (detectedObject.TryGetComponent(out Enemy enemy))
             {
-                player.characterStats.DoDamage(detectedObject.GetComponent<CharacterStats>());
+                //player.characterStats.DoDamage(detectedObject.GetComponent<CharacterStats>());
                 //enemy.DamageEffect();
+                PlayerStats playerStats = player.GetComponent<PlayerStats>();
+                EnemyStats enemyStats = enemy.GetComponent<EnemyStats>();
+
+                playerStats.CloneDoDamage(enemyStats, attackMultiplier);
+
+                if (player.skillManager.clone.canApplyOnHitEffect) {
+                    var equipment = Inventory.instance?.GetEquipment(EquipmentType.Weapon);
+                    if (equipment != null)
+                    {
+                       equipment.Effect(detectedObject.transform);
+                    }    
+                }
+
                 if (canDuplicateClone)
                 {
                     if (Random.Range(0, 100) < createCloneRate)

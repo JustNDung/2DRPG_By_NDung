@@ -362,7 +362,7 @@ public class CharacterStats : MonoBehaviour
 
     }
     
-    private bool CanAvoidAttack(CharacterStats target)
+    protected bool CanAvoidAttack(CharacterStats target)
     {
         float totalEvasion = target.evasion.GetValue() + target.agility.GetValue();
 
@@ -381,7 +381,7 @@ public class CharacterStats : MonoBehaviour
         return false;
     }
     
-    private bool CanCrit()
+    protected bool CanCrit()
     {
         float totalCritChance = critChance.GetValue() + agility.GetValue();
         
@@ -421,7 +421,7 @@ public class CharacterStats : MonoBehaviour
         }
     }
 
-    private float CalculateTotalDamageWithCritical(float damage)
+    protected float CalculateTotalDamageWithCritical(float damage)
     {
         float totalCritPower = (critPower.GetValue() + strength.GetValue()) * .01f; 
         float totalDamage = damage * totalCritPower;
@@ -429,7 +429,7 @@ public class CharacterStats : MonoBehaviour
         return totalDamage;
     }
     
-    private float CalculateTotalDamageWithArmor(CharacterStats target, float totalDamage)
+    protected float CalculateTotalDamageWithArmor(CharacterStats target, float totalDamage)
     {
         if (target.isChilled)
         {
