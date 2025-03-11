@@ -10,7 +10,7 @@ public class PlayerDashState : PlayerState
     public override void Enter()
     {
         base.Enter();
-        player.skillManager.clone.CreateCloneOnDashStart();
+        player.skillManager.dash.CloneOnDash();
         // player.skillManager.clone.CreateClone(player.transform, Vector3.zero);
         stateTimer = player.dashDuration;
     }
@@ -24,14 +24,14 @@ public class PlayerDashState : PlayerState
         }
         if (stateTimer < 0) {
             stateMachine.ChangeState(player.idleState);
-        }
+        }   
         
     }
 
     public override void Exit()
     {
         base.Exit();
-        player.skillManager.clone.CreateCloneOnDashOver();
+        player.skillManager.dash.CloneOnArrival();
         player.SetVelocity(0, rb.linearVelocity.y);
     }
 

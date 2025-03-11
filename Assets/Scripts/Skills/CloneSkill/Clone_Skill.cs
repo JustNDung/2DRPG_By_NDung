@@ -11,8 +11,6 @@ public class Clone_Skill : Skill
     [SerializeField] private bool canAttack;
     [SerializeField] private float attackCheckRadius = 25f;
     [SerializeField] private float cloneDelay = 0.4f;
-    [SerializeField] private bool createCloneOnDashStart;
-    [SerializeField] private bool createCloneOnDashOver;
     [SerializeField] private bool createCloneOnCounterAttack;
     [Header("Clone duplication")]
     [SerializeField] private bool canDuplicateClone;
@@ -44,21 +42,6 @@ public class Clone_Skill : Skill
         );
     }
     
-    public void CreateCloneOnDashStart()
-    {
-        if (createCloneOnDashStart)
-        {
-            CreateClone(player.transform, Vector3.zero);
-        }
-    }
-    
-    public void CreateCloneOnDashOver()
-    {
-        if (createCloneOnDashOver)
-        {
-            CreateClone(player.transform, Vector3.zero);
-        }
-    }
     
     public void CreateCloneOnCounterAttack(Transform clonePosition)
     {

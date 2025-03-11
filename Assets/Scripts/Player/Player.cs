@@ -137,6 +137,10 @@ public class Player : Entity
             return;
         }
 
+        if (!skillManager.dash.dashUnlocked) {
+            return;
+        }
+
         if (Input.GetKeyDown(KeyCode.LeftShift) && SkillManager.instance.dash.CanUseSkill()) {
             dashDir = Input.GetAxisRaw("Horizontal");
             if (dashDir == 0) {
