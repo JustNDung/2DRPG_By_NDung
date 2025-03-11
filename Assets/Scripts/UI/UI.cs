@@ -12,6 +12,11 @@ public class UI : MonoBehaviour
     public UI_CraftWindow craftWindow;
     public UI_SkillToolTip skillToolTip;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    private void Awake() {
+        SwitchTo(skillTreeUI);
+        // We need this to assign event on skill tree slots before we assign events on skill scripts
+    }
     void Start()
     {
         SwitchTo(null);

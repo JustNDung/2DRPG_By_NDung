@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.TextCore.Text;
 
 public class PlayerStats : CharacterStats
 {
@@ -35,5 +36,27 @@ public class PlayerStats : CharacterStats
     {
         Debug.Log("Player avoid attack");
         player.skillManager.dodge.CreateMirageOnDodge();
+    }
+
+    public void CloneDoDamage(CharacterStats target, float multiplier) {
+        if (CanAvoidAttack(target))
+        {
+            return;
+        }
+
+        float totalDamage = damage.GetValue() + strength.GetValue();
+        
+        if (multiplier > 0) {
+            totalDamage *= multiplier;
+        }
+        
+        totalDamage = CalculateTotalDamageWithArmor(target, totalDamage);
+        // Trừ giáp trước rồi mới nhân thêm % chí mạng nếu có.
+        if (CanCrit())
+        {
+            totalDamage = CalculateTotalDamageWithCritical(totalDamage);
+        }
+        target.TakeDamage(totalDamage);
+        DoMagicalDamage(target);
     }
 }

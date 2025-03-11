@@ -1,7 +1,10 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class BlackHole_Skill : Skill
 {
+    [SerializeField] private UI_SkillTreeSlot blackHoleUnlockButton;
+    public bool blackHoleUnlocked { get; private set; }
     [SerializeField] private GameObject blackHolePrefab;
     [SerializeField] private float maxSize;
     [SerializeField] private float growSpeed;
@@ -13,9 +16,15 @@ public class BlackHole_Skill : Skill
     
     private BlackHole_Skill_Controller blackHoleSkillController;
     
+    private void UnlockBlackHole() {
+        if (blackHoleUnlockButton.unlocked) {
+            blackHoleUnlocked = true;
+        }
+    }
     protected override void Start()
     {
         base.Start();
+        blackHoleUnlockButton.GetComponent<Button>().onClick.AddListener(() => UnlockBlackHole());
     }
 
     protected override void Update()

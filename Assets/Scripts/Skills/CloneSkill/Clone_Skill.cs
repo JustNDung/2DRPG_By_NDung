@@ -87,6 +87,7 @@ public class Clone_Skill : Skill
             , FindClosestEnemy(clone.transform, attackCheckRadius), canDuplicateClone
             , createCloneRate
             , player
+            , attackMultiplier
         );
     }
     
