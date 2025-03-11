@@ -21,7 +21,7 @@ public class PlayerGroundedState : PlayerState
         {
             stateMachine.ChangeState(player.blackHoleState);
         }
-        if (Input.GetKeyDown(KeyCode.Mouse1) && HasNoSword())
+        if (Input.GetKeyDown(KeyCode.Mouse1) && HasNoSword() && player.skillManager.sword.swordUnlocked)
         {
             stateMachine.ChangeState(player.aimSwordState);
         }

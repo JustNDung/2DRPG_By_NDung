@@ -227,10 +227,17 @@ public class Sword_Skill_Controller : MonoBehaviour
 
     private void SwordSkillDamage(Enemy enemy)
     {
-        player.characterStats.DoDamage(enemy.GetComponent<CharacterStats>());
+        EnemyStats enemyStats = enemy.GetComponent<EnemyStats>();
+        player.characterStats.DoDamage(enemyStats);
 
-        enemy.FreezeTimeFor(freezeTimeDuration);
+        if (player.skillManager.sword.timeStopUnlocked) {
+            enemy.FreezeTimeFor(freezeTimeDuration);
+        }
 
+        if (player.skillManager.sword.vulnerableUnlocked) {
+            enemyStats.MakeVulnerableFor(freezeTimeDuration);
+        }
+        
         ItemData_Equipment equipmentAmulet = Inventory.instance.GetEquipment(EquipmentType.Amulet);
 
         if (equipmentAmulet != null) {

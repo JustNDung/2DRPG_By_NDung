@@ -5534,7 +5534,7 @@ MonoBehaviour:
   ignitedDamage: 0
   defaultCritChance: 150
   damage:
-    baseValue: 0
+    baseValue: 10
     modifiers: []
   critChance:
     baseValue: 0
@@ -5545,6 +5545,7 @@ MonoBehaviour:
   evasionBoostWhenShocked: 20
   armorReductionWhenChilled: 0.8
   currentHp: 0
+  vulnerableDamageMutiplier: 1.1
 --- !u!114 &322639808
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8147,20 +8148,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cooldown: 0
   swordType: 0
+  bounceUnlockButton: {fileID: 1380092922}
   amountOfBounce: 4
   bounceGravity: 1
   bounceSpeed: 20
+  pierceUnlockButton: {fileID: 83601520}
   amountOfPierce: 2
   pierceGravity: 1
+  spinUnlockButton: {fileID: 997613987}
   hitCooldown: 0.1
   maxTravelDistance: 7
   spinDuration: 2
   spinGravity: 1
+  swordUnlockButton: {fileID: 1627042623}
   swordPrefab: {fileID: 6187332881446191601, guid: a3f53a4daf0433a4fac205ebdc075ba7, type: 3}
   launchForce: {x: 35, y: 25}
   swordGravity: 0.5
   freezeTimeDuration: 1.5
   returnSpeed: 15
+  timeStopUnlockButton: {fileID: 1730557212}
+  vulnerableUnlockButton: {fileID: 1122348637}
   numberOfDots: 20
   spaceBetweenDots: 0.07
   dotPrefab: {fileID: 224237490750937652, guid: eadb2e5074703a84a97648b959a08307, type: 3}
@@ -11114,6 +11121,7 @@ MonoBehaviour:
   evasionBoostWhenShocked: 20
   armorReductionWhenChilled: 0.8
   currentHp: 0
+  vulnerableDamageMutiplier: 1.1
   level: 7
   percentageModifier: 0.4
 --- !u!70 &714999941
@@ -24690,6 +24698,7 @@ MonoBehaviour:
   evasionBoostWhenShocked: 20
   armorReductionWhenChilled: 0.8
   currentHp: 0
+  vulnerableDamageMutiplier: 1.1
   level: 7
   percentageModifier: 0.4
 --- !u!114 &1533652387
