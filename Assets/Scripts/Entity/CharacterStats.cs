@@ -345,6 +345,10 @@ public class CharacterStats : MonoBehaviour
 
         onHealthChanged();
     }
+
+    public virtual void OnEvasion() {
+
+    }
     
     private bool CanAvoidAttack(CharacterStats target)
     {
@@ -358,6 +362,7 @@ public class CharacterStats : MonoBehaviour
         if (Random.Range(0, 100) < totalEvasion)
         {
             Debug.Log("Missed");
+            target.OnEvasion();
             return true;
         }
 
