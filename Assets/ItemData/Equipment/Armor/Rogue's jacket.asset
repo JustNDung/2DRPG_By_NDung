@@ -20,6 +20,7 @@ MonoBehaviour:
   itemCoolDown: 0
   itemEffects:
   - {fileID: 11400000, guid: 9bc69d300b0ed494daa2bf7eba933fed, type: 2}
+  itemEffectDescription: Increase evasion on each taken hit.
   strength: 0
   agility: 5
   intelligence: 0
@@ -35,3 +36,4 @@ MonoBehaviour:
   iceDamage: 0
   lightDamage: 0
   craftingMaterials: []
+  maxDescriptionLength: 5

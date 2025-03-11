@@ -21,6 +21,7 @@ MonoBehaviour:
   itemEffects:
   - {fileID: 11400000, guid: db32af03fe49a1b4a93d607718fbc48b, type: 2}
   - {fileID: 11400000, guid: b3be0edb331d0fe4e965171ecf7cf1c0, type: 2}
+  itemEffectDescription: Each third attack you launch ice and fire projectile.
   strength: 0
   agility: 0
   intelligence: 0
