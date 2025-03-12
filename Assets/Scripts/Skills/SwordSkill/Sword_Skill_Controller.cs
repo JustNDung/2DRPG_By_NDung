@@ -206,6 +206,8 @@ public class Sword_Skill_Controller : MonoBehaviour
         rb.constraints = RigidbodyConstraints2D.FreezeAll;
         transform.parent = null;
         isReturning = true;
+
+        // sword.skill.setcooldown
     }
 
     private void OnTriggerEnter2D(Collider2D other)

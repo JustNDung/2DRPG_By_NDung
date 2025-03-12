@@ -26,4 +26,6 @@ public class PlayerManager : MonoBehaviour
         currency -= price;
         return true;
     }
+
+    public int CurrentCurrencyAmount() => currency;
 }
