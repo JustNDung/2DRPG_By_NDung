@@ -25,7 +25,7 @@ public class Inventory : MonoBehaviour
     private UI_StatSlot[] statSlots;
 
     [Header("Item cooldown")]
-    private float flaskCooldown;
+    public float flaskCooldown {get; private set;}
     private float armorCooldown;
     private float lastTimeFlaskUsed;
     private float lastTimeUseArmor;

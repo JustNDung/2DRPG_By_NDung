@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,7 +7,14 @@ public class UI_InGame : MonoBehaviour
     [SerializeField] private PlayerStats playerStats;
     [SerializeField] private Slider slider;
     [SerializeField] private Image dashImage;
-    [SerializeField] private float dashCooldown;
+    [SerializeField] private Image parryImage;
+    [SerializeField] private Image crystalImage;
+    [SerializeField] private Image swordImage;
+    [SerializeField] private Image blackHoleImage;
+    [SerializeField] private Image flaskImage;
+
+    [SerializeField] private TextMeshProUGUI currentSouls;
+    private SkillManager skills;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -14,16 +22,44 @@ public class UI_InGame : MonoBehaviour
             playerStats.onHealthChanged += UpdateHealthUI;
         }
 
-        dashCooldown = SkillManager.instance.dash.cooldown;
+        skills = SkillManager.instance;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.LeftShift)) {
+        currentSouls.text = PlayerManager.instance.CurrentCurrencyAmount().ToString("#,#");
+        if (Input.GetKeyDown(KeyCode.LeftShift) && skills.dash.dashUnlocked) {
             SetCooldownOf(dashImage); 
         }
-        CheckCooldownOf(dashImage, dashCooldown);
+
+        if (Input.GetKeyDown(KeyCode.Q) && skills.parry.parryUnlocked) {
+            SetCooldownOf(parryImage);
+        }
+
+        if (Input.GetKeyDown(KeyCode.F) && skills.crystal.crystalUnlocked) {
+            SetCooldownOf(crystalImage);
+        }
+
+        if (Input.GetKeyDown(KeyCode.Mouse1) && skills.sword.swordUnlocked) {
+            SetCooldownOf(swordImage);
+        }
+
+        if (Input.GetKeyDown(KeyCode.R) && skills.blackHole.blackHoleUnlocked) {
+            SetCooldownOf(blackHoleImage); 
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha1) && Inventory.instance.GetEquipment(EquipmentType.Flask) != null) {
+            SetCooldownOf(flaskImage);
+        }
+
+        CheckCooldownOf(dashImage, skills.dash.cooldown);
+        CheckCooldownOf(parryImage, skills.parry.cooldown);
+        CheckCooldownOf(crystalImage, skills.crystal.cooldown);
+        CheckCooldownOf(swordImage, skills.sword.cooldown);
+        CheckCooldownOf(blackHoleImage, skills.blackHole.cooldown);
+
+        CheckCooldownOf(flaskImage, Inventory.instance.flaskCooldown);
     }
 
     private void UpdateHealthUI()
@@ -37,7 +73,7 @@ public class UI_InGame : MonoBehaviour
             image.fillAmount = 1;
         }
     }
-    
+
     /// <summary>
     /// Updates the fill amount of the given image to reflect the cooldown progress.
     /// </summary>
