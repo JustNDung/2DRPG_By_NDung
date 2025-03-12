@@ -7,6 +7,7 @@ public class UI : MonoBehaviour
     [SerializeField] private GameObject skillTreeUI;
     [SerializeField] private GameObject craftUI;
     [SerializeField] private GameObject optionUI;
+    [SerializeField] private GameObject inGameUI;
     public UI_ItemToolTip itemToolTip;
     public UI_StatToolTip statToolTip;
     public UI_CraftWindow craftWindow;
@@ -19,7 +20,7 @@ public class UI : MonoBehaviour
     }
     void Start()
     {
-        SwitchTo(null);
+        SwitchTo(inGameUI);
 
         itemToolTip.gameObject.SetActive(false);
         statToolTip.gameObject.SetActive(false);
@@ -67,9 +68,19 @@ public class UI : MonoBehaviour
     public void SwitchWithKeyTo(GameObject menu) {
         if (menu != null && menu.activeSelf) {
             menu.SetActive(false);
+            CheckForInGameUI();
             return;
         }
 
         SwitchTo(menu);
+    }
+
+    private void CheckForInGameUI() {
+        for (int i = 0; i < transform.childCount; i++) {
+            if (transform.GetChild(i).gameObject.activeSelf) {
+                return;
+            }
+        }
+        SwitchTo(inGameUI);
     }
 }
