@@ -17,10 +17,13 @@ public class PlayerGroundedState : PlayerState
     {
         base.Update();
 
+        //TODO:
+        //Vẫn vào blackHoleState, swordState, parryState mặc dù skill đang cooldown
         if (Input.GetKeyDown(KeyCode.R) && player.skillManager.blackHole.blackHoleUnlocked)
         {
             stateMachine.ChangeState(player.blackHoleState);
         }
+
         if (Input.GetKeyDown(KeyCode.Mouse1) && HasNoSword() && player.skillManager.sword.swordUnlocked)
         {
             stateMachine.ChangeState(player.aimSwordState);
