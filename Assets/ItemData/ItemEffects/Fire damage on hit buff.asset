@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4199a995077bca4abad910c5a849a5e, type: 3}
   m_Name: Fire damage on hit buff
   m_EditorClassIdentifier: 
+  effectDescription: Increase fire damage on hit.
   buffType: 11
   buffAmount: 3
   buffDuration: 2

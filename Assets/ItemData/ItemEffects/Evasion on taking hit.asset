@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4199a995077bca4abad910c5a849a5e, type: 3}
   m_Name: Evasion on taking hit
   m_EditorClassIdentifier: 
+  effectDescription: Increase evasion on each hit taken.
   buffType: 9
   buffAmount: 15
   buffDuration: 1.5
