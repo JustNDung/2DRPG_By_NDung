@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68ee3d7bf5951bb42943115bc1dbe5fc, type: 3}
   m_Name: Heal on hit
   m_EditorClassIdentifier: 
+  effectDescription: Heal you for 10% on hit.
   healPercentage: 0.1

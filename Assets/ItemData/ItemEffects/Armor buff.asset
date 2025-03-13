@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4199a995077bca4abad910c5a849a5e, type: 3}
   m_Name: Armor buff
   m_EditorClassIdentifier: 
+  effectDescription: Give 50 armors in 7 seconds.
   buffType: 8
   buffAmount: 50
   buffDuration: 7

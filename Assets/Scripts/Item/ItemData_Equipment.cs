@@ -18,9 +18,6 @@ public class ItemData_Equipment : ItemData
     [Header("Unique effect")]
     public float itemCoolDown;
     public ItemEffect[] itemEffects;
-    [TextArea]
-    public string itemEffectDescription;
-
     [Header("Major stats")] public float strength;
     public float agility;
     public float intelligence;
@@ -119,6 +116,14 @@ public class ItemData_Equipment : ItemData
         AddItemDescription(iceDamage, "Ice Damage");
         AddItemDescription(lightDamage, "Lightning Damage");
 
+        for (int i = 0; i < itemEffects.Length; i++) {
+            if (itemEffects[i].effectDescription.Length > 0) {
+                sb.AppendLine();
+                sb.Append("Unique: " + itemEffects[i].effectDescription);
+                descriptionLength++;
+            }
+        }
+
         if (descriptionLength < maxDescriptionLength) {
             for (int i = 0; i < maxDescriptionLength - descriptionLength; i++) {
                 sb.AppendLine();
@@ -126,10 +131,6 @@ public class ItemData_Equipment : ItemData
             }
         } 
 
-        if (itemEffectDescription.Length > 0) {
-            sb.AppendLine();
-            sb.Append(itemEffectDescription);
-        }
         return sb.ToString();
     }
 

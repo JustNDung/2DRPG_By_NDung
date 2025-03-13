@@ -72,24 +72,7 @@ public class UI_ItemSlot : MonoBehaviour, IPointerDownHandler, IPointerEnterHand
             return;
         }
 
-        Vector2 mousePosition = Input.mousePosition;
-        float xOffset = 0;
-        float yOffset = 0;
-        
-        if (mousePosition.x > 600) {
-            xOffset = -300;
-        } else {
-            xOffset = 300;
-        }
-
-        if (mousePosition.y > 600) {
-            yOffset = -300;
-        } else {
-            yOffset = 300;
-        }
-
         ui.itemToolTip.ShowToolTip(item.data as ItemData_Equipment);
-        ui.itemToolTip.transform.position = new Vector2(mousePosition.x + xOffset, mousePosition.y + yOffset);
     }
 
     public virtual void OnPointerExit(PointerEventData eventData)

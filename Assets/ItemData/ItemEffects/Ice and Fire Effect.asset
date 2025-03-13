@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28e937437711fdb49ac3403e39172791, type: 3}
   m_Name: Ice and Fire Effect
   m_EditorClassIdentifier: 
+  effectDescription: Create ice and fire on 3rd attack
   comboCounter: 2
   iceAndFirePrefab: {fileID: 6166215952839663222, guid: 88203bc2451104c4c99deea30495fd67, type: 3}
   xVelocity: 10

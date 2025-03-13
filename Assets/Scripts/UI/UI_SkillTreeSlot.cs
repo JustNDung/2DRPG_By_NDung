@@ -58,7 +58,7 @@ public class UI_SkillTreeSlot : MonoBehaviour, IPointerEnterHandler, IPointerExi
     /// </summary>
     /// <param name="eventData">The pointer event data.</param>
     public void OnPointerEnter(PointerEventData eventData) {
-        ui.skillToolTip.ShowToolTip(skillDescription, skillName);
+        ui.skillToolTip.ShowToolTip(skillDescription, skillName, skillPrice);
     }
 
     public void OnPointerExit(PointerEventData eventData) {

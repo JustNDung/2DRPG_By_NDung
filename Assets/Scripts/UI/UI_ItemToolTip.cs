@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-public class UI_ItemToolTip : MonoBehaviour
+public class UI_ItemToolTip : UI_ToolTip
 {
     [SerializeField] private TextMeshProUGUI itemNameText;
     [SerializeField] private TextMeshProUGUI itemDescriptionText;
@@ -23,11 +23,8 @@ public class UI_ItemToolTip : MonoBehaviour
         itemTypeText.text = item.equipmentType.ToString();
         itemDescriptionText.text = item.GetDescription();
 
-        if (itemNameText.text.Length > maxNumberOfLetters) {
-            itemNameText.fontSize *= .07f;
-        } else {
-            itemNameText.fontSize = initialFontSize;
-        }
+        AdjustFontSize(itemNameText);
+        AdjustPostion();
 
         gameObject.SetActive(true);
     }
