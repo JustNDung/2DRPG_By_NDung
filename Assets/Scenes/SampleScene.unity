@@ -28010,6 +28010,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9f87c592e54e4842ba8e39964779097, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  fileName: data.ndung
 --- !u!4 &1545207291
 Transform:
   m_ObjectHideFlags: 0

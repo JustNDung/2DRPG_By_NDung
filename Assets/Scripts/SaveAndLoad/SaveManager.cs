@@ -4,11 +4,14 @@ using System.Linq;
 
 public class SaveManager : MonoBehaviour
 {
+    public static SaveManager instance;
+    [SerializeField] private string fileName;
     private GameData gameData;
     private List<ISaveManager> saveManagers;
-    public static SaveManager instance;
+    private FileDataHandler dataHandler;
 
     private void Start() {
+        dataHandler = new FileDataHandler(Application.persistentDataPath, fileName);
         saveManagers = FindAllSaveManagers();
         LoadGame();
     }
@@ -26,6 +29,7 @@ public class SaveManager : MonoBehaviour
     }
 
     public void LoadGame() {
+        gameData = dataHandler.Load();
         if (this.gameData == null) {
             Debug.Log("No saved data found");
             NewGame();
@@ -39,10 +43,12 @@ public class SaveManager : MonoBehaviour
     }
 
     public void SaveGame() {
+
         foreach(ISaveManager saveManager in saveManagers) {
             saveManager.SaveData(ref gameData);
         }
-        Debug.Log("Saved currency " + gameData.currency);
+        dataHandler.Save(gameData);
+        
     }
 
     private void OnApplicationQuit() {
