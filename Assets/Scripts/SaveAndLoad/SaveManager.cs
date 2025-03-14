@@ -10,11 +10,6 @@ public class SaveManager : MonoBehaviour
     private List<ISaveManager> saveManagers;
     private FileDataHandler dataHandler;
 
-    private void Start() {
-        dataHandler = new FileDataHandler(Application.persistentDataPath, fileName);
-        saveManagers = FindAllSaveManagers();
-        LoadGame();
-    }
     private void Awake() {
     
         if (instance == null) {
@@ -22,6 +17,10 @@ public class SaveManager : MonoBehaviour
         } else {
             Destroy(gameObject);
         }
+
+        dataHandler = new FileDataHandler(Application.persistentDataPath, fileName);
+        saveManagers = FindAllSaveManagers();
+        LoadGame();
     }
 
     public void NewGame() {

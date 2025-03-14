@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 
 public class Inventory : MonoBehaviour, ISaveManager
@@ -29,6 +30,9 @@ public class Inventory : MonoBehaviour, ISaveManager
     private float armorCooldown;
     private float lastTimeFlaskUsed;
     private float lastTimeUseArmor;
+    
+    [Header("Database")]
+    public List<InventoryItem> loadedItem;
     
     private void Awake()
     {
@@ -63,6 +67,15 @@ public class Inventory : MonoBehaviour, ISaveManager
 
     private void AddStartingEquipment()
     { 
+        if (loadedItem.Count > 0) {
+            foreach (InventoryItem item in loadedItem) {
+                for (int i = 0; i < item.stackSize; i++) {
+                    AddItem(item.data);
+                }
+            }
+            return;
+        }
+
         for (int i = 0; i < startingEquipment.Count; i++)
         {
             if (startingEquipment[i] != null) {
@@ -331,9 +344,29 @@ public class Inventory : MonoBehaviour, ISaveManager
         return false;
     }
 
+    /// <summary>
+    /// Loads the player's inventory data from the provided game data.
+    /// </summary>
+    /// <param name="gameData">The game data containing the inventory information to load.</param>
+    /// <remarks>
+    /// This method retrieves the item database and iterates through the inventory data in the game data.
+    /// For each item entry, it matches the item ID with the database, creates a new inventory item with the 
+    /// specified stack size, and adds it to the loaded items list.
+    /// </remarks>
     public void LoadData(GameData gameData)
     {
-        Debug.Log("Items loaded");
+        List<ItemData> itemDatabase = GetItemDatabase();
+
+        foreach(KeyValuePair<string, int> pair in gameData.inventory) {
+            foreach(var item in itemDatabase) {
+                if (item != null && item.itemId == pair.Key) {
+                    InventoryItem newItem = new InventoryItem(item);
+                    newItem.stackSize = pair.Value;
+
+                    loadedItem.Add(newItem);
+                }
+            }
+        }
     }
 
     public void SaveData(ref GameData gameData)
@@ -343,5 +376,19 @@ public class Inventory : MonoBehaviour, ISaveManager
         foreach(KeyValuePair<ItemData, InventoryItem> pair in inventoryDictionary) {
             gameData.inventory.Add(pair.Key.itemId, pair.Value.stackSize);
         }
+
+    }
+
+    private List<ItemData> GetItemDatabase() {
+        List<ItemData> itemDatabase = new List<ItemData>();
+        string[] assetNames = AssetDatabase.FindAssets("", new[] {"Assets/ItemData/Equipment"});
+
+        foreach(string SOName in assetNames) {
+            var SOPath = AssetDatabase.GUIDToAssetPath(SOName);
+            var itemData = AssetDatabase.LoadAssetAtPath<ItemData>(SOPath);
+            itemDatabase.Add(itemData);
+        }     
+
+        return itemDatabase;
     }
 }
