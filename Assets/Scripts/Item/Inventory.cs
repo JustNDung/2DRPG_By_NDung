@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Inventory : MonoBehaviour
+public class Inventory : MonoBehaviour, ISaveManager
 {
     public static Inventory instance;
     [SerializeField] private List<ItemData> startingEquipment;
@@ -329,5 +329,19 @@ public class Inventory : MonoBehaviour
         }
         Debug.Log("Armor is on cooldown");
         return false;
+    }
+
+    public void LoadData(GameData gameData)
+    {
+        Debug.Log("Items loaded");
+    }
+
+    public void SaveData(ref GameData gameData)
+    {
+        gameData.inventory.Clear();
+
+        foreach(KeyValuePair<ItemData, InventoryItem> pair in inventoryDictionary) {
+            gameData.inventory.Add(pair.Key.itemId, pair.Value.stackSize);
+        }
     }
 }
