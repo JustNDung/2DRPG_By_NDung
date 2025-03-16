@@ -134,6 +134,17 @@ public class Sword_Skill : Skill
 
     #region Unlock region
 
+    protected override void CheckUnlock()
+    {
+        base.CheckUnlock();
+        UnlockSword();
+        UnlockBounce();
+        UnlockPierce();
+        UnlockSpin();
+        UnlockTimeStop();
+        UnlockVulnerable();
+        // Unlock in execution order.
+    }
     private void UnlockTimeStop() {
         if (timeStopUnlockButton.unlocked) {
             timeStopUnlocked = true;

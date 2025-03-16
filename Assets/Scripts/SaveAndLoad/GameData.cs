@@ -5,12 +5,14 @@ using System.Collections.Generic;
 public class GameData 
 {
     public int currency;
+    public SerializableDictionary<string, bool> skillTree;
     public SerializableDictionary<string, int> inventory;
     public List<string> equimentId;
 
     public GameData() {
         this.currency = 0;
         inventory = new SerializableDictionary<string, int>();
+        skillTree = new SerializableDictionary<string, bool>();
         equimentId = new List<string>();
     }
 }

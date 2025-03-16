@@ -13,6 +13,13 @@ public class Dash_Skill : Skill
     public bool cloneOnArrivalUnlocked { get; private set; }
     [SerializeField] private UI_SkillTreeSlot cloneOnArrivalUnlockButton;
 
+    protected override void CheckUnlock()
+    {
+        base.CheckUnlock();
+        UnlockDash();
+        UnlockCloneOnDash();
+        UnlockCloneOnArrival();
+    }
     private void UnlockDash() {
         if (dashUnlockButton.unlocked && !dashUnlocked) {
             dashUnlocked = true;
