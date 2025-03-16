@@ -83,6 +83,7 @@ public class UI_SkillTreeSlot : MonoBehaviour, IPointerEnterHandler, IPointerExi
 
     public void SaveData(ref GameData gameData)
     {
+        Debug.Log("Saved skill tree");
         if (gameData.skillTree.TryGetValue(skillName, out bool value)) {
             gameData.skillTree.Remove(skillName);
             gameData.skillTree.Add(skillName, unlocked);
