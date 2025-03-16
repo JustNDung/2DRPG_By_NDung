@@ -37,6 +37,7 @@ public class FileDataHandler
             string dataToStore = JsonUtility.ToJson(gameData, true); // Convert to JSON
 
             if (encrypt) {
+                Debug.Log("Encrypting");
                 dataToStore = EncryptDecrypt(dataToStore);
             }
             

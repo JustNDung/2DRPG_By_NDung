@@ -12,7 +12,7 @@ public class SaveManager : MonoBehaviour
     private FileDataHandler dataHandler;
 
     [ContextMenu("Delete Save Data")]
-    private void DeleteSaveData() {
+    public void DeleteSaveData() {
         dataHandler = new FileDataHandler(Application.persistentDataPath, fileName, encrypt);
         dataHandler.Delete();
     }
@@ -64,5 +64,13 @@ public class SaveManager : MonoBehaviour
     private List<ISaveManager> FindAllSaveManagers() {
         IEnumerable<ISaveManager> saveManagers = FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None).OfType<ISaveManager>();
         return new List<ISaveManager>(saveManagers);
+    }
+
+    public bool HasSavedData() {
+        if (dataHandler.Load() != null) {
+            return true;
+        }
+
+        return false;
     }
 }
