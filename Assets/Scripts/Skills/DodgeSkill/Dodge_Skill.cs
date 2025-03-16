@@ -16,8 +16,15 @@ public class Dodge_Skill : Skill
         unlockDodgeButton.GetComponent<Button>().onClick.AddListener(() => UnlockDodge());
         unlockMirageDodgeButton.GetComponent<Button>().onClick.AddListener(() => UnlockMirageDodge());
     }
+
+    protected override void CheckUnlock() {
+        // Skip initial unlock check, will be handled by button click
+        UnlockDodge();
+        UnlockMirageDodge();
+    }
+    
     private void UnlockDodge() {
-        if (unlockDodgeButton.unlocked && !dodgeUnlocked) {
+        if (unlockDodgeButton.unlocked && !dodgeUnlocked && Inventory.instance != null) {
             player.characterStats.evasion.AddModifier(evasionAmount);
             Inventory.instance.UpdateStatsUI();
             dodgeUnlocked = true;
@@ -25,7 +32,7 @@ public class Dodge_Skill : Skill
     }
 
     private void UnlockMirageDodge() {
-        if (unlockMirageDodgeButton.unlocked) {
+        if (unlockMirageDodgeButton.unlocked && !dodgeMirageUnlocked) {
             dodgeMirageUnlocked = true;
         }
     }

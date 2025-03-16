@@ -45,6 +45,16 @@ public class Clone_Skill : Skill
     }
 
     #region Unlock region
+
+    protected override void CheckUnlock()
+    {
+        base.CheckUnlock();
+        UnlockCloneAttack();
+        UnlockMutipleClone();
+        UnlockCrystalInsteadOfClone();
+        UnlockAggresiveClone();
+    }
+
     private void UnlockCloneAttack() {
         if (cloneAttackUnlockButton.unlocked) {
             canAttack = true;

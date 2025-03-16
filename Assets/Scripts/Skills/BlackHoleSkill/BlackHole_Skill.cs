@@ -32,6 +32,12 @@ public class BlackHole_Skill : Skill
         base.Update();
     }
 
+    protected override void CheckUnlock()
+    {
+        base.CheckUnlock();
+        UnlockBlackHole();
+    }
+
     public override bool CanUseSkill()
     {
         return base.CanUseSkill();

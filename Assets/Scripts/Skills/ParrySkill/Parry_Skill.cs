@@ -32,6 +32,14 @@ public class Parry_Skill : Skill
         }
     }
 
+    protected override void CheckUnlock()
+    {
+        base.CheckUnlock();
+        UnlockParry();
+        UnlockRestore();
+        UnlockParryMirage();
+    }
+
     private void UnlockParry() {
         if (parryUnlockButton.unlocked) {
             parryUnlocked = true;
