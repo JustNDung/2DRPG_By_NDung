@@ -401,6 +401,10 @@ public class Inventory : MonoBehaviour, ISaveManager
 
     }
 
+    /// <summary>
+    /// Loads all ItemData assets from the "Assets/ItemData/Items" directory and returns them in a list.
+    /// </summary>
+    /// <returns>A list of all item data assets in the "Assets/ItemData/Items" directory.</returns>
     private List<ItemData> GetItemDatabase() {
         List<ItemData> itemDatabase = new List<ItemData>();
         string[] assetNames = AssetDatabase.FindAssets("", new[] {"Assets/ItemData/Items"});
