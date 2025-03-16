@@ -33,6 +33,7 @@ public class Inventory : MonoBehaviour, ISaveManager
     
     [Header("Database")]
     public List<InventoryItem> loadedItem;
+    public List<ItemData_Equipment> loadedEquipment;
     
     private void Awake()
     {
@@ -66,7 +67,11 @@ public class Inventory : MonoBehaviour, ISaveManager
     }
 
     private void AddStartingEquipment()
-    { 
+    {   
+        foreach(ItemData_Equipment item in loadedEquipment) {
+            EquipItem(item);
+        }
+
         if (loadedItem.Count > 0) {
             foreach (InventoryItem item in loadedItem) {
                 for (int i = 0; i < item.stackSize; i++) {
@@ -367,21 +372,38 @@ public class Inventory : MonoBehaviour, ISaveManager
                 }
             }
         }
+
+        foreach(string itemId in gameData.equimentId) {
+            foreach(var item in itemDatabase) {
+                if (item != null && item.itemId == itemId) {
+                    loadedEquipment.Add(item as ItemData_Equipment);
+                }
+            }
+        }
     }
 
     public void SaveData(ref GameData gameData)
     {
         gameData.inventory.Clear();
+        gameData.equimentId.Clear();
 
         foreach(KeyValuePair<ItemData, InventoryItem> pair in inventoryDictionary) {
             gameData.inventory.Add(pair.Key.itemId, pair.Value.stackSize);
+        }
+
+        foreach(KeyValuePair<ItemData, InventoryItem> pair in stashDictionary) {
+            gameData.inventory.Add(pair.Key.itemId, pair.Value.stackSize);
+        }
+
+        foreach(KeyValuePair<ItemData_Equipment, InventoryItem> pair in equipmentDictionary) {
+            gameData.equimentId.Add(pair.Key.itemId);
         }
 
     }
 
     private List<ItemData> GetItemDatabase() {
         List<ItemData> itemDatabase = new List<ItemData>();
-        string[] assetNames = AssetDatabase.FindAssets("", new[] {"Assets/ItemData/Equipment"});
+        string[] assetNames = AssetDatabase.FindAssets("", new[] {"Assets/ItemData/Items"});
 
         foreach(string SOName in assetNames) {
             var SOPath = AssetDatabase.GUIDToAssetPath(SOName);

@@ -7778,7 +7778,7 @@ RectTransform:
   m_Father: {fileID: 527761065}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -12596,7 +12596,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &714999935
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19252,6 +19252,18 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 65fd820c7490e9045902c4df33427f95, type: 2}
   - {fileID: 11400000, guid: d8905be6697ecd14bb1051b3ebf425c9, type: 2}
   - {fileID: 11400000, guid: 120344c8bd163954f8956eb5f1d16f95, type: 2}
+  - {fileID: 11400000, guid: 120344c8bd163954f8956eb5f1d16f95, type: 2}
+  - {fileID: 11400000, guid: 120344c8bd163954f8956eb5f1d16f95, type: 2}
+  - {fileID: 11400000, guid: 120344c8bd163954f8956eb5f1d16f95, type: 2}
+  - {fileID: 11400000, guid: 120344c8bd163954f8956eb5f1d16f95, type: 2}
+  - {fileID: 11400000, guid: 120344c8bd163954f8956eb5f1d16f95, type: 2}
+  - {fileID: 11400000, guid: 120344c8bd163954f8956eb5f1d16f95, type: 2}
+  - {fileID: 11400000, guid: 9ce6471d3b0264d4180109987289798d, type: 2}
+  - {fileID: 11400000, guid: 9ce6471d3b0264d4180109987289798d, type: 2}
+  - {fileID: 11400000, guid: 9ce6471d3b0264d4180109987289798d, type: 2}
+  - {fileID: 11400000, guid: 9ce6471d3b0264d4180109987289798d, type: 2}
+  - {fileID: 11400000, guid: 9ce6471d3b0264d4180109987289798d, type: 2}
+  - {fileID: 11400000, guid: 9ce6471d3b0264d4180109987289798d, type: 2}
   - {fileID: 11400000, guid: 9ce6471d3b0264d4180109987289798d, type: 2}
   - {fileID: 11400000, guid: b0b9b5ffcd52e5c458944d590dbf058f, type: 2}
   - {fileID: 11400000, guid: 3b6ef4dcdc7db1441ba0b8a0865268c0, type: 2}
@@ -19263,6 +19275,8 @@ MonoBehaviour:
   stashSlotParent: {fileID: 2056603085}
   equipmentSlotParent: {fileID: 1175702206}
   statSlotParent: {fileID: 2135705175}
+  loadedItem: []
+  loadedEquipment: []
 --- !u!4 &1139548846
 Transform:
   m_ObjectHideFlags: 0
@@ -24065,7 +24079,7 @@ RectTransform:
   m_Father: {fileID: 207562931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -27738,7 +27752,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1533652385
 MonoBehaviour:
   m_ObjectHideFlags: 0
