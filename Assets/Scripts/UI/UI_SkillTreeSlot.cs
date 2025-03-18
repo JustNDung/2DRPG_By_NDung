@@ -23,6 +23,7 @@ public class UI_SkillTreeSlot : MonoBehaviour, IPointerEnterHandler, IPointerExi
         GetComponent<Button>().onClick.AddListener(() => UnlockSkillSlot());
     }
     private void Start() {
+        Debug.Log("Started skill tree slot");
         skillImage = GetComponent<Image>();
         ui = GetComponentInParent<UI>();
 
@@ -75,7 +76,7 @@ public class UI_SkillTreeSlot : MonoBehaviour, IPointerEnterHandler, IPointerExi
 
     public void LoadData(GameData gameData)
     {
-        Debug.Log("Loaded skill tree");
+        Debug.Log("Loaded skill tree"); 
         if (gameData.skillTree.TryGetValue(skillName, out bool value)) {
             unlocked = value;
         }

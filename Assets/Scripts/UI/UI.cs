@@ -23,6 +23,7 @@ public class UI : MonoBehaviour
 
     private void Awake() {
         SwitchTo(skillTreeUI);
+        fadeScene.gameObject.SetActive(true);
         // We need this to assign event on skill tree slots before we assign events on skill scripts
     }
     void Start()
@@ -99,7 +100,7 @@ public class UI : MonoBehaviour
         SwitchTo(inGameUI);
     }
 
-    public void SwitchOnEndScene() { 
+    public void SwitchOnEndScene() {
         fadeScene.FadeOut();    
         StartCoroutine(EndSceneCoroutine());
     }

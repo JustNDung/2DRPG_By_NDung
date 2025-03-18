@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
+using System.Collections;
 
 public class SaveManager : MonoBehaviour
 {
@@ -25,7 +26,27 @@ public class SaveManager : MonoBehaviour
             Destroy(gameObject);
         }
 
+    }
+
+    private void Start() {
         dataHandler = new FileDataHandler(Application.persistentDataPath, fileName, encrypt);
+        // Delay finding save managers to ensure all objects are initialized
+        StartCoroutine(DelayedStart());
+    }
+
+    private IEnumerator DelayedStart() {
+        // Wait for a few frames to ensure all objects are initialized
+        yield return new WaitForSeconds(0.1f); // Wait for 0.1 seconds
+        
+        // Try to find any UI_SkillTreeSlot to verify UI initialization
+        var skillSlots = FindObjectsByType<UI_SkillTreeSlot>(FindObjectsSortMode.None);
+        Debug.Log($"Found {skillSlots.Length} UI_SkillTreeSlot objects");
+        
+        if (skillSlots.Length == 0) {
+            Debug.LogWarning("No UI_SkillTreeSlot found - UI might not be initialized yet");
+            yield return new WaitForSeconds(0.1f); // Wait additional time
+        }
+        
         saveManagers = FindAllSaveManagers();
         LoadGame();
     }
@@ -62,8 +83,17 @@ public class SaveManager : MonoBehaviour
     }
 
     private List<ISaveManager> FindAllSaveManagers() {
-        IEnumerable<ISaveManager> saveManagers = FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None).OfType<ISaveManager>();
-        return new List<ISaveManager>(saveManagers);
+        IEnumerable<ISaveManager> saveManagers = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None).OfType<ISaveManager>();
+        var managerList = new List<ISaveManager>(saveManagers);
+        
+        // Debug log to see what managers were found
+        Debug.Log($"Found {managerList.Count} save managers (including inactive):");
+        foreach (var manager in managerList) {
+            var mb = manager as MonoBehaviour;
+            Debug.Log($"- {manager.GetType().Name} on GameObject: {mb?.gameObject.name} (active: {mb?.gameObject.activeInHierarchy})");
+        }
+        
+        return managerList;
     }
 
     public bool HasSavedData() {

@@ -61,13 +61,12 @@ public class Inventory : MonoBehaviour, ISaveManager
         stashItemSlots = stashSlotParent.GetComponentsInChildren<UI_ItemSlot>();
         equipmentSlots = equipmentSlotParent.GetComponentsInChildren<UI_EquipmentSlot>();
         statSlots = statSlotParent.GetComponentsInChildren<UI_StatSlot>();
-        // Find all the component and add all of it into array. 
-
-        AddStartingEquipment();
+        // Find all the component and add all of it into array.
     }
 
     private void AddStartingEquipment()
     {   
+        Debug.Log("Load starting equipment data");
         foreach(ItemData_Equipment item in loadedEquipment) {
             EquipItem(item);
         }
@@ -360,6 +359,7 @@ public class Inventory : MonoBehaviour, ISaveManager
     /// </remarks>
     public void LoadData(GameData gameData)
     {
+        Debug.Log("Load inventory data");
         List<ItemData> itemDatabase = GetItemDatabase();
 
         foreach(KeyValuePair<string, int> pair in gameData.inventory) {
@@ -380,6 +380,8 @@ public class Inventory : MonoBehaviour, ISaveManager
                 }
             }
         }
+
+        AddStartingEquipment(); // Add equipment after loading data
     }
 
     public void SaveData(ref GameData gameData)
