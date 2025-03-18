@@ -20,10 +20,11 @@ public class GameManager : MonoBehaviour, ISaveManager
     }
 
     private void Start() {
-        
+
     }
     public void RestartGame()
     {
+        SaveManager.instance.SaveGame();
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
@@ -39,14 +40,36 @@ public class GameManager : MonoBehaviour, ISaveManager
                 }
             }
         }
+
+        foreach(Checkpoint checkpoint in checkpoints) {
+            if (gameData.closestCheckpointId == checkpoint.checkpointId) {
+                PlayerManager.instance.player.transform.position = checkpoint.transform.position;
+            }
+        }
     }
 
     public void SaveData(ref GameData gameData)
     {
+        gameData.closestCheckpointId = FindClosestCheckpoint().checkpointId;
         gameData.checkpoints.Clear();
-        checkpoints = FindObjectsByType<Checkpoint>(FindObjectsSortMode.None);
         foreach(Checkpoint checkpoint in checkpoints) {
             gameData.checkpoints.Add(checkpoint.checkpointId, checkpoint.activated);
         }
+    }
+
+    private Checkpoint FindClosestCheckpoint() {
+        float closestDistance = Mathf.Infinity;
+        Checkpoint closestCheckpoint = null;    
+
+        foreach (var checkpoint in checkpoints) {
+            float distanceToCheckpoint = Vector2.Distance(checkpoint.transform.position, PlayerManager.instance.player.transform.position);
+
+            if (distanceToCheckpoint < closestDistance && checkpoint.activated) {
+                closestDistance = distanceToCheckpoint;
+                closestCheckpoint = checkpoint;
+            }
+        }
+
+        return closestCheckpoint;
     }
 }

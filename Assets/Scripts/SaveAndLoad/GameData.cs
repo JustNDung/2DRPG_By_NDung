@@ -9,12 +9,15 @@ public class GameData
     public SerializableDictionary<string, int> inventory;
     public List<string> equimentId;
     public SerializableDictionary<string, bool> checkpoints;
+    public string closestCheckpointId;
 
     public GameData() {
         this.currency = 0;
         inventory = new SerializableDictionary<string, int>();
         skillTree = new SerializableDictionary<string, bool>();
         equimentId = new List<string>();
+
+        closestCheckpointId = string.Empty;
         checkpoints = new SerializableDictionary<string, bool>();
     }
 }
