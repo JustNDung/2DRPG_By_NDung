@@ -8,6 +8,7 @@ public class UI : MonoBehaviour
     [Header("End Scene")]
     public UI_FadeScene fadeScene;
     [SerializeField] private GameObject endSceneText;
+    [SerializeField] private GameObject restartButton;
     [Space]
     [SerializeField] private GameObject characterUI;
     [SerializeField] private GameObject skillTreeUI;
@@ -106,5 +107,11 @@ public class UI : MonoBehaviour
     private IEnumerator EndSceneCoroutine() {
         yield return new WaitForSeconds(1f);
         endSceneText.SetActive(true);
+        yield return new WaitForSeconds(1.5f);
+        restartButton.SetActive(true);
+    }
+
+    public void RestartGameButton() {
+        GameManager.instance.RestartGame();
     }
 }
