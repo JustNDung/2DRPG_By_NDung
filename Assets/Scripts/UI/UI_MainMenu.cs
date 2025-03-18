@@ -1,10 +1,14 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+
 
 public class UI_MainMenu : MonoBehaviour
 {
     [SerializeField] private string sceneName = "MainScene";
     [SerializeField] private GameObject continueButton;
+    [SerializeField] private UI_FadeScene fadeScene;
+    [SerializeField] private float fadeOutDelay = 1.5f;
 
     private void Start() {
         if (!SaveManager.instance.HasSavedData()) {
@@ -13,15 +17,23 @@ public class UI_MainMenu : MonoBehaviour
     }
 
     public void ContinueGame() {
-        SceneManager.LoadScene(sceneName);
+        StartCoroutine(LoadSceneWithFadeEffect(fadeOutDelay));
     }
 
-    public void NewGame() {
+    public void NewGame() { 
         SaveManager.instance.DeleteSaveData();
-        SceneManager.LoadScene(sceneName);
+        StartCoroutine(LoadSceneWithFadeEffect(fadeOutDelay));
     }
 
     public void ExitGame() {
         Debug.Log("Exit game");
+    }
+
+    private IEnumerator LoadSceneWithFadeEffect(float delay) {
+        fadeScene.FadeOut();
+
+        yield return new WaitForSeconds(delay);
+
+        SceneManager.LoadScene(sceneName);  
     }
 }
