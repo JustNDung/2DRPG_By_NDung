@@ -93,7 +93,7 @@ public class UI : MonoBehaviour
 
     private void CheckForInGameUI() {
         for (int i = 0; i < transform.childCount; i++) {
-            if (transform.GetChild(i).gameObject.activeSelf) {
+            if (transform.GetChild(i).gameObject.activeSelf && transform.GetChild(i).GetComponent<UI_FadeScene>() == null) {
                 return;
             }
         }
