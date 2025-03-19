@@ -5,7 +5,17 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour, ISaveManager
 {
     public static GameManager instance;
+    private Transform player;
     [SerializeField] private Checkpoint[] checkpoints;
+
+    [Header("Lost currency")]
+    [SerializeField] private GameObject lostCurrencyPrefab;
+    // private GameObjectPooling lostCurrencyPool;
+    // [SerializeField] private int lostCurrencyPoolSize = 5;
+    public int lostCurrencyAmount;
+    [SerializeField] private float lostCurrencyX;
+    [SerializeField] private float lostCurrencyY;
+
 
     private void Awake()
     {
@@ -17,10 +27,12 @@ public class GameManager : MonoBehaviour, ISaveManager
         {
             Destroy(gameObject);
         }
+
+        // lostCurrencyPool = new GameObjectPooling(lostCurrencyPrefab, lostCurrencyPoolSize);
     }
 
     private void Start() {
-
+        player = PlayerManager.instance.player.transform;
     }
     public void RestartGame()
     {
@@ -30,27 +42,57 @@ public class GameManager : MonoBehaviour, ISaveManager
 
     public void LoadData(GameData gameData)
     {
+        LoadLostCurrency(gameData);
+
         checkpoints = FindObjectsByType<Checkpoint>(FindObjectsSortMode.None);
-        foreach(KeyValuePair<string, bool> pair in gameData.checkpoints) {
-            foreach(Checkpoint checkpoint in checkpoints) {
-                if (checkpoint.checkpointId == pair.Key) {
-                    if (pair.Value) {
+
+        foreach (KeyValuePair<string, bool> pair in gameData.checkpoints)
+        {
+            foreach (Checkpoint checkpoint in checkpoints)
+            {
+                if (checkpoint.checkpointId == pair.Key)
+                {
+                    if (pair.Value)
+                    {
                         checkpoint.ActivateCheckpoint();
                     }
                 }
             }
         }
 
-        foreach(Checkpoint checkpoint in checkpoints) {
-            if (gameData.closestCheckpointId == checkpoint.checkpointId) {
-                PlayerManager.instance.player.transform.position = checkpoint.transform.position;
+        foreach (Checkpoint checkpoint in checkpoints)
+        {
+            if (gameData.closestCheckpointId == checkpoint.checkpointId)
+            {
+                player.position = checkpoint.transform.position;
             }
         }
     }
 
+    private void LoadLostCurrency(GameData gameData)
+    {
+        lostCurrencyAmount = gameData.lostCurrencyAmount;
+        lostCurrencyX = gameData.lostCurrencyX;
+        lostCurrencyY = gameData.lostCurrencyY;
+
+        if (lostCurrencyAmount > 0) {
+            GameObject newLostCurrency = Instantiate(lostCurrencyPrefab, new Vector2(lostCurrencyX, lostCurrencyY), Quaternion.identity);
+            newLostCurrency.GetComponent<LostCurrencyController>().currency = lostCurrencyAmount;
+        }
+
+        lostCurrencyAmount = 0;
+    }
+
     public void SaveData(ref GameData gameData)
     {
-        gameData.closestCheckpointId = FindClosestCheckpoint().checkpointId;
+        gameData.lostCurrencyX = player.position.x;
+        gameData.lostCurrencyY = player.position.y;
+        gameData.lostCurrencyAmount = lostCurrencyAmount;
+
+        if (FindClosestCheckpoint() != null) {
+            gameData.closestCheckpointId = FindClosestCheckpoint().checkpointId;
+        }
+        
         gameData.checkpoints.Clear();
         foreach(Checkpoint checkpoint in checkpoints) {
             gameData.checkpoints.Add(checkpoint.checkpointId, checkpoint.activated);
@@ -62,7 +104,7 @@ public class GameManager : MonoBehaviour, ISaveManager
         Checkpoint closestCheckpoint = null;    
 
         foreach (var checkpoint in checkpoints) {
-            float distanceToCheckpoint = Vector2.Distance(checkpoint.transform.position, PlayerManager.instance.player.transform.position);
+            float distanceToCheckpoint = Vector2.Distance(checkpoint.transform.position, player.position);
 
             if (distanceToCheckpoint < closestDistance && checkpoint.activated) {
                 closestDistance = distanceToCheckpoint;

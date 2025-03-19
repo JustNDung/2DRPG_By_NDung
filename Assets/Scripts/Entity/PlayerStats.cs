@@ -21,6 +21,10 @@ public class PlayerStats : CharacterStats
     {
         base.Die();
         player.Die();
+
+        GameManager.instance.lostCurrencyAmount = PlayerManager.instance.currency;
+        PlayerManager.instance.currency = 0;
+        
         GetComponent<ItemDrop>()?.GenerateDrop();
     }
 

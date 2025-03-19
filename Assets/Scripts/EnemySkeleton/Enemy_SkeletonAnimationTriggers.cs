@@ -14,6 +14,8 @@ public class Enemy_SkeletonAnimationTriggers : MonoBehaviour
         foreach (var detectedObject in detectedObjects) {
             if (detectedObject.TryGetComponent(out Player player)) {
                 PlayerStats target = player.GetComponent<PlayerStats>();
+                
+                if (target.isDead) return;
                 enemySkeleton.characterStats.DoDamage(target);
             }
         }
