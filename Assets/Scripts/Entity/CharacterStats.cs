@@ -20,6 +20,7 @@ public enum StatType {
 }
 public class CharacterStats : MonoBehaviour
 {
+    private new Collider2D collider;
     private EntityFX entityFX;
     [Header("Major stats")]
     public Stat strength; // 1 point increase damage by 1 and crit power by 1%
@@ -79,6 +80,8 @@ public class CharacterStats : MonoBehaviour
         currentHp = GetMaxHp();
         
         entityFX = GetComponent<EntityFX>();
+
+        collider = GetComponent<Collider2D>();
     }
 
     protected virtual void Update()
@@ -149,6 +152,7 @@ public class CharacterStats : MonoBehaviour
     
     protected virtual void Die()
     {
+        if (isDead) return;
         isDead = true;
     }
 
@@ -345,6 +349,7 @@ public class CharacterStats : MonoBehaviour
     
     public virtual void TakeDamage(float damage)
     {
+        if (isDead) return;
         DecreaseHealthBy(damage);
         
         GetComponent<Entity>().DamageImpact();
