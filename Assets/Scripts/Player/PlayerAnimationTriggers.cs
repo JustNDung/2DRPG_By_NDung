@@ -10,7 +10,7 @@ public class PlayerAnimationTriggers : MonoBehaviour
 
     private void AttackTrigger()
     {
-        AudioManager.instance.PlaySFX(sfxIndex);
+        AudioManager.instance.PlaySFX(sfxIndex, null);
         Collider2D[] detectedObjects =
             Physics2D.OverlapCircleAll(player.attackCheck.position, player.attackCheckRadius);
         foreach (var detectedObject in detectedObjects)
