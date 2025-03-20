@@ -3,6 +3,7 @@ using UnityEngine;
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager instance;
+    [SerializeField] private float sfxMinimumDistance;
     [SerializeField] private AudioSource[] sfx;
     [SerializeField] private AudioSource[] bgm;
     public bool playBGM;
@@ -33,8 +34,18 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    public void PlaySFX(int index)
+    public void PlaySFX(int index, Transform source)
     {
+        if (sfx[index].isPlaying)
+        {
+            return;
+        }
+
+        if (source != null && Vector2.Distance(PlayerManager.instance.player.transform.position, source.position) > sfxMinimumDistance)
+        {
+            return;
+        }
+
         if (index < sfx.Length)
         {
             sfx[index].pitch = Random.Range(0.9f, 1.1f);

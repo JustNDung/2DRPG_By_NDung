@@ -16519,6 +16519,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d093210c68a2bcf4d9be24fe2a7fdb19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sfxMinimumDistance: 10
   sfx:
   - {fileID: 273566897}
   - {fileID: 891267222}
