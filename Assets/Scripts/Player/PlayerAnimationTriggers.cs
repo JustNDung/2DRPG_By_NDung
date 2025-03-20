@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class PlayerAnimationTriggers : MonoBehaviour
 {
+    [SerializeField] private int sfxIndex = 2;
     private Player player => GetComponentInParent<Player>();
     private void AnimationTrigger() {
         player.AnimationTrigger();
@@ -9,6 +10,7 @@ public class PlayerAnimationTriggers : MonoBehaviour
 
     private void AttackTrigger()
     {
+        AudioManager.instance.PlaySFX(sfxIndex);
         Collider2D[] detectedObjects =
             Physics2D.OverlapCircleAll(player.attackCheck.position, player.attackCheckRadius);
         foreach (var detectedObject in detectedObjects)

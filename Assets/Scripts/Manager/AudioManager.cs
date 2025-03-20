@@ -1,0 +1,70 @@
+using UnityEngine;
+
+public class AudioManager : MonoBehaviour
+{
+    public static AudioManager instance;
+    [SerializeField] private AudioSource[] sfx;
+    [SerializeField] private AudioSource[] bgm;
+    public bool playBGM;
+    private int bgmIndex;
+
+    private void Awake()
+    {
+        if (instance == null)
+        {
+            instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    private void Update() {
+        if (!playBGM)
+        {
+            StopAllBGM();
+        } 
+        else {
+            if (!bgm[bgmIndex].isPlaying)
+            {
+                PlayBGM(bgmIndex);
+            }
+        }
+    }
+
+    public void PlaySFX(int index)
+    {
+        if (index < sfx.Length)
+        {
+            sfx[index].pitch = Random.Range(0.9f, 1.1f);
+            sfx[index].Play();
+        } 
+    }
+
+    public void StopSFX(int index) {
+        if (index < sfx.Length)
+        {
+            sfx[index].Stop();
+        }
+    }
+
+    public void PlayRandomBGM() {
+        bgmIndex = Random.Range(0, bgm.Length);
+        PlayBGM(bgmIndex);
+    }
+
+    public void PlayBGM(int index) {
+        this.bgmIndex = index;
+
+        StopAllBGM();
+        bgm[bgmIndex].Play();
+    }
+
+    public void StopAllBGM() {
+        for (int i = 0; i < bgm.Length; i++)
+        {
+            bgm[i].Stop();
+        }   
+    }
+}
