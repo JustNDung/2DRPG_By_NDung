@@ -12527,6 +12527,9 @@ MonoBehaviour:
   statToolTip: {fileID: 1243105454}
   craftWindow: {fileID: 1835963514}
   skillToolTip: {fileID: 2094987286}
+  volumeSettings:
+  - {fileID: 4424446}
+  - {fileID: 1206611083}
 --- !u!1 &613255273
 GameObject:
   m_ObjectHideFlags: 0

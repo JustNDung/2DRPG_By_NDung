@@ -16,4 +16,10 @@ public class UI_VolumeSlider : MonoBehaviour
     public void SliderValue(float value) {
         mixer.SetFloat(parameterName, Mathf.Log10(value) * multiplier);
     }
+
+    public void LoadSlider(float value) {
+        if (value >= 0.001f) {
+            slide.value = value;
+        }
+    }
 }

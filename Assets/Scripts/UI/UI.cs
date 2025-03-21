@@ -1,9 +1,11 @@
 
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
+using Unity.Collections.LowLevel.Unsafe;
 using UnityEngine;
 
-public class UI : MonoBehaviour
+public class UI : MonoBehaviour, ISaveManager
 {
     [Header("End Scene")]
     public UI_FadeScene fadeScene;
@@ -19,6 +21,8 @@ public class UI : MonoBehaviour
     public UI_StatToolTip statToolTip;
     public UI_CraftWindow craftWindow;
     public UI_SkillToolTip skillToolTip;
+
+    [SerializeField] private UI_VolumeSlider[] volumeSettings;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     private void Awake() {
@@ -114,5 +118,25 @@ public class UI : MonoBehaviour
 
     public void RestartGameButton() {
         GameManager.instance.RestartGame();
+    }
+
+    public void LoadData(GameData gameData)
+    {
+        foreach(KeyValuePair<string, float> slider in gameData.volumeSettings) {
+            foreach(UI_VolumeSlider volumeSlider in volumeSettings) {
+                if (volumeSlider.parameterName == slider.Key) {
+                    volumeSlider.LoadSlider(slider.Value);
+                }
+            }
+        }
+    }
+
+    public void SaveData(ref GameData gameData)
+    {
+        gameData.volumeSettings.Clear();
+
+        foreach(UI_VolumeSlider slider in volumeSettings) {
+            gameData.volumeSettings.Add(slider.parameterName, slider.slide.value);
+        }
     }
 }
