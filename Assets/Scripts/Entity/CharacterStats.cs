@@ -138,6 +138,8 @@ public class CharacterStats : MonoBehaviour
             return;
         }
 
+        target.GetComponent<Entity>().SetupKnockbackDir(transform);
+
         float totalDamage = damage.GetValue() + strength.GetValue();
         
         totalDamage = CalculateTotalDamageWithArmor(target, totalDamage);

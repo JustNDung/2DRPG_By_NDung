@@ -74,6 +74,7 @@ public class Clone_Skill_Controller : MonoBehaviour
             {
                 //player.characterStats.DoDamage(detectedObject.GetComponent<CharacterStats>());
                 //enemy.DamageEffect();
+                detectedObject.GetComponent<Entity>().SetupKnockbackDir(transform);
                 PlayerStats playerStats = player.GetComponent<PlayerStats>();
                 EnemyStats enemyStats = enemy.GetComponent<EnemyStats>();
 

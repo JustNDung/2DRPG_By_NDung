@@ -15,7 +15,7 @@ public class Entity : MonoBehaviour
     #endregion
 
     [Header("Knockback info")]
-    [SerializeField] protected Vector2 knockbackDirection;
+    [SerializeField] protected Vector2 knockbackPower;
     [SerializeField] protected float knockbackDuration;
     protected bool isKnocked;
 
@@ -29,6 +29,7 @@ public class Entity : MonoBehaviour
     public float attackCheckRadius;
     public int facingDirection { get; private set; } = 1;
     protected bool facingRight = true;
+    public int knockBackDir { get; private set; }
     protected virtual void Awake()
     {
         
@@ -64,10 +65,18 @@ public class Entity : MonoBehaviour
         StartCoroutine(HitKnockback());
     }
 
+    public virtual void SetupKnockbackDir(Transform damageDirection) {
+        if (damageDirection.position.x < transform.position.x) {
+            knockBackDir = -1;
+        } else {
+            knockBackDir = 1;
+        }
+    }
+
     protected virtual IEnumerator HitKnockback()
     {
         isKnocked = true;
-        rb.linearVelocity = new Vector2(knockbackDirection.x * -facingDirection, knockbackDirection.y);
+        rb.linearVelocity = new Vector2(knockbackPower.x * -knockBackDir, knockbackPower.y);
         yield return new WaitForSeconds(knockbackDuration);
         isKnocked = false;
     }
