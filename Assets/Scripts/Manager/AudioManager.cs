@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class AudioManager : MonoBehaviour
@@ -65,6 +66,25 @@ public class AudioManager : MonoBehaviour
         if (index < sfx.Length)
         {
             sfx[index].Stop();
+        }
+    }
+
+    public void StopSFXWithTime(int index) {
+        StartCoroutine(DecreaseVolume(sfx[index]));
+    }
+
+    private IEnumerator DecreaseVolume(AudioSource audioSource) {
+        float defaultVolume = audioSource.volume;
+        while (audioSource.volume > 0.1f)
+        {
+            audioSource.volume -= defaultVolume * .2f;
+            yield return new WaitForSeconds(.6f);
+
+            if (audioSource.volume <= 0.1f) {
+                audioSource.Stop();
+                audioSource.volume = defaultVolume;
+                break;
+            }
         }
     }
 
