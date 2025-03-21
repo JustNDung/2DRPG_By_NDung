@@ -16,7 +16,7 @@ public class Checkpoint : MonoBehaviour
     }
 
     private void OnTriggerEnter2D(Collider2D other) {
-        if (other.GetComponent<Player>() != null)
+        if (other.GetComponent<Player>() != null && !activated)
         {
             ActivateCheckpoint();
         }
@@ -25,6 +25,7 @@ public class Checkpoint : MonoBehaviour
     public void ActivateCheckpoint()
     {
         activated = true; 
+        AudioManager.instance.PlaySFX(5, transform);
         if (anim == null) anim = GetComponent<Animator>();
         anim.SetBool(active, true);
     }

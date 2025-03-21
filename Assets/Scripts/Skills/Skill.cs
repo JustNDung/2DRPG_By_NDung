@@ -1,14 +1,26 @@
 using UnityEngine;
+using System.Collections;
 
 public class Skill : MonoBehaviour
 {
     public float cooldown;
-    protected float cooldownTimer;
+    public float cooldownTimer;
     protected Player player;
 
     protected virtual void Start()
     {
-        player = PlayerManager.instance.player; 
+        StartCoroutine(WaitForSaveAndInit());
+    }
+
+    protected virtual IEnumerator WaitForSaveAndInit()
+    {
+        while (!SaveManager.isLoaded)
+        {
+            yield return null; // Wait one frame
+        }
+        
+        Debug.Log("Check unlock after load complete");
+        player = PlayerManager.instance.player;
         CheckUnlock();
     }
 

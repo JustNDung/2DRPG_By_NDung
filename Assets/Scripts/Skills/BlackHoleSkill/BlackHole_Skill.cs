@@ -49,6 +49,8 @@ public class BlackHole_Skill : Skill
         GameObject newBlackHole = Instantiate(blackHolePrefab, player.transform.position, Quaternion.identity);
         blackHoleSkillController = newBlackHole.GetComponent<BlackHole_Skill_Controller>();
         blackHoleSkillController.SetupBlackHole(maxSize, growSpeed, shrinkSpeed, amountOfAttacks, cloneAttackCooldown, blackHoleDuration);
+
+        AudioManager.instance.PlaySFX(3, player.transform);
     }
 
     public bool BlackHoleFinshed()

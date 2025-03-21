@@ -6,6 +6,7 @@ using System.Collections;
 public class SaveManager : MonoBehaviour
 {
     public static SaveManager instance;
+    public static bool isLoaded = false;
     [SerializeField] private bool encrypt;
     [SerializeField] private string fileName;
     private GameData gameData;
@@ -61,12 +62,12 @@ public class SaveManager : MonoBehaviour
             Debug.Log("No saved data found");
             NewGame();
         }
-
         foreach(ISaveManager saveManager in saveManagers) {
             saveManager.LoadData(gameData);
         }
 
         Debug.Log("Loaded currency " + gameData.currency);
+        isLoaded = true;
     }
 
     public void SaveGame() {
