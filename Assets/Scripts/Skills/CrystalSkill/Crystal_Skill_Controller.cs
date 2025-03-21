@@ -78,6 +78,7 @@ public class Crystal_Skill_Controller : MonoBehaviour
         {
             if (detectedObject.TryGetComponent(out Enemy enemy))
             {
+                detectedObject.GetComponent<Entity>().SetupKnockbackDir(transform);
                 player.characterStats.DoMagicalDamage(detectedObject.GetComponent<CharacterStats>());
                 ItemData_Equipment equipmentAmulet = Inventory.instance.GetEquipment(EquipmentType.Amulet);
 
