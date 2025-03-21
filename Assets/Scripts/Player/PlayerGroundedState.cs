@@ -19,8 +19,13 @@ public class PlayerGroundedState : PlayerState
 
         //TODO:
         //Vẫn vào blackHoleState, swordState, parryState mặc dù skill đang cooldown
+        Debug.Log(player.skillManager.blackHole.blackHoleUnlocked);
         if (Input.GetKeyDown(KeyCode.R) && player.skillManager.blackHole.blackHoleUnlocked)
         {
+            if (player.skillManager.blackHole.cooldownTimer > 0) {
+                Debug.Log("Skill is on cooldown");
+                return;
+            }
             stateMachine.ChangeState(player.blackHoleState);
         }
 

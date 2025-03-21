@@ -203,6 +203,11 @@ public class Sword_Skill : Skill
 
     private void GenerateDots()
     {
+        if (player == null)
+        {
+            player = PlayerManager.instance.player;
+        }
+        
         dots = new GameObject[numberOfDots];
         for (int i = 0; i < numberOfDots; i++)
         {
