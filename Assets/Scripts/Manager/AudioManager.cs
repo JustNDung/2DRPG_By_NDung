@@ -8,6 +8,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioSource[] bgm;
     public bool playBGM;
     private int bgmIndex;
+    private bool canPlaySFX;
 
     private void Awake()
     {
@@ -19,6 +20,8 @@ public class AudioManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        Invoke("AllowSFX", 1f);
     }
 
     private void Update() {
@@ -36,6 +39,11 @@ public class AudioManager : MonoBehaviour
 
     public void PlaySFX(int index, Transform source)
     {
+        if (!canPlaySFX)
+        {
+            return;
+        }
+
         if (sfx[index].isPlaying)
         {
             return;
@@ -77,5 +85,9 @@ public class AudioManager : MonoBehaviour
         {
             bgm[i].Stop();
         }   
+    }
+
+    private void AllowSFX() {
+        canPlaySFX = true;
     }
 }
