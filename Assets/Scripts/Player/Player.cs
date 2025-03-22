@@ -159,4 +159,10 @@ public class Player : Entity
         base.Die();
         stateMachine.ChangeState(deadState);
     }
+
+    protected override void SetupZeroKnockbackPower()
+    {
+        base.SetupZeroKnockbackPower();
+        knockbackPower = Vector2.zero;
+    }
 }
