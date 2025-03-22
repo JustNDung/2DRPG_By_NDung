@@ -20,7 +20,11 @@ public class SkeletonGroundedState : EnemyState
     {
         base.Update();
         if (enemySkeleton.IsPlayerDetected() || Vector2.Distance(player.transform.position, enemySkeleton.transform.position) < 2) {
-            stateMachine.ChangeState(enemySkeleton.battleState);
+            if (player.TryGetComponent(out PlayerStats playerStats)) {
+                if (!playerStats.isDead) {
+                    stateMachine.ChangeState(enemySkeleton.battleState);
+                } 
+            }
         }
     }
 
