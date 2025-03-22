@@ -4,6 +4,10 @@ using UnityEngine.TextCore.Text;
 public class PlayerStats : CharacterStats
 {
     private Player player;
+
+    [Range(0f, 1f)]
+    [SerializeField] private float hpPercentageToApplyKnockback = 0.3f;
+    [SerializeField] private Vector2 knockbackPower = new Vector2(10, 10);
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected override void Start()
     {
@@ -31,6 +35,18 @@ public class PlayerStats : CharacterStats
     protected override void DecreaseHealthBy(float damage)
     {
         base.DecreaseHealthBy(damage);
+
+        if (isDead) return;
+
+        if (damage > GetMaxHp() * hpPercentageToApplyKnockback)
+        {
+            player.SetupKnockbackPower(knockbackPower);
+
+            int randomSound = Random.Range(34, 35);
+            AudioManager.instance.PlaySFX(randomSound, null);
+            
+            Debug.Log("Player is knocked back");
+        }
 
         ItemData_Equipment currentArmor = Inventory.instance.GetEquipment(EquipmentType.Armor);
         if (currentArmor != null) currentArmor.Effect(player.transform);

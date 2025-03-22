@@ -73,12 +73,19 @@ public class Entity : MonoBehaviour
         }
     }
 
+    public void SetupKnockbackPower(Vector2 knockbackPower) => this.knockbackPower = knockbackPower;
+
     protected virtual IEnumerator HitKnockback()
     {
         isKnocked = true;
         rb.linearVelocity = new Vector2(knockbackPower.x * -knockBackDir, knockbackPower.y);
         yield return new WaitForSeconds(knockbackDuration);
         isKnocked = false;
+        SetupZeroKnockbackPower();
+    }
+
+    protected virtual void SetupZeroKnockbackPower() {
+
     }
 
     #region Velocity    
