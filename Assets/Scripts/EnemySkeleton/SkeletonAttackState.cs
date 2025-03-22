@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class SkeletonAttackState : EnemyState
 {
+    private Transform player;
     private Enemy_Skeleton enemySkeleton;
     public SkeletonAttackState(EnemyStateMachine stateMachine, Enemy enemy, string animBoolName, Enemy_Skeleton enemy_Skeleton) 
     : base(stateMachine, enemy, animBoolName)
@@ -12,10 +13,17 @@ public class SkeletonAttackState : EnemyState
     public override void Enter()
     {
         base.Enter();
+        player = PlayerManager.instance.player.transform;
     }
     public override void Update()
     {
         base.Update();
+
+        if (player.TryGetComponent(out PlayerStats playerStats)) {
+            if (playerStats.isDead) {
+                stateMachine.ChangeState(enemySkeleton.idleState);
+            }
+        }
 
         enemySkeleton.SetZeroVelocity();
         if (triggerCalled) {

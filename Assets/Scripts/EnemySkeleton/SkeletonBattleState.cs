@@ -21,6 +21,13 @@ public class SkeletonBattleState : EnemyState
     public override void Update()
     {
         base.Update();
+        
+        if (player.TryGetComponent(out PlayerStats playerStats)) {
+            if (playerStats.isDead) {
+                stateMachine.ChangeState(enemy_Skeleton.idleState);
+            }
+        }
+
         if (enemy_Skeleton.IsPlayerDetected()) {
             if (enemy_Skeleton.IsPlayerDetected().distance < enemy_Skeleton.attackDistance) {
                 stateTimer = enemy_Skeleton.battleTime;
