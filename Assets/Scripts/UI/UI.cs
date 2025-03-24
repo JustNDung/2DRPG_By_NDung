@@ -80,6 +80,14 @@ public class UI : MonoBehaviour, ISaveManager
                 AudioManager.instance.PlaySFX(7, null);
             menu.SetActive(true);
         }
+
+        if (GameManager.instance != null) {
+            if (menu == inGameUI) {
+                GameManager.instance.PauseGame(false);
+            } else {
+                GameManager.instance.PauseGame(true);
+            }
+        }
     }
 
     /// <summary>
