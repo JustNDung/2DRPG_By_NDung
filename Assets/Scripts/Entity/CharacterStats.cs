@@ -72,6 +72,7 @@ public class CharacterStats : MonoBehaviour
     public float currentHp;
     public System.Action onHealthChanged;
     public bool isDead {get; private set;}
+    public bool isInvincible {get; private set;}
     private bool isVulnerable;
     [SerializeField] private float vulnerableDamageMutiplier = 1.1f;
     protected virtual void Start()
@@ -351,7 +352,7 @@ public class CharacterStats : MonoBehaviour
     
     public virtual void TakeDamage(float damage)
     {
-        if (isDead) return;
+        if (isDead || isInvincible) return;
         DecreaseHealthBy(damage);
         
         GetComponent<Entity>().DamageImpact();
@@ -462,6 +463,10 @@ public class CharacterStats : MonoBehaviour
         if (!isDead) {
             Die();
         }
+    }
+
+    public void MakeInvincible(bool isInvincible) {
+        this.isInvincible = isInvincible;
     }
     public Stat GetStat(StatType statType) {
         switch (statType) {
