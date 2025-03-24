@@ -15,6 +15,12 @@ public class EntityFX : MonoBehaviour
     [SerializeField] private Color[] igniteColors;
     [SerializeField] private Color[] shockColors;
     [SerializeField] private float igniteRepeatRate = 0.3f;
+
+    [Header("Ailment particles")]
+    [SerializeField] private ParticleSystem igniteFX;
+    [SerializeField] private ParticleSystem chillFX;
+    [SerializeField] private ParticleSystem shockFX;
+    
     private void Start()
     {
         spriteRenderer = GetComponentInChildren<SpriteRenderer>(); 
@@ -54,22 +60,29 @@ public class EntityFX : MonoBehaviour
     private void CancelColorChange() {
         CancelInvoke();
         spriteRenderer.color = Color.white;
+        
+        igniteFX.Stop();
+        chillFX.Stop();
+        shockFX.Stop();
     }
 
     public void IgniteFxFor(float seconds)
     {
+        igniteFX.Play();
         InvokeRepeating("IgniteColorFx", 0, igniteRepeatRate);
         Invoke("CancelColorChange", seconds);
     }
     
     public void ChillFxFor(float seconds)
     {
+        chillFX.Play();
         InvokeRepeating("ChillColorFx", 0, igniteRepeatRate);
         Invoke("CancelColorChange", seconds);
     }
     
     public void ShockFxFor(float seconds)
     {
+        shockFX.Play();
         InvokeRepeating("ShockColorFx", 0, igniteRepeatRate);
         Invoke("CancelColorChange", seconds);
     }
