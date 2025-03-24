@@ -458,6 +458,11 @@ public class CharacterStats : MonoBehaviour
 
     #endregion
 
+    public void KillEntity() {
+        if (!isDead) {
+            Die();
+        }
+    }
     public Stat GetStat(StatType statType) {
         switch (statType) {
             case StatType.Strength:

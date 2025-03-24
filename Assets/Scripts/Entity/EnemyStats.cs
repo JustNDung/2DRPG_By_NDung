@@ -64,5 +64,7 @@ public class EnemyStats : CharacterStats
 
         PlayerManager.instance.currency += (int)soulsDropAmount.GetValue();
         itemDrop.GenerateDrop();
+
+        Destroy(gameObject, 5f);
     }
 }
