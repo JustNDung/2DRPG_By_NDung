@@ -13,6 +13,8 @@ public class PlayerDashState : PlayerState
         player.skillManager.dash.CloneOnDash();
         // player.skillManager.clone.CreateClone(player.transform, Vector3.zero);
         stateTimer = player.dashDuration;
+
+        player.characterStats.MakeInvincible(true);
     }
 
     public override void Update()
@@ -33,6 +35,8 @@ public class PlayerDashState : PlayerState
         base.Exit();
         player.skillManager.dash.CloneOnArrival();
         player.SetVelocity(0, rb.linearVelocity.y);
+
+        player.characterStats.MakeInvincible(false);
     }
 
     
