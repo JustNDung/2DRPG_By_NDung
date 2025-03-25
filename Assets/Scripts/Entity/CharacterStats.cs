@@ -136,7 +136,7 @@ public class CharacterStats : MonoBehaviour
     {
         if (CanAvoidAttack(target))
         {
-            return;
+            return; 
         }
 
         target.GetComponent<Entity>().SetupKnockbackDir(transform);
@@ -149,6 +149,9 @@ public class CharacterStats : MonoBehaviour
         {
             totalDamage = CalculateTotalDamageWithCritical(totalDamage);
         }
+
+        entityFX.CreateHitFX(target.transform);
+
         target.TakeDamage(totalDamage);
         DoMagicalDamage(target);
     }
