@@ -24,13 +24,17 @@ public class EntityFX : MonoBehaviour
     [Header("Hit FX")]
     [SerializeField] private GameObject hitFXPrefab;
     [SerializeField] private int hitFXPoolSize = 5;
-    private GameObjectPooling hitFXPool;
-    
+    private GameObjectPooling hitFX00Pool;
+    [SerializeField] private GameObject hitFXCriticalPrefab;
+    [SerializeField] private int hitFXCriticalPoolSize = 2;
+    private GameObjectPooling hitFXCriticalPool;
+
     private void Start()
     {
         spriteRenderer = GetComponentInChildren<SpriteRenderer>(); 
         defaultMaterial = spriteRenderer.material;   
-        hitFXPool = new GameObjectPooling(hitFXPrefab, hitFXPoolSize);
+        hitFX00Pool = new GameObjectPooling(hitFXPrefab, hitFXPoolSize);
+        hitFXCriticalPool = new GameObjectPooling(hitFXCriticalPrefab, hitFXCriticalPoolSize);
     }
     
     public void MakeTransparent(bool transparent)
@@ -129,14 +133,25 @@ public class EntityFX : MonoBehaviour
         }
     }
 
-    public void CreateHitFX(Transform target)
+    public void CreateHitFX(Transform target, bool critical)
     {
         float randomZRotation = Random.Range(-90, 90);
         float xPosition = Random.Range(-0.5f, 0.5f);
         float yPosition = Random.Range(-0.5f, 0.5f);
+        GameObject hitPrefab = null;
 
-        GameObject hitFX = hitFXPool.GetAndReturnAfter(.5f);
-        hitFX.transform.position = target.position + new Vector3(xPosition, yPosition, 0);
-        hitFX.transform.rotation = Quaternion.Euler(0, 0, randomZRotation);
+        if (!critical)
+        {
+            hitPrefab = hitFX00Pool.GetAndReturnAfter(.5f);
+            hitPrefab.transform.rotation = Quaternion.Euler(0, 0, randomZRotation);
+        }
+        else
+        {
+            hitPrefab = hitFXCriticalPool.GetAndReturnAfter(.5f);
+            hitPrefab.transform.localScale = new Vector3(GetComponent<Entity>().facingDirection, 1, 1);
+            hitPrefab.transform.rotation = Quaternion.Euler(0, 0, Random.Range(-45, 45));
+        }
+
+        hitPrefab.transform.position = target.position + new Vector3(xPosition, yPosition, 0);
     }
 }
