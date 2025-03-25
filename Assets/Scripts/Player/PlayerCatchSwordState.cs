@@ -13,7 +13,9 @@ public class PlayerCatchSwordState : PlayerState
     {
         base.Enter();
         sword = player.sword.transform;
-        
+
+        player.entityFX.PlayDustFX();
+         
         if (player.transform.position.x > sword.position.x && player.facingDirection == 1)
         {
             player.Flip();

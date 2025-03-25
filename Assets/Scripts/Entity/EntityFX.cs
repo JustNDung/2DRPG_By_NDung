@@ -25,9 +25,13 @@ public class EntityFX : MonoBehaviour
     [SerializeField] private GameObject hitFXPrefab;
     [SerializeField] private int hitFXPoolSize = 5;
     private GameObjectPooling hitFX00Pool;
+
+    [Space]
     [SerializeField] private GameObject hitFXCriticalPrefab;
     [SerializeField] private int hitFXCriticalPoolSize = 2;
     private GameObjectPooling hitFXCriticalPool;
+    [Space]
+    [SerializeField] private ParticleSystem dustFX; 
 
     private void Start()
     {
@@ -153,5 +157,11 @@ public class EntityFX : MonoBehaviour
         }
 
         hitPrefab.transform.position = target.position + new Vector3(xPosition, yPosition, 0);
+    }
+
+    public void PlayDustFX() {
+        if (dustFX != null) {
+            dustFX.Play();
+        }
     }
 }

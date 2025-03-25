@@ -279,6 +279,8 @@ public class Sword_Skill_Controller : MonoBehaviour
             StopWhenSpinning();
             return;
         }
+
+        GetComponentInChildren<ParticleSystem>().Play();
         
         canRotate = false;
         cd.enabled = false;
