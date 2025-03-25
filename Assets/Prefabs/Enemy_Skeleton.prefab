@@ -10026,6 +10026,8 @@ MonoBehaviour:
   shockFX: {fileID: 3518640687897787890}
   hitFXPrefab: {fileID: 4264409959805975740, guid: 4315c4e6d6940e54a86a5f0644bca700, type: 3}
   hitFXPoolSize: 2
+  hitFXCriticalPrefab: {fileID: 6864004878981769622, guid: 4f044b4b9cae1b141a37eaa0de7c9873, type: 3}
+  hitFXCriticalPoolSize: 2
 --- !u!114 &1104537100157102900
 MonoBehaviour:
   m_ObjectHideFlags: 0

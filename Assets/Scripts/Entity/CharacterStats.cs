@@ -134,6 +134,7 @@ public class CharacterStats : MonoBehaviour
 
     public virtual void DoDamage(CharacterStats target)
     {
+        bool criticalStrike = false;
         if (CanAvoidAttack(target))
         {
             return; 
@@ -148,9 +149,10 @@ public class CharacterStats : MonoBehaviour
         if (CanCrit())
         {
             totalDamage = CalculateTotalDamageWithCritical(totalDamage);
+            criticalStrike = true;
         }
 
-        entityFX.CreateHitFX(target.transform);
+        entityFX.CreateHitFX(target.transform, criticalStrike);
 
         target.TakeDamage(totalDamage);
         DoMagicalDamage(target);
