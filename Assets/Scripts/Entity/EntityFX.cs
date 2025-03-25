@@ -20,11 +20,17 @@ public class EntityFX : MonoBehaviour
     [SerializeField] private ParticleSystem igniteFX;
     [SerializeField] private ParticleSystem chillFX;
     [SerializeField] private ParticleSystem shockFX;
+
+    [Header("Hit FX")]
+    [SerializeField] private GameObject hitFXPrefab;
+    [SerializeField] private int hitFXPoolSize = 5;
+    private GameObjectPooling hitFXPool;
     
     private void Start()
     {
         spriteRenderer = GetComponentInChildren<SpriteRenderer>(); 
         defaultMaterial = spriteRenderer.material;   
+        hitFXPool = new GameObjectPooling(hitFXPrefab, hitFXPoolSize);
     }
     
     public void MakeTransparent(bool transparent)
@@ -121,5 +127,16 @@ public class EntityFX : MonoBehaviour
         {
             spriteRenderer.color = shockColors[1];
         }
+    }
+
+    public void CreateHitFX(Transform target)
+    {
+        float randomZRotation = Random.Range(-90, 90);
+        float xPosition = Random.Range(-0.5f, 0.5f);
+        float yPosition = Random.Range(-0.5f, 0.5f);
+
+        GameObject hitFX = hitFXPool.GetAndReturnAfter(.5f);
+        hitFX.transform.position = target.position + new Vector3(xPosition, yPosition, 0);
+        hitFX.transform.rotation = Quaternion.Euler(0, 0, randomZRotation);
     }
 }

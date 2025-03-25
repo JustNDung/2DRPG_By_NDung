@@ -91,7 +91,7 @@ public class Clone_Skill : Skill
             SkillManager.instance.crystal.CreateCrystal();
             return;
         }
-        GameObject clone = clonePool.Get();
+        GameObject clone = clonePool.GetAndReturnAfter();
         clone.GetComponent<Clone_Skill_Controller>().SetupClone(clonePosition, cloneDuration
             , canAttack, offset
             , FindClosestEnemy(clone.transform, attackCheckRadius), canDuplicateClone

@@ -30,7 +30,7 @@ public class GameObjectPooling
         return obj;
     }
 
-    public GameObject Get(float? lifeTime = null)
+    public GameObject GetAndReturnAfter(float? lifeTime = null)
     {
         if (pool.Count == 0)
         {
@@ -44,24 +44,35 @@ public class GameObjectPooling
         float timeToLive = lifeTime ?? defaultLifeTime;
         if (timeToLive > 0)
         {
-            CoroutineHelper.Instance.StartCoroutine(AutoReturn(obj, timeToLive));
+            Return(obj, timeToLive);
         }
 
         return obj;
     }
 
-    public void Return(GameObject obj)
-    {
-        obj.SetActive(false);
-        pool.Enqueue(obj);
+    public GameObject Get() {
+        if (pool.Count == 0)
+        {
+            CreateNewObject();
+        }
+
+        GameObject obj = pool.Dequeue();
+        obj.SetActive(true);
+        return obj;
     }
 
-    private IEnumerator AutoReturn(GameObject obj, float delay)
+    public void Return(GameObject obj, float delay)
+    {
+        CoroutineHelper.Instance.StartCoroutine(ReturnAfter(obj, delay));
+    }
+
+    private IEnumerator ReturnAfter(GameObject obj, float delay)
     {
         yield return new WaitForSeconds(delay);
         if (obj.activeSelf) // Chỉ trả về nếu đối tượng vẫn đang hoạt động
         {
-            Return(obj);
+            obj.SetActive(false);
+            pool.Enqueue(obj);
         }
     }
 }
