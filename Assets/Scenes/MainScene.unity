@@ -4515,7 +4515,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!199 &205614440
 ParticleSystemRenderer:
   serializedVersion: 6
@@ -11927,6 +11927,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5f1b0dabfb69fe46bb19204fbaa76f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  afterImagePrefab: {fileID: 9187132529201647990, guid: 21a111c214d87aa4ab8063bd45dbc1d2, type: 3}
+  afterImagePoolSize: 5
+  colorLooseRate: 2.5
+  afterImageCooldown: 0.05
   flashDuration: 0.2
   hitMaterial: {fileID: 2100000, guid: ee7b3b18d8f6389429678795ac6f6c49, type: 2}
   chillColors:
