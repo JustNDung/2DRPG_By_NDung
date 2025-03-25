@@ -27,6 +27,8 @@ public class PlayerDashState : PlayerState
         if (stateTimer < 0) {
             stateMachine.ChangeState(player.idleState);
         }   
+
+        player.entityFX.CreateAfterImage();
         
     }
 
