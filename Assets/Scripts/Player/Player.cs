@@ -6,6 +6,8 @@ public class Player : Entity
 {
     public GameObject sword; 
     public SkillManager skillManager;
+    public PlayerFX playerFX { get; private set; }
+
     [Header("Attack details")]
     public Vector2[] attackMovement;
 
@@ -77,6 +79,7 @@ public class Player : Entity
     protected override void Start()
     {
         base.Start();
+        playerFX = GetComponent<PlayerFX>();
         skillManager = SkillManager.instance;
         stateMachine.Initialize(idleState);
         

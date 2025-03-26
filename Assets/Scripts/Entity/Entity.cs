@@ -7,7 +7,6 @@ public class Entity : MonoBehaviour
     #region Components
     public Animator anim { get; private set; }
     public Rigidbody2D rb { get; private set; }
-    public EntityFX entityFX { get; private set; }
     public SpriteRenderer spriteRenderer { get; private set; }
     public CharacterStats characterStats { get; private set; }
     public CapsuleCollider2D cd { get; private set; }
@@ -37,7 +36,6 @@ public class Entity : MonoBehaviour
 
     protected virtual void Start()
     {
-        entityFX = GetComponentInChildren<EntityFX>();
         anim = GetComponentInChildren<Animator>();
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();

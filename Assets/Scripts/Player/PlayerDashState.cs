@@ -28,7 +28,7 @@ public class PlayerDashState : PlayerState
             stateMachine.ChangeState(player.idleState);
         }   
 
-        player.entityFX.CreateAfterImage();
+        player.playerFX.CreateAfterImage();
         
     }
 
