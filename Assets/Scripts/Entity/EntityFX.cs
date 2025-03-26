@@ -1,9 +1,16 @@
 using System.Collections;
 using UnityEngine;
+using Cinemachine;
 
 public class EntityFX : MonoBehaviour
 {
+    private Player player;
     private SpriteRenderer spriteRenderer;
+    [Header("Screen shake FX")]
+    private CinemachineImpulseSource screenShake;  
+    [SerializeField] private float shakeMultiplier;
+    public Vector3 shakeSwordImpact;
+    public Vector3 shakeHighDamage;    
     [Header("After image fx")]
     [SerializeField] private GameObject afterImagePrefab;
     [SerializeField] private int afterImagePoolSize = 5;
@@ -43,7 +50,9 @@ public class EntityFX : MonoBehaviour
     private void Start()
     {
         spriteRenderer = GetComponentInChildren<SpriteRenderer>(); 
+        screenShake = GetComponent<CinemachineImpulseSource>();
         defaultMaterial = spriteRenderer.material;   
+        player = PlayerManager.instance.player;
 
         hitFX00Pool = new GameObjectPooling(hitFXPrefab, hitFXPoolSize);
         hitFXCriticalPool = new GameObjectPooling(hitFXCriticalPrefab, hitFXCriticalPoolSize);
@@ -53,6 +62,11 @@ public class EntityFX : MonoBehaviour
     private void Update()
     {
         afterImageCooldownTimer -= Time.deltaTime;
+    }
+
+    public void ScreenShake(Vector3 shakePower) {
+        screenShake.m_DefaultVelocity = new Vector3(shakePower.x * player.facingDirection, shakePower.y) * shakeMultiplier;
+        screenShake.GenerateImpulse();
     }
 
     public void CreateAfterImage() {
@@ -184,6 +198,7 @@ public class EntityFX : MonoBehaviour
             hitPrefab.transform.rotation = Quaternion.Euler(0, 0, Random.Range(-45, 45));
         }
 
+        hitPrefab.transform.parent = target;
         hitPrefab.transform.position = target.position + new Vector3(xPosition, yPosition, 0);
     }
 
