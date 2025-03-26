@@ -8,7 +8,9 @@ public class Clone_Skill : Skill
     [Header("Clone info")]
     [SerializeField] private float attackMultiplier;
     [SerializeField] private GameObject clonePrefab;
+    [SerializeField] private Transform cloneParent;
     [SerializeField] private int clonePoolSize;
+    private GameObjectPooling clonePool;
     [SerializeField] private float cloneDuration;
     [Header("Aggresive clone")]
     [SerializeField] private UI_SkillTreeSlot aggresiveCloneUnlockButton;
@@ -29,8 +31,6 @@ public class Clone_Skill : Skill
     [Header("Crystal instead of clone")]
     [SerializeField] private UI_SkillTreeSlot crystalInsteadOfCloneUnlockButton;
     public bool crystalInsteadOfClone;
-    
-    private GameObjectPooling clonePool;
 
     protected override void Start()
     {
@@ -41,7 +41,7 @@ public class Clone_Skill : Skill
         crystalInsteadOfCloneUnlockButton.GetComponent<Button>().onClick.AddListener(() => UnlockCrystalInsteadOfClone());
         aggresiveCloneUnlockButton.GetComponent<Button>().onClick.AddListener(() => UnlockAggresiveClone());
 
-        clonePool = new GameObjectPooling(clonePrefab, clonePoolSize);
+        clonePool = new GameObjectPooling(clonePrefab, clonePoolSize, cloneParent);
     }
 
     #region Unlock region
