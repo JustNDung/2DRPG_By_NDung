@@ -8,6 +8,7 @@ public class EntityFX : MonoBehaviour
 
     [Header("Pop up text FX")]
     [SerializeField] private GameObject popUpTextPrefab;
+    [SerializeField] private Transform popUpTextParent;
     [SerializeField] private int popUpTextPoolSize = 6;
     private GameObjectPooling popUpTextPool;  
 
@@ -28,12 +29,14 @@ public class EntityFX : MonoBehaviour
     [SerializeField] private ParticleSystem shockFX;
 
     [Header("Hit FX")]
-    [SerializeField] private GameObject hitFXPrefab;
+    [SerializeField] private GameObject hitFX00Prefab;
+    [SerializeField] private Transform hitFX00Parent;
     [SerializeField] private int hitFXPoolSize = 5;
     private GameObjectPooling hitFX00Pool;
 
     [Space]
     [SerializeField] private GameObject hitFXCriticalPrefab;
+    [SerializeField] private Transform hitFXCriticalParent;
     [SerializeField] private int hitFXCriticalPoolSize = 2;
     private GameObjectPooling hitFXCriticalPool;
 
@@ -43,9 +46,9 @@ public class EntityFX : MonoBehaviour
         defaultMaterial = spriteRenderer.material;   
         player = PlayerManager.instance.player;
 
-        hitFX00Pool = new GameObjectPooling(hitFXPrefab, hitFXPoolSize);
-        hitFXCriticalPool = new GameObjectPooling(hitFXCriticalPrefab, hitFXCriticalPoolSize);
-        popUpTextPool = new GameObjectPooling(popUpTextPrefab, popUpTextPoolSize);
+        hitFX00Pool = new GameObjectPooling(hitFX00Prefab, hitFXPoolSize, hitFX00Parent);
+        hitFXCriticalPool = new GameObjectPooling(hitFXCriticalPrefab, hitFXCriticalPoolSize, hitFXCriticalParent);
+        popUpTextPool = new GameObjectPooling(popUpTextPrefab, popUpTextPoolSize, popUpTextParent);
     }
 
     private void Update()
