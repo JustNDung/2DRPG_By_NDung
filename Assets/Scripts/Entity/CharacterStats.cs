@@ -412,6 +412,9 @@ public class CharacterStats : MonoBehaviour
             damage *= vulnerableDamageMutiplier;
         }
 
+        if (damage > 0) {
+            entityFX.CreatePopUpText(damage.ToString()); 
+        }
         currentHp -= damage;
         
         if (onHealthChanged != null)

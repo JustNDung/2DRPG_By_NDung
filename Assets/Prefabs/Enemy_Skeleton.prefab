@@ -343,6 +343,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5f1b0dabfb69fe46bb19204fbaa76f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  popUpTextPrefab: {fileID: 2028776328222337427, guid: ef36795164637fe47b38911abf6c670b, type: 3}
+  popUpTextPoolSize: 6
+  shakeMultiplier: 0
+  shakeSwordImpact: {x: 0, y: 0, z: 0}
+  shakeHighDamage: {x: 0, y: 0, z: 0}
+  afterImagePrefab: {fileID: 0}
+  afterImagePoolSize: 5
+  colorLooseRate: 0
+  afterImageCooldown: 0
   flashDuration: 0.2
   hitMaterial: {fileID: 2100000, guid: ee7b3b18d8f6389429678795ac6f6c49, type: 2}
   chillColors:
@@ -362,6 +371,7 @@ MonoBehaviour:
   hitFXPoolSize: 2
   hitFXCriticalPrefab: {fileID: 6864004878981769622, guid: 4f044b4b9cae1b141a37eaa0de7c9873, type: 3}
   hitFXCriticalPoolSize: 2
+  dustFX: {fileID: 0}
 --- !u!114 &1104537100157102900
 MonoBehaviour:
   m_ObjectHideFlags: 0
