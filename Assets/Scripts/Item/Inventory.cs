@@ -32,6 +32,7 @@ public class Inventory : MonoBehaviour, ISaveManager
     private float lastTimeUseArmor;
     
     [Header("Database")]
+    public List<ItemData> itemDatabase;
     public List<InventoryItem> loadedItem;
     public List<ItemData_Equipment> loadedEquipment;
     
@@ -360,7 +361,6 @@ public class Inventory : MonoBehaviour, ISaveManager
     public void LoadData(GameData gameData)
     {
         Debug.Log("Load inventory data");
-        List<ItemData> itemDatabase = GetItemDatabase();
 
         foreach(KeyValuePair<string, int> pair in gameData.inventory) {
             foreach(var item in itemDatabase) {
@@ -403,6 +403,11 @@ public class Inventory : MonoBehaviour, ISaveManager
 
     }
 
+    #if UNITY_EDITOR
+    [ContextMenu("Fill up item database")]
+    private void FillUpItemDatabase() {
+        itemDatabase = new List<ItemData>(GetItemDatabase());
+    }
     /// <summary>
     /// Loads all ItemData assets from the "Assets/ItemData/Items" directory and returns them in a list.
     /// </summary>
@@ -419,4 +424,5 @@ public class Inventory : MonoBehaviour, ISaveManager
 
         return itemDatabase;
     }
+    #endif
 }
