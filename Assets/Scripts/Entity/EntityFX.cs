@@ -1,29 +1,15 @@
 using System.Collections;
 using UnityEngine;
-using Cinemachine;
 
 public class EntityFX : MonoBehaviour
 {
-    private Player player;
-    private SpriteRenderer spriteRenderer;
+    protected Player player;
+    protected SpriteRenderer spriteRenderer;
 
     [Header("Pop up text FX")]
     [SerializeField] private GameObject popUpTextPrefab;
     [SerializeField] private int popUpTextPoolSize = 6;
-    private GameObjectPooling popUpTextPool;
-
-    [Header("Screen shake FX")]
-    private CinemachineImpulseSource screenShake;  
-    [SerializeField] private float shakeMultiplier;
-    public Vector3 shakeSwordImpact;
-    public Vector3 shakeHighDamage;    
-    [Header("After image fx")]
-    [SerializeField] private GameObject afterImagePrefab;
-    [SerializeField] private int afterImagePoolSize = 5;
-    private GameObjectPooling afterImagePool;
-    [SerializeField] private float colorLooseRate;
-    [SerializeField] private float afterImageCooldown;
-    private float afterImageCooldownTimer;
+    private GameObjectPooling popUpTextPool;  
 
     [Header("Flash FX")] 
     [SerializeField] private float flashDuration;
@@ -50,25 +36,21 @@ public class EntityFX : MonoBehaviour
     [SerializeField] private GameObject hitFXCriticalPrefab;
     [SerializeField] private int hitFXCriticalPoolSize = 2;
     private GameObjectPooling hitFXCriticalPool;
-    [Space]
-    [SerializeField] private ParticleSystem dustFX; 
 
-    private void Start()
+    protected virtual void Start()
     {
         spriteRenderer = GetComponentInChildren<SpriteRenderer>(); 
-        screenShake = GetComponent<CinemachineImpulseSource>();
         defaultMaterial = spriteRenderer.material;   
         player = PlayerManager.instance.player;
 
         hitFX00Pool = new GameObjectPooling(hitFXPrefab, hitFXPoolSize);
         hitFXCriticalPool = new GameObjectPooling(hitFXCriticalPrefab, hitFXCriticalPoolSize);
-        afterImagePool = new GameObjectPooling(afterImagePrefab, afterImagePoolSize);
         popUpTextPool = new GameObjectPooling(popUpTextPrefab, popUpTextPoolSize);
     }
 
     private void Update()
     {
-        afterImageCooldownTimer -= Time.deltaTime;
+        
     }
 
     public void CreatePopUpText(string text) {
@@ -84,25 +66,6 @@ public class EntityFX : MonoBehaviour
 
     }
 
-    public void ScreenShake(Vector3 shakePower) {
-        screenShake.m_DefaultVelocity = new Vector3(shakePower.x * player.facingDirection, shakePower.y) * shakeMultiplier;
-        screenShake.GenerateImpulse();
-    }
-
-    public void CreateAfterImage() {
-        if (afterImageCooldownTimer < 0)
-        {
-            afterImageCooldownTimer = afterImageCooldown;
-            
-            GameObject afterImage = afterImagePool.Get(); 
-            afterImage.transform.position = transform.position;
-            afterImage.transform.rotation = transform.rotation;
-            
-            if (afterImage.TryGetComponent(out AfterImageFX afterImageFX)) {
-                afterImageFX.SetUpAfterImage(spriteRenderer.sprite, colorLooseRate, afterImagePool);
-            }
-        }
-    }
     public void MakeTransparent(bool transparent)
     {
         if (transparent)
@@ -220,11 +183,5 @@ public class EntityFX : MonoBehaviour
 
         hitPrefab.transform.parent = target;
         hitPrefab.transform.position = target.position + new Vector3(xPosition, yPosition, 0);
-    }
-
-    public void PlayDustFX() {
-        if (dustFX != null) {
-            dustFX.Play();
-        }
     }
 }

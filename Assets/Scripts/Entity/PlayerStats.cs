@@ -41,7 +41,7 @@ public class PlayerStats : CharacterStats
         if (damage > GetMaxHp() * hpPercentageToApplyKnockback)
         {
             player.SetupKnockbackPower(knockbackPower);
-            player.entityFX.ScreenShake(player.entityFX.shakeHighDamage);
+            player.playerFX.ScreenShake(player.playerFX.shakeHighDamage);
 
             int randomSound = Random.Range(34, 35);
             AudioManager.instance.PlaySFX(randomSound, null);

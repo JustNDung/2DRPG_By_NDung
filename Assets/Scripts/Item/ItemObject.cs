@@ -25,7 +25,7 @@ public class ItemObject : MonoBehaviour
         if (!Inventory.instance.CanAddItem() && itemData.itemType == ItemType.Equipment) {
             Debug.Log("Pick up item!");
             rb.linearVelocity = new Vector2(0, 7);
-            PlayerManager.instance.player.entityFX.CreatePopUpText(inventoryFullText);
+            PlayerManager.instance.player.playerFX.CreatePopUpText(inventoryFullText);
             return;
         }
 

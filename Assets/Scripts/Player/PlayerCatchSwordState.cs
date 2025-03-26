@@ -14,8 +14,8 @@ public class PlayerCatchSwordState : PlayerState
         base.Enter();
         sword = player.sword.transform;
 
-        player.entityFX.PlayDustFX();
-        player.entityFX.ScreenShake(player.entityFX.shakeSwordImpact);
+        player.playerFX.PlayDustFX();
+        player.playerFX.ScreenShake(player.playerFX.shakeSwordImpact);
          
         if (player.transform.position.x > sword.position.x && player.facingDirection == 1)
         {

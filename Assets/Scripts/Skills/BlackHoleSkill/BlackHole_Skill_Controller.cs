@@ -102,7 +102,7 @@ public class BlackHole_Skill_Controller : MonoBehaviour
         if (playerCanDisappear)
         {
             playerCanDisappear = false;
-            PlayerManager.instance.player.entityFX.MakeTransparent(true);
+            PlayerManager.instance.player.playerFX.MakeTransparent(true);
         }
     }
 

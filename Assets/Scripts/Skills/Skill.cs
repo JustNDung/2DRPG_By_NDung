@@ -43,7 +43,7 @@ public class Skill : MonoBehaviour
             return true;
         }
 
-        player.entityFX.CreatePopUpText(cooldownText);
+        player.playerFX.CreatePopUpText(cooldownText);
         
         return false;
     }

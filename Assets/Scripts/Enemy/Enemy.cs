@@ -24,12 +24,19 @@ public class Enemy : Entity
     public float attackDistance;
     public EnemyStateMachine stateMachine { get; private set; } 
     public string lastAnimBoolName { get; private set; }
+    public EntityFX entityFX { get; private set; }
     protected override void Awake()
     {
         base.Awake();
         stateMachine = new EnemyStateMachine();
 
         defaultMoveSpeed = moveSpeed;
+    }
+
+    protected override void Start()
+    {
+        base.Start();
+        entityFX = GetComponent<EntityFX>();
     }
     protected override void Update()
     {
