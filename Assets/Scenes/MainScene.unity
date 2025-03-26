@@ -11928,8 +11928,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5f1b0dabfb69fe46bb19204fbaa76f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  popUpTextPrefab: {fileID: 2028776328222337427, guid: ef36795164637fe47b38911abf6c670b, type: 3}
+  popUpTextPoolSize: 6
   shakeMultiplier: 0.15
-  shakeSwordImpact: {x: 0, y: 0, z: 0}
+  shakeSwordImpact: {x: 1, y: 0, z: 0}
   shakeHighDamage: {x: 2, y: 2, z: 0}
   afterImagePrefab: {fileID: 9187132529201647990, guid: 21a111c214d87aa4ab8063bd45dbc1d2, type: 3}
   afterImagePoolSize: 5
@@ -20345,6 +20347,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cooldown: 1.5
   cooldownTimer: 0
+  cooldownText: Cooldown
   dashUnlockButton: {fileID: 1290670495}
   cloneOnDashUnlockButton: {fileID: 735962166}
   cloneOnArrivalUnlockButton: {fileID: 1249346298}
@@ -20374,6 +20377,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cooldown: 2
   cooldownTimer: 0
+  cooldownText: Cooldown
   attackMultiplier: 0
   clonePrefab: {fileID: 6640543995736855837, guid: 5f5ff9e5ece7f2b489a264515ed3b819, type: 3}
   clonePoolSize: 10
@@ -20405,6 +20409,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cooldown: 3
   cooldownTimer: 0
+  cooldownText: Cooldown
   swordType: 0
   bounceUnlockButton: {fileID: 1380092922}
   amountOfBounce: 4
@@ -20444,6 +20449,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cooldown: 60
   cooldownTimer: 0
+  cooldownText: Cooldown
   blackHoleUnlockButton: {fileID: 1358380297}
   blackHolePrefab: {fileID: 5982764527315758713, guid: 5208d7879999e0b4c85d3d6468e75b9d, type: 3}
   maxSize: 15
@@ -20466,6 +20472,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cooldown: 3
   cooldownTimer: 0
+  cooldownText: Cooldown
   crystalDuration: 1.5
   crystalPrefab: {fileID: 923223968338680336, guid: 91f4fb8a3f459024f8ff0ab81be64aef, type: 3}
   unlockCloneInsteadOfCrystalButton: {fileID: 1163160040}
@@ -20500,6 +20507,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cooldown: 10
   cooldownTimer: 0
+  cooldownText: Cooldown
   parryUnlockButton: {fileID: 1583858672}
   restoreUnlockButton: {fileID: 613255275}
   restoreHealthPercentage: 0.05
@@ -20518,6 +20526,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cooldown: 0
   cooldownTimer: 0
+  cooldownText: Cooldown
   unlockDodgeButton: {fileID: 1572424458}
   evasionAmount: 10
   dodgeUnlocked: 0
@@ -53179,7 +53188,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1714982785
 Transform:
   m_ObjectHideFlags: 0
@@ -69781,21 +69790,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 324288416742884983, guid: 4b561a4f7366d0341af152eea3e05575, type: 3}
-      propertyPath: dustFX
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 4770435267688186273, guid: 4b561a4f7366d0341af152eea3e05575, type: 3}
       propertyPath: m_Name
       value: Enemy_Skeleton
       objectReference: {fileID: 0}
     - target: {fileID: 8433381974684321432, guid: 4b561a4f7366d0341af152eea3e05575, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8433381974684321432, guid: 4b561a4f7366d0341af152eea3e05575, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

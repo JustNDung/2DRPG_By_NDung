@@ -6,6 +6,7 @@ public class ItemObject : MonoBehaviour
     [SerializeField] private ItemData itemData;
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private Vector2 velocity;
+    [SerializeField] private string inventoryFullText = "Inventory is full!";
 
     private void SetupVisual() {
         if (itemData == null) return;
@@ -24,6 +25,7 @@ public class ItemObject : MonoBehaviour
         if (!Inventory.instance.CanAddItem() && itemData.itemType == ItemType.Equipment) {
             Debug.Log("Pick up item!");
             rb.linearVelocity = new Vector2(0, 7);
+            PlayerManager.instance.player.entityFX.CreatePopUpText(inventoryFullText);
             return;
         }
 

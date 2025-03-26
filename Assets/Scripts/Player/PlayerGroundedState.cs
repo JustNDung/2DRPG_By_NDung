@@ -22,7 +22,7 @@ public class PlayerGroundedState : PlayerState
         if (Input.GetKeyDown(KeyCode.R) && player.skillManager.blackHole.blackHoleUnlocked)
         {
             if (player.skillManager.blackHole.cooldownTimer > 0) {
-                Debug.Log("Skill is on cooldown");
+                player.entityFX.CreatePopUpText("Cooldown");
                 return;
             }
             stateMachine.ChangeState(player.blackHoleState);

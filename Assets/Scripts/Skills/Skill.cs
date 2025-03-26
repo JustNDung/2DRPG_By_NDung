@@ -6,6 +6,7 @@ public class Skill : MonoBehaviour
     public float cooldown;
     public float cooldownTimer;
     protected Player player;
+    [SerializeField] protected string cooldownText = "Cooldown";
 
     protected virtual void Start()
     {
@@ -41,6 +42,8 @@ public class Skill : MonoBehaviour
             cooldownTimer = cooldown;
             return true;
         }
+
+        player.entityFX.CreatePopUpText(cooldownText);
         
         return false;
     }

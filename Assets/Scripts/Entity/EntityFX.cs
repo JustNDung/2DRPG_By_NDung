@@ -6,6 +6,12 @@ public class EntityFX : MonoBehaviour
 {
     private Player player;
     private SpriteRenderer spriteRenderer;
+
+    [Header("Pop up text FX")]
+    [SerializeField] private GameObject popUpTextPrefab;
+    [SerializeField] private int popUpTextPoolSize = 6;
+    private GameObjectPooling popUpTextPool;
+
     [Header("Screen shake FX")]
     private CinemachineImpulseSource screenShake;  
     [SerializeField] private float shakeMultiplier;
@@ -57,11 +63,25 @@ public class EntityFX : MonoBehaviour
         hitFX00Pool = new GameObjectPooling(hitFXPrefab, hitFXPoolSize);
         hitFXCriticalPool = new GameObjectPooling(hitFXCriticalPrefab, hitFXCriticalPoolSize);
         afterImagePool = new GameObjectPooling(afterImagePrefab, afterImagePoolSize);
+        popUpTextPool = new GameObjectPooling(popUpTextPrefab, popUpTextPoolSize);
     }
 
     private void Update()
     {
         afterImageCooldownTimer -= Time.deltaTime;
+    }
+
+    public void CreatePopUpText(string text) {
+        float randomX = Random.Range(-1f, 1f);
+        float randomY = Random.Range(3f, 5f);
+        Vector3 positionOffset = new Vector3(randomX, randomY, 0);
+
+        GameObject popUpText = popUpTextPool.Get();
+        
+        if (popUpText.TryGetComponent(out PopUpTextFX popUpTextFX)) {
+            popUpTextFX.SetupText(text, popUpTextPool, transform.position + positionOffset);
+        }
+
     }
 
     public void ScreenShake(Vector3 shakePower) {
