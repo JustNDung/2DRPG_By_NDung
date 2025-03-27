@@ -1,7 +1,22 @@
 using UnityEngine;
 
+public enum SlimeType
+{
+    Big,
+    Medium,
+    Small
+}
 public class Enemy_Slime : Enemy
 {
+    [Header("Slime specific")]
+    [SerializeField] private SlimeType slimeType;
+    [SerializeField] private int slimeToCreate;
+    [SerializeField] private GameObject slimePrefab;
+    private GameObjectPooling slimePool;
+    [SerializeField] private int slimePoolSize;
+    [SerializeField] private Transform slimeParent;
+    [SerializeField] private Vector2 minCreationVelocity;
+    [SerializeField] private Vector2 maxCreationVelocity;
     #region States
     public SlimeIdleState idleState { get; private set; }
     public SlimeMoveState moveState { get; private set; }
@@ -17,7 +32,6 @@ public class Enemy_Slime : Enemy
 
     protected override void Awake() {
         base.Awake();
-
         SetupDefaultFacingDirection(-1);
 
         idleState = new SlimeIdleState(stateMachine, this, idle, this);
@@ -26,6 +40,8 @@ public class Enemy_Slime : Enemy
         stunnedState = new SlimeStunnedState(stateMachine, this, stunned, this);
         battleState = new SlimeBattleState(stateMachine, this, move, this);
         deadState = new SlimeDeadState(stateMachine, this, idle, this);
+        
+        slimePool = new GameObjectPooling(slimePrefab, slimePoolSize, slimeParent);
     }
     protected override void Start() {
         base.Start();
@@ -48,6 +64,42 @@ public class Enemy_Slime : Enemy
     {
         base.Die();
         stateMachine.ChangeState(deadState);
+        slimePool.Return(gameObject, 1);
+
+        if (slimeType == SlimeType.Small) {
+            return;
+        }
+
+        CreateSlime(slimeToCreate, slimePrefab);
+    }
+
+    private void CreateSlime(int amountOfSlime, GameObject slime) {
+        for (int i = 0; i < amountOfSlime; i++) {
+            GameObject newSlime = slimePool.Get();
+            newSlime.transform.position = transform.position;
+            
+            if (newSlime.TryGetComponent(out Enemy_Slime slimeScript)) {
+                slimeScript.SetupSlime(facingDirection);
+            }
+        }
+    }
+
+    public void SetupSlime(int facingDir) {
+ 
+        if (facingDir != facingDirection) {
+            Flip();
+        }
+        float xVelocity = Random.Range(minCreationVelocity.x, maxCreationVelocity.x);
+        float yVelocity = Random.Range(minCreationVelocity.y, maxCreationVelocity.y);
+
+        isKnocked = true;
+
+        GetComponent<Rigidbody2D>().linearVelocity = new Vector2(xVelocity * -facingDirection, yVelocity);
+        Invoke(nameof(CancelKnockback), 1.5f);
+    }
+
+    private void CancelKnockback() {
+        isKnocked = false;
     }
 
     
