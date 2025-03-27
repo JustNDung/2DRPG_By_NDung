@@ -38,6 +38,11 @@ public class GameObjectPooling
         }
 
         GameObject obj = pool.Dequeue();
+        if (obj == null)
+        {
+            obj = CreateNewObject();
+        }
+        
         obj.SetActive(true);
 
         // Kiểm soát thời gian tồn tại
@@ -57,6 +62,11 @@ public class GameObjectPooling
         }
 
         GameObject obj = pool.Dequeue();
+        if (obj == null)
+        {
+            obj = CreateNewObject();
+        }
+        
         obj.SetActive(true);
         return obj;
     }
