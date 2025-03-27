@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 
 public class GameObjectPooling
-{
+{    
     private Queue<GameObject> pool = new Queue<GameObject>();
     private GameObject prefab;
     private Transform parent;

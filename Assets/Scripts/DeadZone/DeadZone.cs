@@ -8,7 +8,9 @@ public class DeadZone : MonoBehaviour
         if (collision.TryGetComponent(out CharacterStats characterStats))    
         {
             characterStats.KillEntity();
-        } else {
+        } 
+        else 
+        {
             Destroy(collision.gameObject);
         }
     }
