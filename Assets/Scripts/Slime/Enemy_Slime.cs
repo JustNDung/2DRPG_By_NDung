@@ -18,6 +18,8 @@ public class Enemy_Slime : Enemy
     protected override void Awake() {
         base.Awake();
 
+        SetupDefaultFacingDirection(-1);
+
         idleState = new SlimeIdleState(stateMachine, this, idle, this);
         moveState = new SlimeMoveState(stateMachine, this, move, this);
         attackState = new SlimeAttackState(stateMachine, this, attack, this);

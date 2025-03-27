@@ -130,6 +130,14 @@ public class Entity : MonoBehaviour
             Flip();
         }
     }
+
+    public virtual void SetupDefaultFacingDirection(int direction) {
+        facingDirection = direction;
+
+        if (facingDirection == -1) {
+            facingRight = false;
+        }
+    }
     #endregion
     public virtual void Die()
     {

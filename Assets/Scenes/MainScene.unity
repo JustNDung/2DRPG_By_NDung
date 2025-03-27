@@ -42013,7 +42013,7 @@ Transform:
   m_GameObject: {fileID: 1301146016}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.689, y: -0.16500011, z: 0}
+  m_LocalPosition: {x: -0.71, y: -0.16500011, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -50659,7 +50659,7 @@ GameObject:
   - component: {fileID: 1515083675}
   - component: {fileID: 1515083674}
   - component: {fileID: 1515083680}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Enemy_Slime
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50712,7 +50712,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   attackCheck: {fileID: 1301146017}
-  attackCheckRadius: 0.6
+  attackCheckRadius: 0.8
   whatIsPlayer:
     serializedVersion: 2
     m_Bits: 64
@@ -50838,7 +50838,7 @@ MonoBehaviour:
   spellDuration: 2
   ignitedDamageCooldown: 0.3
   ignitedDamage: 0
-  defaultCritChance: 150
+  defaultCritChance: 0
   damage:
     baseValue: 5
     modifiers: []
