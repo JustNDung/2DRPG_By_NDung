@@ -8,7 +8,7 @@ public class Clone_Skill : Skill
     [Header("Clone info")]
     [SerializeField] private float attackMultiplier;
     [SerializeField] private GameObject clonePrefab;
-    [SerializeField] private Transform cloneParent;
+    private Transform cloneParent;
     [SerializeField] private int clonePoolSize;
     private GameObjectPooling clonePool;
     [SerializeField] private float cloneDuration;
@@ -41,6 +41,7 @@ public class Clone_Skill : Skill
         crystalInsteadOfCloneUnlockButton.GetComponent<Button>().onClick.AddListener(() => UnlockCrystalInsteadOfClone());
         aggresiveCloneUnlockButton.GetComponent<Button>().onClick.AddListener(() => UnlockAggresiveClone());
 
+        cloneParent = new GameObject("PlayerCloneHolder").transform;
         clonePool = new GameObjectPooling(clonePrefab, clonePoolSize, cloneParent);
     }
 

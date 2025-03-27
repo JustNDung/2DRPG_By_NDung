@@ -14,7 +14,7 @@ public class Enemy_Slime : Enemy
     [SerializeField] private GameObject slimePrefab;
     private GameObjectPooling slimePool;
     [SerializeField] private int slimePoolSize;
-    [SerializeField] private Transform slimeParent;
+    private Transform slimeParent;
     [SerializeField] private Vector2 minCreationVelocity;
     [SerializeField] private Vector2 maxCreationVelocity;
     #region States
@@ -41,6 +41,11 @@ public class Enemy_Slime : Enemy
         battleState = new SlimeBattleState(stateMachine, this, move, this);
         deadState = new SlimeDeadState(stateMachine, this, idle, this);
         
+        if (slimeType == SlimeType.Small) {
+            return;
+        }
+
+        slimeParent = new GameObject(slimePrefab.name + "SlimeHolder").transform;
         slimePool = new GameObjectPooling(slimePrefab, slimePoolSize, slimeParent);
     }
     protected override void Start() {
