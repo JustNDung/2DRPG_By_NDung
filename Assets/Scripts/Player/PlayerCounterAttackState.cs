@@ -23,11 +23,16 @@ public class PlayerCounterAttackState : PlayerState
         player.SetZeroVelocity();
         Collider2D[] detectedObjects = Physics2D.OverlapCircleAll(player.attackCheck.position, player.attackCheckRadius);
         foreach (var detectedObject in detectedObjects) {
+
+            if (detectedObject.TryGetComponent(out Arrow_Controller arrow_Controller)) {
+                arrow_Controller.FlipArrow();
+                SuccessfulCounterAttack();
+            }
+            
             if (detectedObject.TryGetComponent(out Enemy enemy)) {
                 if (enemy.CanBeStunned())
                 {
-                    stateTimer = 10; // any value bigger than 1
-                    player.anim.SetBool("SuccessfulCounterAttack", true);
+                    SuccessfulCounterAttack();
 
                     player.skillManager.parry.UseSkill(); // going to use to restore health on parry.
 
@@ -44,6 +49,12 @@ public class PlayerCounterAttackState : PlayerState
         {
             stateMachine.ChangeState(player.idleState);
         }
+    }
+
+    private void SuccessfulCounterAttack()
+    {
+        stateTimer = 10; // any value bigger than 1
+        player.anim.SetBool("SuccessfulCounterAttack", true);
     }
 
     public override void Exit()
