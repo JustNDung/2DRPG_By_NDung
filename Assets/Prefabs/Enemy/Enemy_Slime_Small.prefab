@@ -77,7 +77,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -2012413189
   m_SortingLayer: 5
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_Sprite: {fileID: 1862411044, guid: 5b37f7e31a19796489c254db0005907c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -894,7 +894,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   popUpTextPrefab: {fileID: 2028776328222337427, guid: ef36795164637fe47b38911abf6c670b, type: 3}
-  popUpTextParent: {fileID: 0}
   popUpTextPoolSize: 6
   flashDuration: 0.2
   hitMaterial: {fileID: 2100000, guid: ee7b3b18d8f6389429678795ac6f6c49, type: 2}
@@ -912,10 +911,8 @@ MonoBehaviour:
   chillFX: {fileID: 1375454854674831889}
   shockFX: {fileID: 7468948575210880413}
   hitFX00Prefab: {fileID: 4264409959805975740, guid: 4315c4e6d6940e54a86a5f0644bca700, type: 3}
-  hitFX00Parent: {fileID: 0}
   hitFXPoolSize: 2
   hitFXCriticalPrefab: {fileID: 6864004878981769622, guid: 4f044b4b9cae1b141a37eaa0de7c9873, type: 3}
-  hitFXCriticalParent: {fileID: 0}
   hitFXCriticalPoolSize: 2
 --- !u!114 &3115659354858060749
 MonoBehaviour:
@@ -945,7 +942,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29cce0ee83138734d8e4d7fc9e49b82e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  knockbackPower: {x: 7, y: 12}
+  knockbackPower: {x: 9, y: 13}
+  knockbackOffset: {x: 0.5, y: 2}
   knockbackDuration: 0.07
   groundCheck: {fileID: 9163262994820341525}
   groundCheckDistance: 0.5
@@ -962,17 +960,17 @@ MonoBehaviour:
   stunDuration: 1
   stunDirection: {x: 10, y: 12}
   counterImage: {fileID: 1060486475842979132}
-  moveSpeed: 1.5
+  moveSpeed: 4
   idleTime: 2
   battleTime: 5
-  attackCooldown: 0.35
+  agroDistance: 2
+  attackCooldown: 0.4
   lastTimeAttacked: 0
   attackDistance: 1.5
   slimeType: 2
   slimeToCreate: 0
   slimePrefab: {fileID: 0}
   slimePoolSize: 0
-  slimeParent: {fileID: 0}
   minCreationVelocity: {x: 14, y: 11}
   maxCreationVelocity: {x: 18, y: 15}
   idle: Idle
@@ -992,7 +990,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   popUpTextPrefab: {fileID: 2028776328222337427, guid: ef36795164637fe47b38911abf6c670b, type: 3}
-  popUpTextParent: {fileID: 0}
   popUpTextPoolSize: 6
   flashDuration: 0.2
   hitMaterial: {fileID: 2100000, guid: ee7b3b18d8f6389429678795ac6f6c49, type: 2}
@@ -1010,10 +1007,8 @@ MonoBehaviour:
   chillFX: {fileID: 0}
   shockFX: {fileID: 0}
   hitFX00Prefab: {fileID: 4264409959805975740, guid: 4315c4e6d6940e54a86a5f0644bca700, type: 3}
-  hitFX00Parent: {fileID: 0}
   hitFXPoolSize: 2
   hitFXCriticalPrefab: {fileID: 6864004878981769622, guid: 4f044b4b9cae1b141a37eaa0de7c9873, type: 3}
-  hitFXCriticalParent: {fileID: 0}
   hitFXCriticalPoolSize: 2
 --- !u!1001 &5898734178528193421
 PrefabInstance:

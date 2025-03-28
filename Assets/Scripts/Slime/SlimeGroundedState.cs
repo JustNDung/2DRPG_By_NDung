@@ -18,8 +18,9 @@ public class SlimeGroundedState : EnemyState
 
     public override void Update()
     {
-        base.Update();
-        if (enemySlime.IsPlayerDetected() || Vector2.Distance(player.transform.position, enemySlime.transform.position) < 2) {
+        base.Update(); 
+        if (enemySlime.IsPlayerDetected() 
+        || Vector2.Distance(player.transform.position, enemySlime.transform.position) < enemySlime.agroDistance) {
             if (player.TryGetComponent(out PlayerStats playerStats)) {
                 if (!playerStats.isDead) {
                     stateMachine.ChangeState(enemySlime.battleState);

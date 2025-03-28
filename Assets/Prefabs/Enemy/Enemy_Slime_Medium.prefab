@@ -259,7 +259,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -2012413189
   m_SortingLayer: 5
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 1862411044, guid: 5b37f7e31a19796489c254db0005907c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -506,7 +506,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   popUpTextPrefab: {fileID: 2028776328222337427, guid: ef36795164637fe47b38911abf6c670b, type: 3}
-  popUpTextParent: {fileID: 0}
   popUpTextPoolSize: 6
   flashDuration: 0.2
   hitMaterial: {fileID: 2100000, guid: ee7b3b18d8f6389429678795ac6f6c49, type: 2}
@@ -524,10 +523,8 @@ MonoBehaviour:
   chillFX: {fileID: 588247248488724908}
   shockFX: {fileID: 5663861291583467249}
   hitFX00Prefab: {fileID: 4264409959805975740, guid: 4315c4e6d6940e54a86a5f0644bca700, type: 3}
-  hitFX00Parent: {fileID: 0}
   hitFXPoolSize: 2
   hitFXCriticalPrefab: {fileID: 6864004878981769622, guid: 4f044b4b9cae1b141a37eaa0de7c9873, type: 3}
-  hitFXCriticalParent: {fileID: 0}
   hitFXCriticalPoolSize: 2
 --- !u!114 &2696246349290719497
 MonoBehaviour:
@@ -558,6 +555,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   knockbackPower: {x: 7, y: 12}
+  knockbackOffset: {x: 0.5, y: 2}
   knockbackDuration: 0.07
   groundCheck: {fileID: 3384801909098398473}
   groundCheckDistance: 0.5
@@ -574,17 +572,17 @@ MonoBehaviour:
   stunDuration: 1
   stunDirection: {x: 10, y: 12}
   counterImage: {fileID: 1530273114891682852}
-  moveSpeed: 1.5
+  moveSpeed: 2
   idleTime: 2
   battleTime: 5
-  attackCooldown: 0.35
+  agroDistance: 2
+  attackCooldown: 0.65
   lastTimeAttacked: 0
   attackDistance: 1.5
   slimeType: 1
   slimeToCreate: 4
   slimePrefab: {fileID: 9067205847154733674, guid: daa3674ad318c0545becf78537bf1a59, type: 3}
   slimePoolSize: 4
-  slimeParent: {fileID: 6161664396118213993, guid: e7837e5f7b1030a4c8ea9e3fefa2029f, type: 3}
   minCreationVelocity: {x: 12, y: 10}
   maxCreationVelocity: {x: 16, y: 14}
   idle: Idle
@@ -604,7 +602,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   popUpTextPrefab: {fileID: 2028776328222337427, guid: ef36795164637fe47b38911abf6c670b, type: 3}
-  popUpTextParent: {fileID: 0}
   popUpTextPoolSize: 6
   flashDuration: 0.2
   hitMaterial: {fileID: 2100000, guid: ee7b3b18d8f6389429678795ac6f6c49, type: 2}
@@ -622,10 +619,8 @@ MonoBehaviour:
   chillFX: {fileID: 0}
   shockFX: {fileID: 0}
   hitFX00Prefab: {fileID: 4264409959805975740, guid: 4315c4e6d6940e54a86a5f0644bca700, type: 3}
-  hitFX00Parent: {fileID: 0}
   hitFXPoolSize: 2
   hitFXCriticalPrefab: {fileID: 6864004878981769622, guid: 4f044b4b9cae1b141a37eaa0de7c9873, type: 3}
-  hitFXCriticalParent: {fileID: 0}
   hitFXCriticalPoolSize: 2
 --- !u!1 &1530273114891682852
 GameObject:

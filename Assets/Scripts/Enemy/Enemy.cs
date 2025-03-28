@@ -24,6 +24,8 @@ public class Enemy : Entity
     private float defaultMoveSpeed;
     
     [Header("Attack info")]
+
+    public float agroDistance = 2;
     public float attackCooldown;
     public float lastTimeAttacked;
     public float attackDistance;

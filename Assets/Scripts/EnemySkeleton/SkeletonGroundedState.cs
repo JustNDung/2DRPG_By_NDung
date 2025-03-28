@@ -19,7 +19,8 @@ public class SkeletonGroundedState : EnemyState
     public override void Update()
     {
         base.Update();
-        if (enemySkeleton.IsPlayerDetected() || Vector2.Distance(player.transform.position, enemySkeleton.transform.position) < 2) {
+        if (enemySkeleton.IsPlayerDetected() 
+        || Vector2.Distance(player.transform.position, enemySkeleton.transform.position) < enemySkeleton.agroDistance) {
             if (player.TryGetComponent(out PlayerStats playerStats)) {
                 if (!playerStats.isDead) {
                     stateMachine.ChangeState(enemySkeleton.battleState);
