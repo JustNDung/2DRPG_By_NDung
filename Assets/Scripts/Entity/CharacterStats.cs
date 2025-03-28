@@ -140,6 +140,8 @@ public class CharacterStats : MonoBehaviour
             return; 
         }
 
+        if (target.isInvincible) return;
+
         target.GetComponent<Entity>().SetupKnockbackDir(transform);
 
         float totalDamage = damage.GetValue() + strength.GetValue();
