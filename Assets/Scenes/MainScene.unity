@@ -11805,6 +11805,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   knockbackPower: {x: 0, y: 0}
+  knockbackOffset: {x: 0, y: 0}
   knockbackDuration: 0
   groundCheck: {fileID: 245097584}
   groundCheckDistance: 0.15
@@ -69864,25 +69865,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 324288416742884983, guid: 4b561a4f7366d0341af152eea3e05575, type: 3}
-      propertyPath: hitFX00Parent
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 324288416742884983, guid: 4b561a4f7366d0341af152eea3e05575, type: 3}
-      propertyPath: popUpTextParent
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 324288416742884983, guid: 4b561a4f7366d0341af152eea3e05575, type: 3}
-      propertyPath: hitFXCriticalParent
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 4770435267688186273, guid: 4b561a4f7366d0341af152eea3e05575, type: 3}
       propertyPath: m_Name
       value: Enemy_Skeleton
-      objectReference: {fileID: 0}
-    - target: {fileID: 4770435267688186273, guid: 4b561a4f7366d0341af152eea3e05575, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8433381974684321432, guid: 4b561a4f7366d0341af152eea3e05575, type: 3}
       propertyPath: m_AnchorMax.x
@@ -70166,10 +70151,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy_Slime_Big
       objectReference: {fileID: 0}
-    - target: {fileID: 3825575063021304504, guid: 461d56c6da5f9d342b32e9fc75694d4b, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 4585606892052188467, guid: 461d56c6da5f9d342b32e9fc75694d4b, type: 3}
       propertyPath: chillFX
       value: 
@@ -70182,34 +70163,6 @@ PrefabInstance:
       propertyPath: igniteFX
       value: 
       objectReference: {fileID: 1280516605}
-    - target: {fileID: 4585606892052188467, guid: 461d56c6da5f9d342b32e9fc75694d4b, type: 3}
-      propertyPath: hitFX00Parent
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 4585606892052188467, guid: 461d56c6da5f9d342b32e9fc75694d4b, type: 3}
-      propertyPath: popUpTextParent
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 4585606892052188467, guid: 461d56c6da5f9d342b32e9fc75694d4b, type: 3}
-      propertyPath: hitFXCriticalParent
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 4781035850122833120, guid: 461d56c6da5f9d342b32e9fc75694d4b, type: 3}
-      propertyPath: slimeParent
-      value: 
-      objectReference: {fileID: 6161664396118213993, guid: e7837e5f7b1030a4c8ea9e3fefa2029f, type: 3}
-    - target: {fileID: 6193029778127143902, guid: 461d56c6da5f9d342b32e9fc75694d4b, type: 3}
-      propertyPath: hitFX00Parent
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6193029778127143902, guid: 461d56c6da5f9d342b32e9fc75694d4b, type: 3}
-      propertyPath: popUpTextParent
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6193029778127143902, guid: 461d56c6da5f9d342b32e9fc75694d4b, type: 3}
-      propertyPath: hitFXCriticalParent
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 8083207948669233269, guid: 461d56c6da5f9d342b32e9fc75694d4b, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
