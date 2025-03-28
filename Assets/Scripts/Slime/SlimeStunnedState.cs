@@ -19,6 +19,13 @@ public class SlimeStunnedState : EnemyState
     public override void Update()
     {
         base.Update();
+
+        if (rb.linearVelocity.y < .1f && enemySlime.IsGroundedDetected()) {
+            enemySlime.entityFX.Invoke("CancelColorChange", 0);
+            enemySlime.anim.SetTrigger("StunnedFold");
+            enemySlime.characterStats.MakeInvincible(true);
+        }
+
         if (stateTimer < 0) {
             stateMachine.ChangeState(enemySlime.idleState);
         }
@@ -28,5 +35,6 @@ public class SlimeStunnedState : EnemyState
     {
         base.Exit();
         enemySlime.entityFX.Invoke("CancelColorChange", 0);
+        enemySlime.characterStats.MakeInvincible(false);
     }
 }
