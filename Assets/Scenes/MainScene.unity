@@ -22275,7 +22275,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &636737555
 Transform:
   m_ObjectHideFlags: 0
@@ -66751,7 +66751,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2024568215
 Transform:
   m_ObjectHideFlags: 0
@@ -69827,7 +69827,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 12795424767874740, guid: 4b561a4f7366d0341af152eea3e05575, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8.114998
+      value: -9.83
       objectReference: {fileID: 0}
     - target: {fileID: 12795424767874740, guid: 4b561a4f7366d0341af152eea3e05575, type: 3}
       propertyPath: m_LocalPosition.y
@@ -69882,6 +69882,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4b561a4f7366d0341af152eea3e05575, type: 3}
+--- !u!1001 &646340099927543216
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 444262804989567954, guid: d542fd80222a2d644a24c5182439bf45, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -13.89
+      objectReference: {fileID: 0}
+    - target: {fileID: 444262804989567954, guid: d542fd80222a2d644a24c5182439bf45, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.38
+      objectReference: {fileID: 0}
+    - target: {fileID: 444262804989567954, guid: d542fd80222a2d644a24c5182439bf45, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 444262804989567954, guid: d542fd80222a2d644a24c5182439bf45, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 444262804989567954, guid: d542fd80222a2d644a24c5182439bf45, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 444262804989567954, guid: d542fd80222a2d644a24c5182439bf45, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 444262804989567954, guid: d542fd80222a2d644a24c5182439bf45, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 444262804989567954, guid: d542fd80222a2d644a24c5182439bf45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 444262804989567954, guid: d542fd80222a2d644a24c5182439bf45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 444262804989567954, guid: d542fd80222a2d644a24c5182439bf45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6012034285220911780, guid: d542fd80222a2d644a24c5182439bf45, type: 3}
+      propertyPath: m_Name
+      value: Arrow_Controller
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d542fd80222a2d644a24c5182439bf45, type: 3}
 --- !u!1001 &1814353214553652712
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -70169,11 +70226,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8083207948669233269, guid: 461d56c6da5f9d342b32e9fc75694d4b, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8083207948669233269, guid: 461d56c6da5f9d342b32e9fc75694d4b, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9066636723895417927, guid: 461d56c6da5f9d342b32e9fc75694d4b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -70448,3 +70505,4 @@ SceneRoots:
   - {fileID: 1714982785}
   - {fileID: 1894999509}
   - {fileID: 205614442}
+  - {fileID: 646340099927543216}
