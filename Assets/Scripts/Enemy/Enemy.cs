@@ -12,23 +12,23 @@ public class Enemy : Entity
     [SerializeField] protected LayerMask whatIsPlayer;
 
     [Header("Stunned info")]
-    public float stunDuration;
-    public Vector2 stunDirection;
+    public float stunDuration = 1f;
+    public Vector2 stunDirection = new Vector2(10, 12);
     protected bool canBeStunned;
     [SerializeField] protected GameObject counterImage;
 
     [Header("Move info")]
-    public float moveSpeed;
-    public float idleTime;
-    public float battleTime;
+    public float moveSpeed = 1.5f;
+    public float idleTime = 2f;
+    public float battleTime = 7f;
     private float defaultMoveSpeed;
     
     [Header("Attack info")]
 
     public float agroDistance = 2;
-    public float attackCooldown;
+    public float attackCooldown = 1.5f;
     public float lastTimeAttacked;
-    public float attackDistance;
+    public float attackDistance = 2f;
     public EnemyStateMachine stateMachine { get; private set; } 
     public string lastAnimBoolName { get; private set; }
     public EntityFX entityFX { get; private set; }
