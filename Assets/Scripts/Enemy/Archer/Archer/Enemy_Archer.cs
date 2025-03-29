@@ -14,6 +14,10 @@ public class Enemy_Archer : Enemy
     [SerializeField] private int arrowPoolSize = 2;
     private Transform arrowPoolParent;
     private GameObjectPooling arrowPool;
+
+    [Header("Additional collision check")]
+    [SerializeField] private Transform groundBehindCheck;
+    [SerializeField] private Vector2 groundBehindCheckSize;
     #region States
     public ArcherIdleState idleState { get; private set; }
     public ArcherMoveState moveState { get; private set; }
@@ -56,6 +60,7 @@ public class Enemy_Archer : Enemy
     {
         base.Update();
         velocity = rb.linearVelocity;
+        Debug.Log(stateMachine.currentState);
     }
 
     public override bool CanBeStunned()
@@ -80,7 +85,17 @@ public class Enemy_Archer : Enemy
         
         if (arrow.TryGetComponent(out Arrow_Controller arrowController)) {
             Transform arrowPos = attackCheck.transform;
-            arrowController.SetupArrow(arrowPos, arrowPool, arrowPoolParent, characterStats, arrowSpeed);
+            arrowController.SetupArrow(arrowPos, arrowPool, arrowPoolParent, characterStats, arrowSpeed, facingDirection);
         }
+    }
+
+    public bool GroundBehindCheck() => Physics2D.BoxCast(groundBehindCheck.position, groundBehindCheckSize, 
+                        0, Vector2.zero, 0, whatIsGround);
+    
+    public bool WallBehindCheck() => Physics2D.Raycast(wallCheck.position, Vector2.right * -facingDirection, wallCheckDistance + 2, whatIsGround);   
+    protected override void OnDrawGizmos()
+    {
+        base.OnDrawGizmos();
+        Gizmos.DrawWireCube(groundBehindCheck.position, groundBehindCheckSize);
     }
 }

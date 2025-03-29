@@ -12,6 +12,7 @@ public class Arrow_Controller : MonoBehaviour
     [SerializeField] private bool flipped;
     private Rigidbody2D rb;
     private CharacterStats characterStats;
+    private int direction;
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -19,11 +20,12 @@ public class Arrow_Controller : MonoBehaviour
     }
 
     public void SetupArrow(Transform arrowPosition, GameObjectPooling arrowPool,
-        Transform arrowParent, CharacterStats characterStats, float speed) {
+        Transform arrowParent, CharacterStats characterStats, float speed, int direction) {
 
         transform.position = arrowPosition.position;
         this.arrowPool = arrowPool;
         this.characterStats = characterStats;
+        this.direction = direction;
 
         xVelocity = speed;
 
@@ -39,7 +41,7 @@ public class Arrow_Controller : MonoBehaviour
     private void Update()
     {
         if (canMove) {
-            rb.linearVelocity = new Vector2(xVelocity, rb.linearVelocity.y);
+            rb.linearVelocity = new Vector2(xVelocity * direction, rb.linearVelocity.y);
         }
     }
 

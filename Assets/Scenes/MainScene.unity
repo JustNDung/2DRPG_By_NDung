@@ -11924,7 +11924,7 @@ Transform:
   m_GameObject: {fileID: 322639801}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.23, y: -2.67, z: 0}
+  m_LocalPosition: {x: 11.99, y: -2.67, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -21031,7 +21031,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.16671419, y: 4.2630477, z: -10.083252}
+  m_LocalPosition: {x: 13.053286, y: 4.2630477, z: -10.083252}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -21641,7 +21641,7 @@ Transform:
   m_GameObject: {fileID: 551154433}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.5200005, y: -4.9, z: 0}
+  m_LocalPosition: {x: -0.14, y: -4.9, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -21654,6 +21654,7 @@ Transform:
   - {fileID: 1438673780}
   - {fileID: 725868286}
   - {fileID: 1216852850}
+  - {fileID: 1195663407}
   m_Father: {fileID: 1382560386}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &551154441
@@ -21686,10 +21687,10 @@ MonoBehaviour:
   stunDuration: 1
   stunDirection: {x: 10, y: 12}
   counterImage: {fileID: 1216852849}
-  moveSpeed: 1.5
+  moveSpeed: 5
   idleTime: 2
   battleTime: 7
-  agroDistance: 2
+  agroDistance: 10
   attackCooldown: 3
   lastTimeAttacked: 0
   attackDistance: 15
@@ -21701,6 +21702,8 @@ MonoBehaviour:
   lastTimeJumped: 0
   arrowPrefab: {fileID: 6012034285220911780, guid: d542fd80222a2d644a24c5182439bf45, type: 3}
   arrowPoolSize: 2
+  groundBehindCheck: {fileID: 1195663407}
+  groundBehindCheckSize: {x: 4, y: 8}
   idle: Idle
   move: Move
   attack: Attack
@@ -38975,6 +38978,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1194453249}
   m_CullTransparentMesh: 1
+--- !u!1 &1195663406
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1195663407}
+  m_Layer: 7
+  m_Name: GroundBehindCheck
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1195663407
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1195663406}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -8, y: -5.15, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 551154440}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1196430276
 GameObject:
   m_ObjectHideFlags: 0
@@ -39170,7 +39204,7 @@ Transform:
   m_GameObject: {fileID: 1199833902}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.16671419, y: 4.2630477, z: -10.083252}
+  m_LocalPosition: {x: 13.053286, y: 4.2630477, z: -10.083252}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
