@@ -1,5 +1,4 @@
-using System.Diagnostics;
-using UnityEditor.ShaderGraph.Internal;
+
 using UnityEngine;
 
 public class Enemy_Archer : Enemy
@@ -8,8 +7,13 @@ public class Enemy_Archer : Enemy
     public Vector2 jumpVelocity;
     public float jumpCooldown;
     public float safeDistance;
+    [SerializeField] private float arrowSpeed;
+    [SerializeField] private float arrowDamage;
     [HideInInspector] public float lastTimeJumped;
     [SerializeField] private GameObject arrowPrefab;
+    [SerializeField] private int arrowPoolSize = 2;
+    private Transform arrowPoolParent;
+    private GameObjectPooling arrowPool;
     #region States
     public ArcherIdleState idleState { get; private set; }
     public ArcherMoveState moveState { get; private set; }
@@ -37,6 +41,9 @@ public class Enemy_Archer : Enemy
         stunnedState = new ArcherStunnedState(stateMachine, this, stunned, this);
         deadState = new ArcherDeadState(stateMachine, this, idle, this);
         jumpState = new ArcherJumpState(stateMachine, this, jump, this);
+
+        arrowPoolParent = new GameObject(name + "Arrow Pool").transform;
+        arrowPool = new GameObjectPooling(arrowPrefab, arrowPoolSize, arrowPoolParent);
     }
 
     protected override void Start()
@@ -64,5 +71,16 @@ public class Enemy_Archer : Enemy
     {
         base.Die();
         stateMachine.ChangeState(deadState);
+    }
+
+    public override void AnimationSpecialAttackTrigger()
+    {
+        Debug.Log("Special attack triggered");
+        GameObject arrow = arrowPool.Get();
+        
+        if (arrow.TryGetComponent(out Arrow_Controller arrowController)) {
+            Transform arrowPos = attackCheck.transform;
+            arrowController.SetupArrow(arrowPos, arrowPool, arrowPoolParent, characterStats, arrowSpeed);
+        }
     }
 }
