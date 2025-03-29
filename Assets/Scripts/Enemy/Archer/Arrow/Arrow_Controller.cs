@@ -1,18 +1,39 @@
+
 using UnityEngine;
 
 public class Arrow_Controller : MonoBehaviour
 {
     private CapsuleCollider2D arrowCollider;
+    private GameObjectPooling arrowPool;
     [SerializeField] private float damage;
     [SerializeField] private float xVelocity;
     [SerializeField] private string targetLayerName = "Player";
     [SerializeField] private bool canMove;
     [SerializeField] private bool flipped;
     private Rigidbody2D rb;
+    private CharacterStats characterStats;
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         arrowCollider = GetComponent<CapsuleCollider2D>();
+    }
+
+    public void SetupArrow(Transform arrowPosition, GameObjectPooling arrowPool,
+        Transform arrowParent, CharacterStats characterStats, float speed) {
+
+        transform.position = arrowPosition.position;
+        this.arrowPool = arrowPool;
+        this.characterStats = characterStats;
+
+        xVelocity = speed;
+
+        targetLayerName = "Player";
+        arrowCollider.enabled = true;
+        rb.bodyType = RigidbodyType2D.Dynamic;
+        rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+        transform.SetParent(arrowParent);
+        canMove = true;
+
     }
 
     private void Update()
@@ -26,11 +47,7 @@ public class Arrow_Controller : MonoBehaviour
     {
         if (collision.gameObject.layer == LayerMask.NameToLayer(targetLayerName))
         {
-            if (collision.TryGetComponent(out CharacterStats characterStats))
-            {
-                characterStats.TakeDamage(damage);
-            }
-
+            characterStats.DoDamage(collision.gameObject.GetComponent<CharacterStats>());
             StuckInto(collision);
         }
         else if (collision.gameObject.layer == LayerMask.NameToLayer("Ground"))
@@ -49,7 +66,7 @@ public class Arrow_Controller : MonoBehaviour
         rb.constraints = RigidbodyConstraints2D.FreezeAll;
         transform.SetParent(collision.transform);
 
-        Destroy(gameObject, Random.Range(5, 7));
+        arrowPool.Return(gameObject, 1.5f);
     }
 
     public void FlipArrow() {

@@ -81,6 +81,7 @@ public class GameObjectPooling
         yield return new WaitForSeconds(delay);
         if (obj.activeSelf) // Chỉ trả về nếu đối tượng vẫn đang hoạt động
         {
+            obj.transform.SetParent(parent);  
             obj.SetActive(false);
             pool.Enqueue(obj);
         }

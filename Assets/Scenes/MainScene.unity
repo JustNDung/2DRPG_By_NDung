@@ -21435,7 +21435,7 @@ GameObject:
   - component: {fileID: 551154436}
   - component: {fileID: 551154435}
   - component: {fileID: 551154441}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Enemy_Archer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21531,7 +21531,7 @@ MonoBehaviour:
   magicResistanceIncreasePerIntelligence: 3
   slowPercentage: 0.2
   shockedDetectedRadius: 25
-  shockStrikePrefab: {fileID: 0}
+  shockStrikePrefab: {fileID: 4268879827457491755, guid: 6b892129566ea9d45b5d5ea1ad51d72d, type: 3}
   shockDamage: 0
   fireDamage:
     baseValue: 0
@@ -21548,7 +21548,7 @@ MonoBehaviour:
   spellDuration: 2
   ignitedDamageCooldown: 0.3
   ignitedDamage: 0
-  defaultCritChance: 150
+  defaultCritChance: 0
   damage:
     baseValue: 25
     modifiers: []
@@ -21641,7 +21641,7 @@ Transform:
   m_GameObject: {fileID: 551154433}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.52, y: -4.9, z: 0}
+  m_LocalPosition: {x: -2.5200005, y: -4.9, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -21654,7 +21654,7 @@ Transform:
   - {fileID: 1438673780}
   - {fileID: 725868286}
   - {fileID: 1216852850}
-  m_Father: {fileID: 1714982785}
+  m_Father: {fileID: 1382560386}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &551154441
 MonoBehaviour:
@@ -21693,11 +21693,14 @@ MonoBehaviour:
   attackCooldown: 3
   lastTimeAttacked: 0
   attackDistance: 15
-  jumpVelocity: {x: 25, y: 20}
+  jumpVelocity: {x: 20, y: 15}
   jumpCooldown: 4
   safeDistance: 3
+  arrowSpeed: 7
+  arrowDamage: 15
   lastTimeJumped: 0
   arrowPrefab: {fileID: 6012034285220911780, guid: d542fd80222a2d644a24c5182439bf45, type: 3}
+  arrowPoolSize: 2
   idle: Idle
   move: Move
   attack: Attack
@@ -43946,6 +43949,38 @@ RectTransform:
   m_AnchoredPosition: {x: -646.9, y: -35.2}
   m_SizeDelta: {x: 75, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1382560385
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1382560386}
+  m_Layer: 0
+  m_Name: Archer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1382560386
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1382560385}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 551154440}
+  m_Father: {fileID: 1714982785}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1383140528
 GameObject:
   m_ObjectHideFlags: 0
@@ -54190,7 +54225,7 @@ Transform:
   m_Children:
   - {fileID: 344110281}
   - {fileID: 2024568215}
-  - {fileID: 551154440}
+  - {fileID: 1382560386}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1723513092
