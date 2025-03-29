@@ -19,8 +19,7 @@ public class ArcherGroundedState : EnemyState
     public override void Update()
     {
         base.Update();
-        if (enemyArcher.IsPlayerDetected() 
-        || Vector2.Distance(player.transform.position, enemyArcher.transform.position) < enemyArcher.agroDistance) {
+        if (Vector2.Distance(player.transform.position, enemyArcher.transform.position) < enemyArcher.agroDistance) {
             if (player.TryGetComponent(out PlayerStats playerStats)) {
                 if (!playerStats.isDead) {
                     stateMachine.ChangeState(enemyArcher.battleState);

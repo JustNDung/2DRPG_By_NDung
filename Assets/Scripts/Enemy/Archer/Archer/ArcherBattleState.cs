@@ -19,34 +19,55 @@ public class ArcherBattleState : EnemyState
     public override void Update()
     {
         base.Update();
-        
-        if (player.TryGetComponent(out PlayerStats playerStats)) {
-            if (playerStats.isDead) {
+
+        if (player.TryGetComponent(out PlayerStats playerStats))
+        {
+            if (playerStats.isDead)
+            {
                 stateMachine.ChangeState(enemyArcher.idleState);
             }
         }
 
-        if (enemyArcher.IsPlayerDetected()) {
-            if (enemyArcher.IsPlayerDetected().distance <= enemyArcher.safeDistance) {
-                if (CanJump()) {
+        if (enemyArcher.IsPlayerDetected())
+        {
+            if (enemyArcher.IsPlayerDetected().distance <= enemyArcher.safeDistance)
+            {
+                if (CanJump())
+                {
                     stateMachine.ChangeState(enemyArcher.jumpState);
                 }
             }
 
-            if (enemyArcher.IsPlayerDetected().distance < enemyArcher.attackDistance) {
+            if (enemyArcher.IsPlayerDetected().distance < enemyArcher.attackDistance)
+            {
                 stateTimer = enemyArcher.battleTime;
-                if (CanAttack()) {
+                if (CanAttack())
+                {
                     stateMachine.ChangeState(enemyArcher.attackState);
                 }
             }
-        } else {
-            if (stateTimer < 0 || Vector2.Distance(player.transform.position, enemyArcher.transform.position) > 10) {
+        }
+        else
+        {
+            if (stateTimer < 0 || Vector2.Distance(player.transform.position, enemyArcher.transform.position) > 10)
+            {
                 stateMachine.ChangeState(enemyArcher.idleState);
             }
         }
-        
-        //moveDir = player.position.x > enemyArcher.transform.position.x ? 1 : -1;
-        //enemyArcher.SetVelocity(enemyArcher.moveSpeed * moveDir, rb.linearVelocity.y);
+
+        BattleStateControll();
+    }
+
+    private void BattleStateControll()
+    {
+        if (player.position.x > enemyArcher.transform.position.x && enemyArcher.facingDirection == -1)
+        {
+            enemyArcher.Flip();
+        }
+        else if (player.position.x < enemyArcher.transform.position.x && enemyArcher.facingDirection == 1)
+        {
+            enemyArcher.Flip();
+        }
     }
 
     public override void Exit()
@@ -64,6 +85,14 @@ public class ArcherBattleState : EnemyState
     }
 
     private bool CanJump() {
+        if (enemyArcher.WallBehindCheck()) {
+            return false;
+        }
+        
+        if (!enemyArcher.GroundBehindCheck()) {
+            return false;
+        }
+
         if (Time.time >= enemyArcher.lastTimeJumped + enemyArcher.jumpCooldown) {
             enemyArcher.lastTimeJumped = Time.time;
             return true;
