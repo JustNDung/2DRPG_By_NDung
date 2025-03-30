@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class Enemy_Shady : Enemy
 {
+    [Header("Shady specific")]
+    public float battleMoveSpeed;
     #region States
     public ShadyIdleState idleState;
     public ShadyMoveState moveState;
