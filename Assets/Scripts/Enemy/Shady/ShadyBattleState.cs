@@ -5,6 +5,7 @@ public class ShadyBattleState : EnemyState
     private Transform player;
     private Enemy_Shady enemyShady;
     private int moveDir;
+    private float defaultSpeed;
 
     public ShadyBattleState(EnemyStateMachine stateMachine, Enemy enemyBase, string animBoolName, Enemy_Shady enemyShady) 
     : base(stateMachine, enemyBase, animBoolName)
@@ -15,6 +16,9 @@ public class ShadyBattleState : EnemyState
     public override void Enter()
     {
         base.Enter();
+
+        defaultSpeed = enemyShady.moveSpeed;
+        enemyShady.moveSpeed = enemyShady.battleMoveSpeed;
         
         player = PlayerManager.instance.player.transform;
     }
@@ -48,6 +52,7 @@ public class ShadyBattleState : EnemyState
     public override void Exit()
     {
         base.Exit();
+        enemyShady.moveSpeed = defaultSpeed;
     }
 
     private bool CanAttack() {
