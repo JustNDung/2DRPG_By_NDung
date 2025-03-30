@@ -12,19 +12,14 @@ public class ShadyDeadState : EnemyState
     public override void Enter()
     {
         base.Enter();
-        enemyShady.anim.SetBool(enemyShady.lastAnimBoolName, true);
-        enemyShady.anim.speed = 0;
-        enemyShady.cd.enabled = false;
-
-        stateTimer = .15f;
     }
 
     public override void Update()
     {
         base.Update();
-        if (stateTimer > 0)
-        {
-            rb.linearVelocity = new Vector2(0, 10);
+        
+        if (triggerCalled) {
+            enemyShady.SelfDestroy();
         }
     }
 

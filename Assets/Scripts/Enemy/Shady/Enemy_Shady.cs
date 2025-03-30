@@ -4,6 +4,12 @@ public class Enemy_Shady : Enemy
 {
     [Header("Shady specific")]
     public float battleMoveSpeed;
+    [SerializeField] private GameObject explosionPrefab;
+    [SerializeField] private int explosionPoolSize = 1;
+    private Transform explosionPoolParent;
+    private GameObjectPooling explosionPool;
+    [SerializeField] private float growSpeed;
+    [SerializeField] private float maxSize;
     #region States
     public ShadyIdleState idleState;
     public ShadyMoveState moveState;
@@ -16,6 +22,7 @@ public class Enemy_Shady : Enemy
     [SerializeField] private string attack = "Attack";
     [SerializeField] private string stunned = "Stunned";
     [SerializeField] private string battle = "MoveFast";
+    [SerializeField] private string dead = "Dead";
     #endregion
 
     // Methods
@@ -27,7 +34,10 @@ public class Enemy_Shady : Enemy
         moveState = new ShadyMoveState(stateMachine, this, move, this);
         battleState = new ShadyBattleState(stateMachine, this, battle, this);
         stunnedState = new ShadyStunnedState(stateMachine, this, stunned, this);
-        deadState = new ShadyDeadState(stateMachine, this, idle, this);
+        deadState = new ShadyDeadState(stateMachine, this, dead, this);
+
+        explosionPoolParent = new GameObject(name + "Explosion Pool").transform;
+        explosionPool = new GameObjectPooling(explosionPrefab, explosionPoolSize, explosionPoolParent);
     }
 
     protected override void Start()
@@ -59,6 +69,18 @@ public class Enemy_Shady : Enemy
 
     public override void AnimationSpecialAttackTrigger()
     {
-        
+        GameObject explosion = explosionPool.Get();
+
+        if (explosion.TryGetComponent(out Explosion1_Controller explosionController)) {
+            Transform explPos = attackCheck.transform;
+            explosionController.SetupExplosion(characterStats, growSpeed, maxSize, attackCheckRadius, explosionPool, explPos);
+
+            cd.enabled = false;
+            rb.gravityScale = 0;
+        }
+    }
+
+    public void SelfDestroy() {
+        Destroy(gameObject);
     }
 }

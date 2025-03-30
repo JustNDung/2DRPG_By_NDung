@@ -34,11 +34,10 @@ public class ShadyBattleState : EnemyState
         }
 
         if (enemyShady.IsPlayerDetected()) {
+            stateTimer = enemyShady.battleTime;
             if (enemyShady.IsPlayerDetected().distance < enemyShady.attackDistance) {
-                stateTimer = enemyShady.battleTime;
-                //if (CanAttack()) {
-                //    stateMachine.ChangeState(enemyShady.attackState);
-                //}
+                enemyShady.characterStats.KillEntity();
+                // This enter dead state and drop items and souls.
             }
         } else {
             if (stateTimer < 0 || Vector2.Distance(player.transform.position, enemyShady.transform.position) > 10) {
