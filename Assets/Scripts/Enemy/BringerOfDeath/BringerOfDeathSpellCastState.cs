@@ -9,4 +9,18 @@ public class BringerOfDeathSpellCastState : EnemyState
     {
         this.enemyBOD = enemyBOD;
     }
+
+    public override void Enter() {
+        base.Enter();
+        stateTimer = 5;
+    }
+
+    public override void Update()
+    {
+        base.Update();
+
+        if (stateTimer < 0) {
+            stateMachine.ChangeState(enemyBOD.teleportState);
+        }
+    }
 }

@@ -9,6 +9,10 @@ public class Enemy_BringerOfDeath : Enemy
     public float chanceToTeleport;
     public float defaultChanceToTeleport = 25;
     public float increaseChanceToTeleport = 5;
+    [Header("Spell cast details")]
+    [SerializeField] private GameObject spellPrefab;
+    private float lastTimeCast;
+    [SerializeField] private float spellCastCooldown;
     #region States
     public BringerOfDeathAttackState attackState { get; private set; }
     public BringerOfDeathBattleState battleState { get; private set; }
@@ -83,6 +87,15 @@ public class Enemy_BringerOfDeath : Enemy
             chanceToTeleport = defaultChanceToTeleport;
             return true;
         }
+        return false;
+    }
+
+    public bool CanDoSpellCast() {
+        if (Time.time >= lastTimeCast + spellCastCooldown) {
+            lastTimeCast = Time.time;
+            return true;
+        }
+
         return false;
     }
 }
