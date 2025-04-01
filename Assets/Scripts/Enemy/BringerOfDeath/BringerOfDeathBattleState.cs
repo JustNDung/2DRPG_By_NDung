@@ -35,10 +35,6 @@ public class BringerOfDeathBattleState : EnemyState
                     stateMachine.ChangeState(enemyBOD.attackState);
                 }
             }
-        } else {
-            if (stateTimer < 0 || Vector2.Distance(player.transform.position, enemyBOD.transform.position) > 10) {
-                stateMachine.ChangeState(enemyBOD.idleState);
-            }
         }
         moveDir = player.position.x > enemyBOD.transform.position.x ? 1 : -1;
         enemyBOD.SetVelocity(enemyBOD.moveSpeed * moveDir, rb.linearVelocity.y);

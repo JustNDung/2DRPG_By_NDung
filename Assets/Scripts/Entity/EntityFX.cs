@@ -39,6 +39,7 @@ public class EntityFX : MonoBehaviour
     private Transform hitFXCriticalParent;
     [SerializeField] private int hitFXCriticalPoolSize = 2;
     private GameObjectPooling hitFXCriticalPool;
+    private GameObject myHealthBar;
 
     protected virtual void Start()
     {
@@ -54,6 +55,8 @@ public class EntityFX : MonoBehaviour
 
         popUpTextParent = new GameObject(name + "PopUpTextHolder").transform;
         popUpTextPool = new GameObjectPooling(popUpTextPrefab, popUpTextPoolSize, popUpTextParent);
+
+        myHealthBar = GetComponentInChildren<UI_HealthBar>().gameObject;
     }
 
     private void Update()
@@ -78,10 +81,12 @@ public class EntityFX : MonoBehaviour
     {
         if (transparent)
         {
+            myHealthBar.SetActive(false);
             spriteRenderer.color = Color.clear;
         }
         else
         {
+            myHealthBar.SetActive(true);
             spriteRenderer.color = Color.white;
         }
     }

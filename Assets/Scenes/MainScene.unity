@@ -3691,6 +3691,7 @@ GameObject:
   - component: {fileID: 150416347}
   - component: {fileID: 150416349}
   - component: {fileID: 150416348}
+  - component: {fileID: 150416350}
   m_Layer: 0
   m_Name: Animator
   m_TagString: Untagged
@@ -3790,6 +3791,18 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &150416350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 150416346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1537c6a007dec004a9d3b687601d4347, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &161935188
 GameObject:
   m_ObjectHideFlags: 0
@@ -33848,7 +33861,7 @@ Transform:
   m_GameObject: {fileID: 930348188}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -3.97, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -43948,7 +43961,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -2.2873878, y: 2.1171923}
+  m_Offset: {x: -11.824516, y: 2.1171923}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -43958,7 +43971,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 42, y: 15.241142}
+  m_Size: {x: 22.925743, y: 15.241142}
   m_EdgeRadius: 0
 --- !u!4 &1398887391
 Transform:
@@ -52150,7 +52163,7 @@ GameObject:
   - component: {fileID: 1592156065}
   - component: {fileID: 1592156064}
   - component: {fileID: 1592156063}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Bringer of Death
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52204,14 +52217,14 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   attackCheck: {fileID: 930348189}
-  attackCheckRadius: 1.2
+  attackCheckRadius: 2
   whatIsPlayer:
     serializedVersion: 2
     m_Bits: 64
   stunDuration: 1
   stunDirection: {x: 10, y: 12}
   counterImage: {fileID: 1166933195}
-  moveSpeed: 1.5
+  moveSpeed: 3
   idleTime: 2
   battleTime: 7
   agroDistance: 2

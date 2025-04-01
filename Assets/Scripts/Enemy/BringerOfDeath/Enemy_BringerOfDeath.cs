@@ -25,6 +25,7 @@ public class Enemy_BringerOfDeath : Enemy
     protected override void Awake()
     {
         base.Awake();
+        SetupDefaultFacingDirection(-1);
         attackState = new BringerOfDeathAttackState(stateMachine, this, attack, this);
         battleState = new BringerOfDeathBattleState(stateMachine, this, move, this);
         deadState = new BringerOfDeathDeadState(stateMachine, this, idle, this);
