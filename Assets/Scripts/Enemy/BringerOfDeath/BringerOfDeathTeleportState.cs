@@ -13,18 +13,22 @@ public class BringerOfDeathTeleportState : EnemyState
     public override void Enter()
     {
         base.Enter();
-
-        enemyBOD.FindPosition();
-        stateTimer = 1f;
+        enemyBOD.characterStats.MakeInvincible(true);
     }
 
     public override void Update()
     {
         base.Update();
-        
-        if (stateTimer < 0) {
-            stateMachine.ChangeState(enemyBOD.idleState);
+
+        if (triggerCalled) {
+            stateMachine.ChangeState(enemyBOD.battleState);
         }
+    }
+
+    public override void Exit()
+    {
+        base.Exit();
+        enemyBOD.characterStats.MakeInvincible(false);
     }
     
 }

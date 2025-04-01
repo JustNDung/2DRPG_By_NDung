@@ -27,7 +27,7 @@ public class BringerOfDeathAttackState : EnemyState
 
         enemyBOD.SetZeroVelocity();
         if (triggerCalled) {
-            stateMachine.ChangeState(enemyBOD.battleState);
+            stateMachine.ChangeState(enemyBOD.teleportState);
         }
     }
 

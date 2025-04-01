@@ -3,17 +3,15 @@ using UnityEngine;
 using UnityEngine.UI;
 public class UI_HealthBar : MonoBehaviour
 {
-    private Entity entity;
-    private CharacterStats characterStats;
+    private Entity entity => GetComponentInParent<Entity>();
+    private CharacterStats characterStats => GetComponentInParent<CharacterStats>();
     private RectTransform rectTransform;
     private Slider slider;
 
     private void Start()
     {
-        characterStats = GetComponentInParent<CharacterStats>();
         slider = GetComponentInChildren<Slider>();
         rectTransform = GetComponent<RectTransform>();
-        entity = GetComponentInParent<Entity>();
         
         entity.onFlipped += FlipUI;
         characterStats.onHealthChanged += UpdateHealthUI;
@@ -32,6 +30,15 @@ public class UI_HealthBar : MonoBehaviour
     }
 
     private void OnDisable()
+    {
+        if (entity != null)
+            entity.onFlipped -= FlipUI;
+            
+        if (characterStats != null)
+            characterStats.onHealthChanged -= UpdateHealthUI;
+    }
+
+    private void OnEnable()
     {
         if (entity != null)
             entity.onFlipped -= FlipUI;
