@@ -9,5 +9,22 @@ public class BringerOfDeathTeleportState : EnemyState
     {
         this.enemyBOD = enemyBOD;
     }
+
+    public override void Enter()
+    {
+        base.Enter();
+
+        enemyBOD.FindPosition();
+        stateTimer = 1f;
+    }
+
+    public override void Update()
+    {
+        base.Update();
+        
+        if (stateTimer < 0) {
+            stateMachine.ChangeState(enemyBOD.idleState);
+        }
+    }
     
 }
