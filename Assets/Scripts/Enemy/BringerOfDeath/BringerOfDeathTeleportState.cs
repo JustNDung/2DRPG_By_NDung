@@ -21,7 +21,11 @@ public class BringerOfDeathTeleportState : EnemyState
         base.Update();
 
         if (triggerCalled) {
-            stateMachine.ChangeState(enemyBOD.battleState);
+            if (enemyBOD.CanDoSpellCast()) {
+                stateMachine.ChangeState(enemyBOD.spellCastState);
+            } else {
+                stateMachine.ChangeState(enemyBOD.battleState);
+            }
         }
     }
 

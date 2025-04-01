@@ -52233,6 +52233,11 @@ MonoBehaviour:
   attackDistance: 2
   arena: {fileID: 1398887390}
   surroundingCheckSize: {x: 3, y: 3}
+  chanceToTeleport: 0
+  defaultChanceToTeleport: 25
+  increaseChanceToTeleport: 5
+  spellPrefab: {fileID: 674130311866409247, guid: 9d4da7967e5fcf14dbc1ab2651588034, type: 3}
+  spellCastCooldown: 10
   attack: Attack
   idle: Idle
   teleport: Teleport

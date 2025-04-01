@@ -1,0 +1,35 @@
+using UnityEngine;
+
+public class BringerOfDeathSpellController : MonoBehaviour
+{
+    [SerializeField] private Transform check;
+    [SerializeField] private Vector2 boxSize;
+    [SerializeField] private LayerMask whatIsPlayer;
+    private CharacterStats myStats;
+
+    public void SetupSpell(CharacterStats stats) {
+        myStats = stats;
+    }
+    private void DoDamageTrigger()
+    {
+        Collider2D[] detectedObjects = Physics2D.OverlapBoxAll(check.position, boxSize, whatIsPlayer);   
+
+        foreach (var detectedObject in detectedObjects) {
+            if (detectedObject.TryGetComponent(out Player player)) {
+
+                detectedObject.GetComponent<Entity>().SetupKnockbackDir(transform);
+                myStats.DoDamage(player.GetComponent<CharacterStats>());
+
+            }
+        }
+    }
+
+    private void OnDrawGizmos() 
+    {
+        Gizmos.DrawWireCube(check.position, boxSize);
+    }
+
+    private void SelfDestroy() {
+        Destroy(gameObject);
+    }
+}
