@@ -6,6 +6,9 @@ public class Enemy_BringerOfDeath : Enemy
     [Header("Teleport details")]
     [SerializeField] private BoxCollider2D arena;
     [SerializeField] private Vector2 surroundingCheckSize;
+    public float chanceToTeleport;
+    public float defaultChanceToTeleport = 25;
+    public float increaseChanceToTeleport = 5;
     #region States
     public BringerOfDeathAttackState attackState { get; private set; }
     public BringerOfDeathBattleState battleState { get; private set; }
@@ -73,5 +76,13 @@ public class Enemy_BringerOfDeath : Enemy
 
         Gizmos.DrawWireCube(transform.position, surroundingCheckSize);
 
+    }
+
+    public bool CanTeleport() {
+        if (Random.Range(0, 100) <= chanceToTeleport) {
+            chanceToTeleport = defaultChanceToTeleport;
+            return true;
+        }
+        return false;
     }
 }

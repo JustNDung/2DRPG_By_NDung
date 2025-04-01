@@ -14,6 +14,8 @@ public class BringerOfDeathAttackState : EnemyState
     {
         base.Enter();
         player = PlayerManager.instance.player.transform;
+        enemyBOD.chanceToTeleport += enemyBOD.increaseChanceToTeleport;
+
     }
     public override void Update()
     {
@@ -27,7 +29,12 @@ public class BringerOfDeathAttackState : EnemyState
 
         enemyBOD.SetZeroVelocity();
         if (triggerCalled) {
-            stateMachine.ChangeState(enemyBOD.teleportState);
+            if (enemyBOD.CanTeleport()) {
+                stateMachine.ChangeState(enemyBOD.teleportState);
+            }
+            else {
+                stateMachine.ChangeState(enemyBOD.battleState);
+            }
         }
     }
 
