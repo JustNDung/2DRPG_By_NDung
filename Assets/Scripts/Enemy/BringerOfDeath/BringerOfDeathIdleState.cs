@@ -17,6 +17,9 @@ public class BringerOfDeathIdleState : EnemyState
     public override void Update()
     {
         base.Update();
+        if (Input.GetKeyDown(KeyCode.V)) {
+            stateMachine.ChangeState(enemyBOD.teleportState);
+        }
     }
 
     public override void Exit()
