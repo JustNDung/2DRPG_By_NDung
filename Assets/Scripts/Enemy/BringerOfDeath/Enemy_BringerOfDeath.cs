@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class Enemy_BringerOfDeath : Enemy
 {
+    public bool bostFightBegun;
     [Header("Teleport details")]
     [SerializeField] private BoxCollider2D arena;
     [SerializeField] private Vector2 surroundingCheckSize;
@@ -11,8 +12,11 @@ public class Enemy_BringerOfDeath : Enemy
     public float increaseChanceToTeleport = 5;
     [Header("Spell cast details")]
     [SerializeField] private GameObject spellPrefab;
-    private float lastTimeCast;
-    [SerializeField] private float spellCastCooldown;
+    [SerializeField] private Vector2 spellOffset;
+    public int amountOfSpells;
+    public float spellCooldown;
+    public float lastTimeCast;
+    [SerializeField] private float spellStateCooldown;
     #region States
     public BringerOfDeathAttackState attackState { get; private set; }
     public BringerOfDeathBattleState battleState { get; private set; }
@@ -53,6 +57,21 @@ public class Enemy_BringerOfDeath : Enemy
         stateMachine.ChangeState(deadState);
     }
 
+    public void CastSpell() {
+        Player player = PlayerManager.instance.player;
+
+        float xOffset = 0;
+
+        if (player.rb.linearVelocity.x != 0) {
+            xOffset = player.facingDirection * spellOffset.x;
+        }
+
+        Vector3 spellPosition = new Vector3(player.transform.position.x + xOffset, player.transform.position.y + spellOffset.y);
+
+        GameObject newSpell = Instantiate(spellPrefab, spellPosition, Quaternion.identity);
+        newSpell.GetComponent<BringerOfDeathSpellController>().SetupSpell(characterStats);
+    }
+
     public void FindPosition() {
         float x = Random.Range(arena.bounds.min.x + 3, arena.bounds.max.x - 3);
         float y = Random.Range(arena.bounds.min.y + 3, arena.bounds.max.y + 3);
@@ -91,8 +110,7 @@ public class Enemy_BringerOfDeath : Enemy
     }
 
     public bool CanDoSpellCast() {
-        if (Time.time >= lastTimeCast + spellCastCooldown) {
-            lastTimeCast = Time.time;
+        if (Time.time >= lastTimeCast + spellStateCooldown) {
             return true;
         }
 

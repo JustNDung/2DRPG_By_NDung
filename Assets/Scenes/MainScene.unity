@@ -12058,7 +12058,7 @@ Transform:
   m_GameObject: {fileID: 322639801}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -12.26, y: -2.67, z: 0}
+  m_LocalPosition: {x: 12.95, y: -2.67, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -21248,7 +21248,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -8.35227, y: 4.2630477, z: -10.083252}
+  m_LocalPosition: {x: 14.013285, y: 4.2630477, z: -10.083252}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -38964,7 +38964,7 @@ Transform:
   m_GameObject: {fileID: 1199833902}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -8.35227, y: 4.2630477, z: -10.083252}
+  m_LocalPosition: {x: 14.013285, y: 4.2630477, z: -10.083252}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -43920,8 +43920,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1398887391}
   - component: {fileID: 1398887390}
+  - component: {fileID: 1398887392}
   m_Layer: 0
-  m_Name: Arena
+  m_Name: BODFightArena
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -43988,6 +43989,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1398887392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398887389}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b8de2305783a1243a614177ab610ef7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bodBoss: {fileID: 1592156061}
 --- !u!224 &1405377863 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 716213236486213146, guid: 59a11fbabfa8c0a4685a8b75d7cc514e, type: 3}
@@ -52207,7 +52221,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   knockbackPower: {x: 7, y: 12}
-  knockbackOffset: {x: 0.5, y: 2}
+  knockbackOffset: {x: 0.5, y: 2.25}
   knockbackDuration: 0.07
   groundCheck: {fileID: 1247630959}
   groundCheckDistance: 1
@@ -52225,19 +52239,24 @@ MonoBehaviour:
   stunDirection: {x: 10, y: 12}
   counterImage: {fileID: 1166933195}
   moveSpeed: 3
-  idleTime: 2
+  idleTime: 0.75
   battleTime: 7
   agroDistance: 2
   attackCooldown: 1.5
   lastTimeAttacked: 0
   attackDistance: 2
+  bostFightBegun: 0
   arena: {fileID: 1398887390}
   surroundingCheckSize: {x: 3, y: 3}
   chanceToTeleport: 0
   defaultChanceToTeleport: 25
   increaseChanceToTeleport: 5
   spellPrefab: {fileID: 674130311866409247, guid: 9d4da7967e5fcf14dbc1ab2651588034, type: 3}
-  spellCastCooldown: 10
+  spellOffset: {x: 3, y: 2.5}
+  amountOfSpells: 5
+  spellCooldown: 1
+  lastTimeCast: 0
+  spellStateCooldown: 10
   attack: Attack
   idle: Idle
   teleport: Teleport
