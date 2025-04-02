@@ -33,6 +33,8 @@ public class BringerOfDeathBattleState : EnemyState
                 stateTimer = enemyBOD.battleTime;
                 if (CanAttack()) {
                     stateMachine.ChangeState(enemyBOD.attackState);
+                } else {
+                    stateMachine.ChangeState(enemyBOD.idleState);
                 }
             }
         }
