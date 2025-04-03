@@ -24,11 +24,12 @@ public class FireBallController : MonoBehaviour
         transform.position = fireBallPos;
         this.xVelocity = xVelocity;
 
+        fireBallPool.Return(gameObject, fireBallLifeTime);
+
     }
 
     private void Update()
     {
-        fireBallPool.Return(gameObject, fireBallLifeTime);
         rb.linearVelocity = new Vector2(xVelocity, rb.linearVelocity.y);
     }
 
