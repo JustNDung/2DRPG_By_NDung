@@ -4,6 +4,13 @@ public class Enemy_EvilFireWizard : Enemy
 {
     [Header("Attack state")]
     public float attackDuration = 3f;
+    [SerializeField] private GameObject fireballPrefab;
+    private Transform fireBallParent;
+    [SerializeField] private int fireballPoolSize = 1;
+    private GameObjectPooling fireballPool;
+    [SerializeField] private Vector3 fireBallOffset;
+    [SerializeField] private float xVelocity;
+
     #region States
     public EFWIdleState idleState { get; private set; }
     public EFWMoveState moveState { get; private set; }
@@ -26,6 +33,9 @@ public class Enemy_EvilFireWizard : Enemy
         attackState = new EFWAttackState(stateMachine, this, attack, this);
         stunnedState = new EFWStunnedState(stateMachine, this, stunned, this);
         deadState = new EFWDeadState(stateMachine, this, idle, this);
+
+        fireBallParent = new GameObject(fireballPrefab.name + "FireBallHolder").transform;
+        fireballPool = new GameObjectPooling(fireballPrefab, fireballPoolSize, fireBallParent);
     }
 
     protected override void Start()
@@ -53,5 +63,15 @@ public class Enemy_EvilFireWizard : Enemy
     {
         base.Die();
         stateMachine.ChangeState(deadState);
+    }
+
+    public void CreateFireball() {
+        GameObject fireball = fireballPool.Get();
+        Vector3 fireballPos = transform.position + facingDirection * fireBallOffset;
+
+        if (fireball.TryGetComponent(out FireBallController fireballController)) {
+            fireballController.SetupFireBall(characterStats, fireballPos, fireballPool, xVelocity * facingDirection);
+        }
+
     }
 }
