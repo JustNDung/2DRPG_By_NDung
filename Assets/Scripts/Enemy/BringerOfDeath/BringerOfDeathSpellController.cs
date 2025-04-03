@@ -18,7 +18,10 @@ public class BringerOfDeathSpellController : MonoBehaviour
             if (detectedObject.TryGetComponent(out Player player)) {
 
                 detectedObject.GetComponent<Entity>().SetupKnockbackDir(transform);
-                myStats.DoDamage(player.GetComponent<CharacterStats>());
+                if (myStats.GetComponent<IDamageDealer>() != null)
+                {
+                    myStats.DoDamage(player.GetComponent<CharacterStats>());
+                }
 
             }
         }

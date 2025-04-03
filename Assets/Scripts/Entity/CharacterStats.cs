@@ -18,7 +18,7 @@ public enum StatType {
     IceDamage,
     LightningDamage
 }
-public class CharacterStats : MonoBehaviour
+public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
 {
     private new Collider2D collider;
     private EntityFX entityFX;
@@ -134,8 +134,7 @@ public class CharacterStats : MonoBehaviour
 
     public virtual void DoDamage(CharacterStats target)
     {
-        bool criticalStrike = false;
-        if (CanAvoidAttack(target))
+        if (CanAvoidAttack(target) && target.GetComponent<IDamageable>() == null)
         {
             return; 
         }
@@ -148,6 +147,8 @@ public class CharacterStats : MonoBehaviour
         
         totalDamage = CalculateTotalDamageWithArmor(target, totalDamage);
         // Trừ giáp trước rồi mới nhân thêm % chí mạng nếu có.
+
+        bool criticalStrike = false;
         if (CanCrit())
         {
             totalDamage = CalculateTotalDamageWithCritical(totalDamage);

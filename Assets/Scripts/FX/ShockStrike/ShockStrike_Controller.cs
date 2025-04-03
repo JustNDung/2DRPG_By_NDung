@@ -58,7 +58,10 @@ public class ShockStrike_Controller : MonoBehaviour
     private void DamageAndSelfDestroy()
     {
         characterStats.ApplyShock(true);
-        characterStats.TakeDamage(thunderDamage);
+        if (characterStats.GetComponent<IDamageable>() != null)
+        {
+            characterStats.TakeDamage(thunderDamage);
+        }
         Destroy(gameObject, destroyDelay); 
     }
 }

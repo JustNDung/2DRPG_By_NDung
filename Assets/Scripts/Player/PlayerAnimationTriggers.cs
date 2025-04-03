@@ -21,7 +21,10 @@ public class PlayerAnimationTriggers : MonoBehaviour
             {
                 if (enemy.TryGetComponent(out EnemyStats target))
                 {
-                    player.characterStats.DoDamage(target);
+                    if (player.characterStats.GetComponent<IDamageDealer>() != null)
+                    {
+                        player.characterStats.DoDamage(target);
+                    }
 
                     var equipment = Inventory.instance?.GetEquipment(EquipmentType.Weapon);
                     if (equipment != null)

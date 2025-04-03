@@ -49,7 +49,10 @@ public class Arrow_Controller : MonoBehaviour
     {
         if (collision.gameObject.layer == LayerMask.NameToLayer(targetLayerName))
         {
-            characterStats.DoDamage(collision.gameObject.GetComponent<CharacterStats>());
+            if (characterStats.GetComponent<IDamageDealer>() != null)
+            {
+                characterStats.DoDamage(collision.gameObject.GetComponent<CharacterStats>());
+            }
             StuckInto(collision);
         }
         else if (collision.gameObject.layer == LayerMask.NameToLayer("Ground"))
