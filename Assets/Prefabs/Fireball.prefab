@@ -166,7 +166,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d90bc16bd229a9349ba6ffa71e7e5164, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fireBallLifeTime: 5
+  fireBallLifeTime: 3
 --- !u!95 &1946220330416575425
 Animator:
   serializedVersion: 7

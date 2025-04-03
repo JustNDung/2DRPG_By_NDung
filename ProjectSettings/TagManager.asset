@@ -59,6 +59,9 @@ TagManager:
   - name: Player
     uniqueID: 2761647627
     locked: 0
+  - name: Bullet
+    uniqueID: 772159143
+    locked: 0
   - name: FX
     uniqueID: 3264679385
     locked: 0
