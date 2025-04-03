@@ -230,7 +230,11 @@ public class Sword_Skill_Controller : MonoBehaviour
     private void SwordSkillDamage(Enemy enemy)
     {
         EnemyStats enemyStats = enemy.GetComponent<EnemyStats>();
-        player.characterStats.DoDamage(enemyStats);
+        
+        if (player.characterStats.GetComponent<IDamageDealer>() != null)
+        {
+            player.characterStats.DoDamage(enemyStats);
+        }
 
         if (player.skillManager.sword.timeStopUnlocked) {
             enemy.FreezeTimeFor(freezeTimeDuration);

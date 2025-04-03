@@ -55,7 +55,10 @@ public class Explosion1_Controller : MonoBehaviour
             if (detectedObject.TryGetComponent(out CharacterStats targetStats))
             {
                 detectedObject.GetComponent<Entity>().SetupKnockbackDir(transform);
-                myStats.DoDamage(targetStats);
+                if (myStats.GetComponent<IDamageDealer>() != null)
+                {
+                    myStats.DoDamage(targetStats);
+                }
             }
         }
     }

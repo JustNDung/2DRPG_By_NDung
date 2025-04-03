@@ -16,7 +16,10 @@ public class Enemy_AnimationTriggers : MonoBehaviour
                 PlayerStats target = player.GetComponent<PlayerStats>();
                 
                 if (target.isDead) return;
-                enemy.characterStats.DoDamage(target);
+                if (enemy.characterStats.GetComponent<IDamageDealer>() != null)
+                {
+                    enemy.characterStats.DoDamage(target);
+                }
             }
         }
     }
