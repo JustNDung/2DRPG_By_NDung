@@ -19,6 +19,10 @@ public class EFWIdleState : EFWGroundedState
         if (stateTimer < 0) {
             stateMachine.ChangeState(enemyEFW.moveState);
         }
+
+        if (Input.GetKeyDown(KeyCode.M)) {
+            enemyEFW.CreateFireball();
+        }
     }
 
     public override void Exit()
