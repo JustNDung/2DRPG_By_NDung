@@ -22067,6 +22067,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: 'IgniteFX '
       objectReference: {fileID: 0}
+    - target: {fileID: 5402958429898059308, guid: 134ed57fe1f3b3c4697be25577916929, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -36479,6 +36483,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: 'ShockFX '
       objectReference: {fileID: 0}
+    - target: {fileID: 524598056300193892, guid: 73d1050a50524fe4ca1311499715c34e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6480784761681087985, guid: 73d1050a50524fe4ca1311499715c34e, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.4
@@ -40930,6 +40938,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: 'ChillFX '
       objectReference: {fileID: 0}
+    - target: {fileID: 6611140393049061697, guid: 8cc4890d5dc4f67488a40b7305d2bf75, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -42974,7 +42986,7 @@ Transform:
   m_GameObject: {fileID: 1320272178}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -0.708, y: -0.946, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -71013,7 +71025,7 @@ GameObject:
   - component: {fileID: 2077623658}
   - component: {fileID: 2077623657}
   - component: {fileID: 2077623656}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Lizard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -71062,25 +71074,32 @@ MonoBehaviour:
   groundCheck: {fileID: 1320272179}
   groundCheckDistance: 1
   wallCheck: {fileID: 814727366}
-  wallCheckDistance: 0.8
+  wallCheckDistance: 1
   whatIsGround:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   attackCheck: {fileID: 1490522971}
   attackCheckRadius: 1.2
   whatIsPlayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   stunDuration: 1
   stunDirection: {x: 10, y: 12}
   counterImage: {fileID: 558057388}
   moveSpeed: 1.5
   idleTime: 2
   battleTime: 7
-  agroDistance: 2
-  attackCooldown: 1.5
+  agroDistance: 7
+  attackCooldown: 3
   lastTimeAttacked: 0
-  attackDistance: 2
+  attackDistance: 10
+  fireballPrefab: {fileID: 785868276220084471, guid: dcd3072b5916b924391fcd3d69814f8c, type: 3}
+  fireballPoolSize: 1
+  fireBallOffset: {x: 1, y: 0, z: 0}
+  xVelocity: 10
+  move: Move
+  attack: Attack
+  stunned: Stunned
 --- !u!114 &2077623657
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -71187,15 +71206,15 @@ MonoBehaviour:
   spellDuration: 2
   ignitedDamageCooldown: 0.3
   ignitedDamage: 0
-  defaultCritChance: 100
+  defaultCritChance: 0
   damage:
     baseValue: 0
     modifiers: []
   critChance:
-    baseValue: 100
+    baseValue: 0
     modifiers: []
   critPower:
-    baseValue: 100
+    baseValue: 0
     modifiers: []
   evasionBoostWhenShocked: 20
   armorReductionWhenChilled: 0.8
