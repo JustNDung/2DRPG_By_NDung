@@ -1,16 +1,30 @@
 using UnityEngine;
 
-public class LizardMoveState : MonoBehaviour
+public class LizardMoveState : LizardGroundedState
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public LizardMoveState(EnemyStateMachine stateMachine, Enemy enemy, string animBoolName, Enemy_Lizard enemyLizard)
+    : base(stateMachine, enemy, animBoolName, enemyLizard)
     {
-        
     }
 
-    // Update is called once per frame
-    void Update()
+    public override void Enter()
     {
+        base.Enter(); 
+    } 
+
+    public override void Update()
+    {
+        base.Update();
+ 
+        enemyLizard.SetVelocity(enemyLizard.moveSpeed * enemyLizard.facingDirection, rb.linearVelocity.y);
         
+        if (enemyLizard.IsWallDetected() || !enemyLizard.IsGroundedDetected()) {
+            enemyLizard.Flip();
+        }
+    }
+
+    public override void Exit()
+    {
+        base.Exit();
     }
 }

@@ -43,7 +43,7 @@ public class Enemy_EvilFireWizard : Enemy
         deadState = new EFWDeadState(stateMachine, this, idle, this);
         shootFireBallState = new EFWShootFireBallState(stateMachine, this, shootFireBall, this);
 
-        fireBallParent = new GameObject(fireballPrefab.name + "FireBallHolder").transform;
+        fireBallParent = new GameObject(name + "FireBallHolder").transform;
         fireballPool = new GameObjectPooling(fireballPrefab, fireballPoolSize, fireBallParent);
     }
 
