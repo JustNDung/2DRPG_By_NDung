@@ -41,6 +41,7 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
     [SerializeField] private float shockedDetectedRadius = 25f;
     [SerializeField] private GameObject shockStrikePrefab;
     [SerializeField] private float shockDamage;
+    [SerializeField] private float shockDamagePercent = 0.1f;
     
     public Stat fireDamage;
     public Stat iceDamage;
@@ -54,6 +55,7 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
 
     private float ignitedTimer;
     [SerializeField] private float ignitedDamageCooldown = 0.3f;
+    [SerializeField] private float ignitedDamagePercentPerSecond = 0.2f;
     private float ignitedDamageTimer;
     [SerializeField] private float ignitedDamage;
 
@@ -221,13 +223,14 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
 
         if (canApplyIgnite)
         {
-            target.SetupIgniteDamage(_fireDamage * .2f);
+            target.SetupIgniteDamage(_fireDamage * ignitedDamagePercentPerSecond);
             // Apply 20% of fire damage per 0.3 second.
         }
 
         if (canApplyShock)
         {
-            target.SetupShockStrikeDamage(_lightningDamage * .1f);
+            target.SetupShockStrikeDamage(_lightningDamage * shockDamagePercent);
+            // Apply 10% of lightning damage per second.
         }
         
         target.ApplyAilments(canApplyIgnite, canApplyChill, canApplyShock);
