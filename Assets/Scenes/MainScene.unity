@@ -9826,6 +9826,63 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1001 &220723327
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 785868276220084471, guid: dcd3072b5916b924391fcd3d69814f8c, type: 3}
+      propertyPath: m_Name
+      value: Fireball
+      objectReference: {fileID: 0}
+    - target: {fileID: 8023989928706783444, guid: dcd3072b5916b924391fcd3d69814f8c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8023989928706783444, guid: dcd3072b5916b924391fcd3d69814f8c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8023989928706783444, guid: dcd3072b5916b924391fcd3d69814f8c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8023989928706783444, guid: dcd3072b5916b924391fcd3d69814f8c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8023989928706783444, guid: dcd3072b5916b924391fcd3d69814f8c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8023989928706783444, guid: dcd3072b5916b924391fcd3d69814f8c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8023989928706783444, guid: dcd3072b5916b924391fcd3d69814f8c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8023989928706783444, guid: dcd3072b5916b924391fcd3d69814f8c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8023989928706783444, guid: dcd3072b5916b924391fcd3d69814f8c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8023989928706783444, guid: dcd3072b5916b924391fcd3d69814f8c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: dcd3072b5916b924391fcd3d69814f8c, type: 3}
 --- !u!1 &221087921
 GameObject:
   m_ObjectHideFlags: 0
@@ -11996,6 +12053,7 @@ GameObject:
   - component: {fileID: 322639808}
   - component: {fileID: 322639809}
   - component: {fileID: 322639810}
+  - component: {fileID: 322639811}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -12180,7 +12238,7 @@ MonoBehaviour:
   shockedDetectedRadius: 25
   shockStrikePrefab: {fileID: 4268879827457491755, guid: 6b892129566ea9d45b5d5ea1ad51d72d, type: 3}
   shockDamage: 0
-  shockDamagePercentPerSecond: 0.1
+  shockDamagePercent: 0.1
   fireDamage:
     baseValue: 100
     modifiers: []
@@ -12325,6 +12383,18 @@ MonoBehaviour:
   colorLooseRate: 1.5
   afterImageCooldown: 0.05
   dustFX: {fileID: 361720587}
+--- !u!114 &322639811
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 322639801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7e696c596861c645946177930021802, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &325906496
 GameObject:
   m_ObjectHideFlags: 0
@@ -39960,7 +40030,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1238534528
 Transform:
   m_ObjectHideFlags: 0
@@ -52424,7 +52494,7 @@ MonoBehaviour:
   shockedDetectedRadius: 25
   shockStrikePrefab: {fileID: 4268879827457491755, guid: 6b892129566ea9d45b5d5ea1ad51d72d, type: 3}
   shockDamage: 0
-  shockDamagePercentPerSecond: 0.1
+  shockDamagePercent: 0.1
   fireDamage:
     baseValue: 0
     modifiers: []
@@ -71848,16 +71918,20 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2321526863958099627, guid: a4c8c36558bc0c34e9c9deb0dc5826e8, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2321526863958099627, guid: a4c8c36558bc0c34e9c9deb0dc5826e8, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6367228266657873522, guid: a4c8c36558bc0c34e9c9deb0dc5826e8, type: 3}
       propertyPath: m_Name
       value: Lizard
       objectReference: {fileID: 0}
+    - target: {fileID: 7016331629601450455, guid: a4c8c36558bc0c34e9c9deb0dc5826e8, type: 3}
+      propertyPath: igniteEffect
+      value: 
+      objectReference: {fileID: 11400000, guid: b0385ad5150c4eb45b6d7dc9c8005389, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -72222,3 +72296,4 @@ SceneRoots:
   - {fileID: 1894999509}
   - {fileID: 205614442}
   - {fileID: 1398887391}
+  - {fileID: 220723327}
