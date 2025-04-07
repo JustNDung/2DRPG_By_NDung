@@ -39,7 +39,7 @@ public class UI_StatSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
             }
 
             if (statType == StatType.Damage) {
-                statValueText.text = (playerStats.damage.GetValue() + playerStats.strength.GetValue()).ToString();
+                statValueText.text = (playerStats.physicalDamage.GetValue() + playerStats.strength.GetValue()).ToString();
             }
 
             if (statType == StatType.CritPower) {

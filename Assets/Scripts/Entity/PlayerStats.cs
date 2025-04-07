@@ -65,13 +65,13 @@ public class PlayerStats : CharacterStats
             return;
         }
 
-        float totalDamage = damage.GetValue() + strength.GetValue();
+        float totalDamage = physicalDamage.GetValue() + strength.GetValue();
         
         if (multiplier > 0) {
             totalDamage *= multiplier;
         }
         
-        totalDamage = CalculateTotalDamageWithArmor(target, totalDamage);
+        // totalDamage = CalculateTotalDamageWithArmor(target, totalDamage);
         // Trừ giáp trước rồi mới nhân thêm % chí mạng nếu có.
         if (CanCrit())
         {

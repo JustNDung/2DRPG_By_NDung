@@ -9826,63 +9826,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!1001 &220723327
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 785868276220084471, guid: dcd3072b5916b924391fcd3d69814f8c, type: 3}
-      propertyPath: m_Name
-      value: Fireball
-      objectReference: {fileID: 0}
-    - target: {fileID: 8023989928706783444, guid: dcd3072b5916b924391fcd3d69814f8c, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8023989928706783444, guid: dcd3072b5916b924391fcd3d69814f8c, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8023989928706783444, guid: dcd3072b5916b924391fcd3d69814f8c, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8023989928706783444, guid: dcd3072b5916b924391fcd3d69814f8c, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8023989928706783444, guid: dcd3072b5916b924391fcd3d69814f8c, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8023989928706783444, guid: dcd3072b5916b924391fcd3d69814f8c, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8023989928706783444, guid: dcd3072b5916b924391fcd3d69814f8c, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8023989928706783444, guid: dcd3072b5916b924391fcd3d69814f8c, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8023989928706783444, guid: dcd3072b5916b924391fcd3d69814f8c, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8023989928706783444, guid: dcd3072b5916b924391fcd3d69814f8c, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: dcd3072b5916b924391fcd3d69814f8c, type: 3}
 --- !u!1 &221087921
 GameObject:
   m_ObjectHideFlags: 0
@@ -12054,6 +11997,7 @@ GameObject:
   - component: {fileID: 322639809}
   - component: {fileID: 322639810}
   - component: {fileID: 322639811}
+  - component: {fileID: 322639812}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -12235,35 +12179,18 @@ MonoBehaviour:
     modifiers: []
   magicResistanceIncreasePerIntelligence: 3
   slowPercentage: 0.2
-  shockedDetectedRadius: 25
-  shockStrikePrefab: {fileID: 4268879827457491755, guid: 6b892129566ea9d45b5d5ea1ad51d72d, type: 3}
-  shockDamage: 0
-  shockDamagePercent: 0.1
-  fireDamage:
-    baseValue: 100
-    modifiers: []
-  iceDamage:
-    baseValue: 0
-    modifiers: []
-  lightningDamage:
-    baseValue: 0
-    modifiers: []
-  isIgnited: 0
-  isChilled: 0
-  isShocked: 0
-  spellDuration: 2
-  ignitedDamageCooldown: 0.3
-  ignitedDamagePercentPerSecond: 0.2
-  ignitedDamage: 0
   defaultCritChance: 0
-  damage:
+  physicalDamage:
+    baseValue: 0
+    modifiers: []
+  magicalDamage:
     baseValue: 15
     modifiers: []
   critChance:
-    baseValue: 15
+    baseValue: 0
     modifiers: []
   critPower:
-    baseValue: 100
+    baseValue: 0
     modifiers: []
   evasionBoostWhenShocked: 20
   armorReductionWhenChilled: 0.8
@@ -12395,6 +12322,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e696c596861c645946177930021802, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &322639812
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 322639801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf4ce6891da92004dac4be1a69f588a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  effects:
+  - {fileID: 11400000, guid: b0385ad5150c4eb45b6d7dc9c8005389, type: 2}
 --- !u!1 &325906496
 GameObject:
   m_ObjectHideFlags: 0
@@ -52491,29 +52432,12 @@ MonoBehaviour:
     modifiers: []
   magicResistanceIncreasePerIntelligence: 3
   slowPercentage: 0.2
-  shockedDetectedRadius: 25
-  shockStrikePrefab: {fileID: 4268879827457491755, guid: 6b892129566ea9d45b5d5ea1ad51d72d, type: 3}
-  shockDamage: 0
-  shockDamagePercent: 0.1
-  fireDamage:
-    baseValue: 0
-    modifiers: []
-  iceDamage:
-    baseValue: 0
-    modifiers: []
-  lightningDamage:
-    baseValue: 0
-    modifiers: []
-  isIgnited: 0
-  isChilled: 0
-  isShocked: 0
-  spellDuration: 2
-  ignitedDamageCooldown: 0.3
-  ignitedDamagePercentPerSecond: 0.2
-  ignitedDamage: 0
   defaultCritChance: 0
-  damage:
-    baseValue: 75
+  physicalDamage:
+    baseValue: 0
+    modifiers: []
+  magicalDamage:
+    baseValue: 0
     modifiers: []
   critChance:
     baseValue: 0
@@ -71924,14 +71848,22 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2472465468786227847, guid: a4c8c36558bc0c34e9c9deb0dc5826e8, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3806254658298623563, guid: a4c8c36558bc0c34e9c9deb0dc5826e8, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6367228266657873522, guid: a4c8c36558bc0c34e9c9deb0dc5826e8, type: 3}
       propertyPath: m_Name
       value: Lizard
       objectReference: {fileID: 0}
-    - target: {fileID: 7016331629601450455, guid: a4c8c36558bc0c34e9c9deb0dc5826e8, type: 3}
-      propertyPath: igniteEffect
-      value: 
-      objectReference: {fileID: 11400000, guid: b0385ad5150c4eb45b6d7dc9c8005389, type: 2}
+    - target: {fileID: 6764426513758346900, guid: a4c8c36558bc0c34e9c9deb0dc5826e8, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -72296,4 +72228,3 @@ SceneRoots:
   - {fileID: 1894999509}
   - {fileID: 205614442}
   - {fileID: 1398887391}
-  - {fileID: 220723327}

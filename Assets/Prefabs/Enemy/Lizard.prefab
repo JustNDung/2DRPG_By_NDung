@@ -602,6 +602,7 @@ GameObject:
   - component: {fileID: 8047441730041648273}
   - component: {fileID: 4882963254510354633}
   - component: {fileID: 7016331629601450455}
+  - component: {fileID: 1468435540919485605}
   m_Layer: 7
   m_Name: Lizard
   m_TagString: Untagged
@@ -617,7 +618,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6367228266657873522}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -4.9, y: -4.9718294, z: 0.083978094}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -736,26 +737,11 @@ MonoBehaviour:
     modifiers: []
   magicResistanceIncreasePerIntelligence: 3
   slowPercentage: 0.2
-  shockedDetectedRadius: 25
-  shockStrikePrefab: {fileID: 4268879827457491755, guid: 6b892129566ea9d45b5d5ea1ad51d72d, type: 3}
-  shockDamage: 0
-  fireDamage:
-    baseValue: 50
-    modifiers: []
-  iceDamage:
-    baseValue: 0
-    modifiers: []
-  lightningDamage:
-    baseValue: 0
-    modifiers: []
-  isIgnited: 0
-  isChilled: 0
-  isShocked: 0
-  spellDuration: 2
-  ignitedDamageCooldown: 0.3
-  ignitedDamage: 0
   defaultCritChance: 0
-  damage:
+  physicalDamage:
+    baseValue: 0
+    modifiers: []
+  magicalDamage:
     baseValue: 0
     modifiers: []
   critChance:
@@ -864,9 +850,22 @@ MonoBehaviour:
   fireballPoolSize: 1
   fireBallOffset: {x: 1, y: 0, z: 0}
   xVelocity: 10
+  igniteEffect: {fileID: 11400000, guid: b0385ad5150c4eb45b6d7dc9c8005389, type: 2}
   move: Move
   attack: Attack
   stunned: Stunned
+--- !u!114 &1468435540919485605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6367228266657873522}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7e696c596861c645946177930021802, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6750966419962980087
 GameObject:
   m_ObjectHideFlags: 0

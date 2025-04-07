@@ -1,7 +1,8 @@
 using UnityEngine;
-using UnityEngine.TextCore.Text;
+
 public class FireBallController : MonoBehaviour
 {
+    private AilmentApplier ailmentApplier;
     private IgniteEffect igniteEffect;  // ScriptableObject của IgniteEffect
     private Rigidbody2D rb;
     private Animator anim;
@@ -13,6 +14,12 @@ public class FireBallController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
+        ailmentApplier = GetComponent<AilmentApplier>(); // Lấy AilmentApplier từ GameObject
+        
+        if (ailmentApplier == null)
+        {
+            Debug.LogError("AilmentApplier not found on FireballController.");
+        }
     }
 
     public void SetupFireball(IgniteEffect igniteEffect, Vector3 fireballPos, GameObjectPooling fireballPool, float xVelocity)
@@ -33,24 +40,7 @@ public class FireBallController : MonoBehaviour
     {
         if (other.gameObject.layer == LayerMask.NameToLayer("Player"))
         {
-            var target = other.GetComponent<CharacterStats>();
-            if (target != null)
-            {
-                // Kiểm tra xem đối tượng đã có IgniteEffect chưa
-                ApplyIgniteEffect(target);
-                // Gọi hàm ApplyIgniteEffect để áp dụng IgniteEffect lên đối tượng
-            }
-            fireballPool.Return(gameObject, 0);
-        }
-    }
-
-    private void ApplyIgniteEffect(CharacterStats target)
-    {
-        var statusHandler = target.GetComponent<StatusHandler>();
-        if (statusHandler != null)
-        {
-            // Áp dụng IgniteEffect lên đối tượng với duration và tickInterval riêng
-            statusHandler.ApplyAilment(igniteEffect);
+            ailmentApplier.ApplyTo(other.gameObject);
         }
     }
 }
