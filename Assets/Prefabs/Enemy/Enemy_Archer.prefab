@@ -602,6 +602,7 @@ GameObject:
   - component: {fileID: 3507275770645186915}
   - component: {fileID: 260644644992968612}
   - component: {fileID: 2869356130041850554}
+  - component: {fileID: 3860215172234102794}
   m_Layer: 7
   m_Name: Enemy_Archer
   m_TagString: Untagged
@@ -617,7 +618,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7006266672775084968}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.14, y: -4.9, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -737,27 +738,12 @@ MonoBehaviour:
     modifiers: []
   magicResistanceIncreasePerIntelligence: 3
   slowPercentage: 0.2
-  shockedDetectedRadius: 25
-  shockStrikePrefab: {fileID: 4268879827457491755, guid: 6b892129566ea9d45b5d5ea1ad51d72d, type: 3}
-  shockDamage: 0
-  fireDamage:
-    baseValue: 0
-    modifiers: []
-  iceDamage:
-    baseValue: 0
-    modifiers: []
-  lightningDamage:
-    baseValue: 0
-    modifiers: []
-  isIgnited: 0
-  isChilled: 0
-  isShocked: 0
-  spellDuration: 2
-  ignitedDamageCooldown: 0.3
-  ignitedDamage: 0
   defaultCritChance: 0
-  damage:
-    baseValue: 25
+  physicalDamage:
+    baseValue: 0
+    modifiers: []
+  magicalDamage:
+    baseValue: 0
     modifiers: []
   critChance:
     baseValue: 0
@@ -876,6 +862,18 @@ MonoBehaviour:
   attack: Attack
   stunned: Stunned
   jump: Jump
+--- !u!114 &3860215172234102794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7006266672775084968}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7e696c596861c645946177930021802, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7977209804026687595
 GameObject:
   m_ObjectHideFlags: 0
@@ -940,7 +938,7 @@ RectTransform:
   m_Father: {fileID: 6112800519337397525}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}

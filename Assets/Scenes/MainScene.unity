@@ -12336,6 +12336,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   effects:
   - {fileID: 11400000, guid: b0385ad5150c4eb45b6d7dc9c8005389, type: 2}
+  - {fileID: 11400000, guid: ed8147a72b80a4041a9c32134597223a, type: 2}
 --- !u!1 &325906496
 GameObject:
   m_ObjectHideFlags: 0
