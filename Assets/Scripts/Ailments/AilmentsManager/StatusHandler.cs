@@ -11,7 +11,7 @@ public class StatusHandler : MonoBehaviour
 
     private Dictionary<AilmentType, ActiveAilment> activeAilments = new();
 
-    public void ApplyAilment(AilmentEffect effect)
+    public void ApplyAilment(AilmentEffect effect, GameObject source)
     {
         AilmentType type = effect.ailmentType;
 
@@ -25,8 +25,7 @@ public class StatusHandler : MonoBehaviour
                 timer = effect.duration,
                 tickTimer = 0
             };
-
-            effect.ApplyInitialEffect(gameObject);
+            effect.ApplyInitialEffect(gameObject, source); // Pass the source as the game object itself
         }
         else
         {

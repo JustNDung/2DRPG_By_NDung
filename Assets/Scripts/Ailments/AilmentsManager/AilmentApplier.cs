@@ -5,6 +5,8 @@ public class AilmentApplier : MonoBehaviour
 {
     public List<AilmentEffect> effects;
 
+    [SerializeField] private GameObject source;
+
     public void ApplyTo(GameObject target)
     {
         var status = target.GetComponent<StatusHandler>();
@@ -12,7 +14,7 @@ public class AilmentApplier : MonoBehaviour
 
         foreach (var effect in effects)
         {
-            status.ApplyAilment(effect);
+            status.ApplyAilment(effect, source);
         }
     }
 }

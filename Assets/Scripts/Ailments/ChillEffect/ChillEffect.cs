@@ -12,7 +12,7 @@ public class ChillEffect : AilmentEffect
         return handler != null && !handler.HasAilment(ailmentType);
     }
 
-    public override void ApplyInitialEffect(GameObject target)
+    public override void ApplyInitialEffect(GameObject target, GameObject source)
     {
         target.GetComponent<EntityFX>()?.ChillFxFor(duration);
         target.GetComponent<Entity>()?.SlowEntityBy(slowAmount, duration);
