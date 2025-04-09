@@ -7,16 +7,15 @@ public enum StatType {
     Agility,
     Intelligence,
     Vitality,
-    Damage,
+    PhysicalDamage,
+    MagicalDamage,
     CritChance,
     CritPower,
     Health,
     Armor,
     Evasion,
     MagicResistance,
-    FireDamage,
-    IceDamage,
-    LightningDamage
+    
 }
 public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
 {
@@ -38,7 +37,7 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
     public Stat magicResistance;
 
     [Header("Magic stats")]
-    [SerializeField] private float magicResistanceIncreasePerIntelligence = 3;
+    public float magicDamageIncreasePerIntelligence = 3;
     [SerializeField] private float slowPercentage = 0.2f;
     
     [Header("Offensive stats")] 
@@ -142,7 +141,7 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
 
     private float CalculateTotalMagicalDamage(CharacterStats target)
     {
-        float totalMagicalDamage = magicalDamage.GetValue() + intelligence.GetValue() * magicResistanceIncreasePerIntelligence
+        float totalMagicalDamage = magicalDamage.GetValue() + intelligence.GetValue() * magicDamageIncreasePerIntelligence
                     - target.magicResistance.GetValue();
         totalMagicalDamage = Mathf.Clamp(totalMagicalDamage, 0, float.MaxValue);
         return totalMagicalDamage;
@@ -293,8 +292,10 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
                 return intelligence;
             case StatType.Vitality:
                 return vitality;
-            case StatType.Damage:
+            case StatType.PhysicalDamage:
                 return physicalDamage;
+            case StatType.MagicalDamage:
+                return magicalDamage;
             case StatType.CritChance:
                 return critChance;
             case StatType.CritPower:
