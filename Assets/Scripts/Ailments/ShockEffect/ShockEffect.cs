@@ -3,7 +3,6 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Ailments/Shock")]
 public class ShockEffect : AilmentEffect
 {
-
     [SerializeField] private float shockedDetectedRadius = 25f;
     [SerializeField] private GameObject shockStrikePrefab;
     [SerializeField] private float shockDamage;

@@ -237,6 +237,7 @@ GameObject:
   - component: {fileID: 8992063882034988005}
   - component: {fileID: 4719294735772032414}
   - component: {fileID: 5667794369271212904}
+  - component: {fileID: 57555868448361057}
   m_Layer: 7
   m_Name: Enemy_Skeleton
   m_TagString: Untagged
@@ -501,6 +502,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e696c596861c645946177930021802, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &57555868448361057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4770435267688186273}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf4ce6891da92004dac4be1a69f588a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  effects: []
+  source: {fileID: 0}
 --- !u!1 &5485836398650808426
 GameObject:
   m_ObjectHideFlags: 0
@@ -534,7 +549,7 @@ RectTransform:
   m_Father: {fileID: 7117742920550325685}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}

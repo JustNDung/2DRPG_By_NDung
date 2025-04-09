@@ -59,25 +59,32 @@ public class PlayerStats : CharacterStats
         player.skillManager.dodge.CreateMirageOnDodge();
     }
 
-    public void CloneDoDamage(CharacterStats target, float multiplier) {
+    public void CloneDoDamage(CharacterStats target, float multiplier)
+    {
         if (CanAvoidAttack(target))
         {
             return;
         }
 
+        DoPhysicalDamage(target, multiplier);
+        DoMagicalDamage(target);
+    }
+
+    private void DoPhysicalDamage(CharacterStats target, float multiplier)
+    {
         float totalDamage = physicalDamage.GetValue() + strength.GetValue();
-        
-        if (multiplier > 0) {
+
+        if (multiplier > 0)
+        {
             totalDamage *= multiplier;
         }
-        
-        // totalDamage = CalculateTotalDamageWithArmor(target, totalDamage);
+
+        totalDamage = CalculateTotalDamageWithArmor(target, totalDamage);
         // Trừ giáp trước rồi mới nhân thêm % chí mạng nếu có.
         if (CanCrit())
         {
             totalDamage = CalculateTotalDamageWithCritical(totalDamage);
         }
         target.TakeDamage(totalDamage);
-        DoMagicalDamage(target);
     }
 }
