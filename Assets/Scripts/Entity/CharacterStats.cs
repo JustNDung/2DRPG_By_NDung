@@ -20,6 +20,7 @@ public enum StatType {
 }
 public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
 {
+    private AilmentApplier ailmentApplier;
     private new Collider2D collider;
     private EntityFX entityFX;
     [Header("Major stats")]
@@ -38,33 +39,11 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
     [Header("Magic stats")]
     [SerializeField] private float magicResistanceIncreasePerIntelligence = 3;
     [SerializeField] private float slowPercentage = 0.2f;
-    [SerializeField] private float shockedDetectedRadius = 25f;
-    [SerializeField] private GameObject shockStrikePrefab;
-    [SerializeField] private float shockDamage;
-    [SerializeField] private float shockDamagePercent = 0.1f;
-    
-    public Stat fireDamage;
-    public Stat iceDamage;
-    public Stat lightningDamage;
-    
-
-    public bool isIgnited; // does damage over time
-    public bool isChilled; // reduce armor by 20%
-    public bool isShocked; // reduce accuracy by 20%
-    [SerializeField] private float spellDuration =  2f;
-
-    private float ignitedTimer;
-    [SerializeField] private float ignitedDamageCooldown = 0.3f;
-    [SerializeField] private float ignitedDamagePercentPerSecond = 0.2f;
-    private float ignitedDamageTimer;
-    [SerializeField] private float ignitedDamage;
-
-    private float chilledTimer;
-    private float shockedTimer;
     
     [Header("Offensive stats")] 
     [SerializeField] private float defaultCritChance = 150;
-    public Stat damage;
+    public Stat physicalDamage;
+    public Stat magicalDamage;
     public Stat critChance;
     public Stat critPower;
     
@@ -83,12 +62,13 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
         currentHp = GetMaxHp();
         
         entityFX = GetComponent<EntityFX>();
-
         collider = GetComponent<Collider2D>();
+        ailmentApplier = GetComponent<AilmentApplier>();
     }
 
     protected virtual void Update()
     {
+        /*
         ignitedTimer -= Time.deltaTime;
         chilledTimer -= Time.deltaTime;
         shockedTimer -= Time.deltaTime;
@@ -113,6 +93,7 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
         {
             ApplyIgniteDamage();
         }
+        */
     }
 
     public void MakeVulnerableFor(float duration) {
@@ -145,22 +126,27 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
 
         target.GetComponent<Entity>().SetupKnockbackDir(transform);
 
-        float totalDamage = damage.GetValue() + strength.GetValue();
+        DoPhysicalDamage(target);
+        DoMagicalDamage(target);
+    }
+
+    private void DoPhysicalDamage(CharacterStats target) {
+
+        float totalPhysicalDamage = physicalDamage.GetValue() + strength.GetValue();
         
-        totalDamage = CalculateTotalDamageWithArmor(target, totalDamage);
+        // totalDamage = CalculateTotalDamageWithArmor(target, totalDamage);
         // Trừ giáp trước rồi mới nhân thêm % chí mạng nếu có.
 
         bool criticalStrike = false;
         if (CanCrit())
         {
-            totalDamage = CalculateTotalDamageWithCritical(totalDamage);
+            totalPhysicalDamage = CalculateTotalDamageWithCritical(totalPhysicalDamage);
             criticalStrike = true;
         }
 
         entityFX.CreateHitFX(target.transform, criticalStrike);
 
-        target.TakeDamage(totalDamage);
-        DoMagicalDamage(target);
+        target.TakeDamage(totalPhysicalDamage);
     }
     
     protected virtual void Die()
@@ -172,22 +158,14 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
     #region Magical Damage and Ailments
     public virtual void DoMagicalDamage(CharacterStats target)
     {
-        float _fireDamage = fireDamage.GetValue();
-        float _iceDamage = iceDamage.GetValue();
-        float _lightningDamage = lightningDamage.GetValue();
-        float totalMagicDamage = _fireDamage + _iceDamage + _lightningDamage + intelligence.GetValue();
-
-        totalMagicDamage = CalculateTotalMagicDamage(target, totalMagicDamage);
-        
-        target.TakeDamage(totalMagicDamage);
-
-        if (Mathf.Max(_fireDamage, _iceDamage, _lightningDamage) <= 0)
-        {
-            return;
-        } 
-        
-        AttemptToApplyAilment(target, _fireDamage, _iceDamage, _lightningDamage);
+        float totalMagicalDamage = magicalDamage.GetValue() + intelligence.GetValue() * magicResistanceIncreasePerIntelligence
+            - target.magicResistance.GetValue();
+        totalMagicalDamage = Mathf.Clamp(totalMagicalDamage, 0, float.MaxValue);
+        target.TakeDamage(totalMagicalDamage);
+        ailmentApplier.ApplyTo(target.gameObject);
     }
+
+    /*
 
     private void AttemptToApplyAilment(CharacterStats target, float _fireDamage, float _iceDamage,
         float _lightningDamage)
@@ -354,6 +332,7 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
     {
         shockDamage = damage;
     }
+    */
     
     #endregion
 
@@ -385,10 +364,12 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
     {
         float totalEvasion = target.evasion.GetValue() + target.agility.GetValue();
 
+        /*
         if (isShocked)
         {
             totalEvasion += evasionBoostWhenShocked;
         }
+        */
         
         if (Random.Range(0, 100) < totalEvasion)
         {
@@ -451,6 +432,8 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
         return totalDamage;
     }
     
+
+    /*
     protected float CalculateTotalDamageWithArmor(CharacterStats target, float totalDamage)
     {
         if (target.isChilled)
@@ -464,6 +447,7 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
         totalDamage = Mathf.Clamp(totalDamage, 0, float.MaxValue);
         return totalDamage;
     }
+    */
     
     public float GetMaxHp()
     {
@@ -493,7 +477,7 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
             case StatType.Vitality:
                 return vitality;
             case StatType.Damage:
-                return damage;
+                return physicalDamage;
             case StatType.CritChance:
                 return critChance;
             case StatType.CritPower:
@@ -506,12 +490,6 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
                 return evasion;
             case StatType.MagicResistance:
                 return magicResistance;
-            case StatType.FireDamage:
-                return fireDamage;
-            case StatType.IceDamage:
-                return iceDamage;
-            case StatType.LightningDamage:
-                return lightningDamage;
             default:
                 return null;
         }

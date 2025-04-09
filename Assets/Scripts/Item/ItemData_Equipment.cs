@@ -32,10 +32,6 @@ public class ItemData_Equipment : ItemData
     public float evasion;
     public float magicResistance;
 
-    [Header("Magic stats")] public float fireDamage;
-    public float iceDamage;
-    public float lightDamage;
-
     [Header("Craft requirements")]
     public List<InventoryItem> craftingMaterials;
     private int descriptionLength;
@@ -56,7 +52,7 @@ public class ItemData_Equipment : ItemData
         playerStats.intelligence.AddModifier(intelligence);
         playerStats.vitality.AddModifier(vitality);
 
-        playerStats.damage.AddModifier(damage);
+        playerStats.physicalDamage.AddModifier(damage);
         playerStats.critChance.AddModifier(critChance);
         playerStats.critPower.AddModifier(critPower);
 
@@ -64,10 +60,6 @@ public class ItemData_Equipment : ItemData
         playerStats.armor.AddModifier(armor);
         playerStats.evasion.AddModifier(evasion);
         playerStats.magicResistance.AddModifier(magicResistance);
-
-        playerStats.fireDamage.AddModifier(fireDamage);
-        playerStats.iceDamage.AddModifier(iceDamage);
-        playerStats.lightningDamage.AddModifier(lightDamage);
     }
 
     public void RemoveModifiers()
@@ -79,7 +71,7 @@ public class ItemData_Equipment : ItemData
         playerStats.intelligence.RemoveModifier(intelligence);
         playerStats.vitality.RemoveModifier(vitality);
 
-        playerStats.damage.RemoveModifier(damage);
+        playerStats.physicalDamage.RemoveModifier(damage);
         playerStats.critChance.RemoveModifier(critChance);
         playerStats.critPower.RemoveModifier(critPower);
 
@@ -88,9 +80,6 @@ public class ItemData_Equipment : ItemData
         playerStats.evasion.RemoveModifier(evasion);
         playerStats.magicResistance.RemoveModifier(magicResistance);
 
-        playerStats.fireDamage.AddModifier(fireDamage);
-        playerStats.iceDamage.RemoveModifier(iceDamage);
-        playerStats.lightningDamage.RemoveModifier(lightDamage);
     }
 
     public override string GetDescription() {
@@ -110,10 +99,6 @@ public class ItemData_Equipment : ItemData
         AddItemDescription(armor, "Armor");
         AddItemDescription(evasion, "Evasion");
         AddItemDescription(magicResistance, "Magic Resistance");
-
-        AddItemDescription(fireDamage, "Fire Damage");
-        AddItemDescription(iceDamage, "Ice Damage");
-        AddItemDescription(lightDamage, "Lightning Damage");
 
         for (int i = 0; i < itemEffects.Length; i++) {
             if (itemEffects[i].effectDescription.Length > 0) {

@@ -9,6 +9,8 @@ public class Enemy_Lizard : Enemy
     private GameObjectPooling fireballPool;
     [SerializeField] private Vector3 fireBallOffset;
     [SerializeField] private float xVelocity;
+    [SerializeField] private IgniteEffect igniteEffect; // Tham chiếu đến IgniteEffect
+    
     #region States
     public LizardAttackState attackState { get; private set; }
     public LizardMoveState moveState { get; private set; }
@@ -68,7 +70,7 @@ public class Enemy_Lizard : Enemy
         Vector3 fireballPos = transform.position + facingDirection * fireBallOffset;
 
         if (fireball.TryGetComponent(out FireBallController fireballController)) {
-            fireballController.SetupFireBall(characterStats, fireballPos, fireballPool, xVelocity * facingDirection);
+            fireballController.SetupFireball(igniteEffect, fireballPos, fireballPool, xVelocity * facingDirection);
         }
 
     }
