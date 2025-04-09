@@ -21,6 +21,7 @@ public enum StatType {
 public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
 {
     private AilmentApplier ailmentApplier;
+    private StatusHandler status;
     private new Collider2D collider;
     private EntityFX entityFX;
     [Header("Major stats")]
@@ -64,36 +65,12 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
         entityFX = GetComponent<EntityFX>();
         collider = GetComponent<Collider2D>();
         ailmentApplier = GetComponent<AilmentApplier>();
+        status = GetComponent<StatusHandler>();
     }
 
     protected virtual void Update()
     {
-        /*
-        ignitedTimer -= Time.deltaTime;
-        chilledTimer -= Time.deltaTime;
-        shockedTimer -= Time.deltaTime;
-        ignitedDamageTimer -= Time.deltaTime;
-
-        if (ignitedTimer < 0)
-        {
-            isIgnited = false;
-        }
         
-        if (chilledTimer < 0)
-        {
-            isChilled = false;
-        }
-        
-        if (shockedTimer < 0)
-        {
-            isShocked = false;
-        }
-
-        if (isIgnited)
-        {
-            ApplyIgniteDamage();
-        }
-        */
     }
 
     public void MakeVulnerableFor(float duration) {
@@ -134,7 +111,7 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
 
         float totalPhysicalDamage = physicalDamage.GetValue() + strength.GetValue();
         
-        // totalDamage = CalculateTotalDamageWithArmor(target, totalDamage);
+        totalPhysicalDamage = CalculateTotalDamageWithArmor(target, totalPhysicalDamage);
         // Trừ giáp trước rồi mới nhân thêm % chí mạng nếu có.
 
         bool criticalStrike = false;
@@ -158,188 +135,23 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
     #region Magical Damage and Ailments
     public virtual void DoMagicalDamage(CharacterStats target)
     {
-        float totalMagicalDamage = magicalDamage.GetValue() + intelligence.GetValue() * magicResistanceIncreasePerIntelligence
-            - target.magicResistance.GetValue();
-        totalMagicalDamage = Mathf.Clamp(totalMagicalDamage, 0, float.MaxValue);
+        float totalMagicalDamage = CalculateTotalMagicalDamage(target);
         target.TakeDamage(totalMagicalDamage);
         ailmentApplier.ApplyTo(target.gameObject);
     }
 
-    /*
-
-    private void AttemptToApplyAilment(CharacterStats target, float _fireDamage, float _iceDamage,
-        float _lightningDamage)
+    private float CalculateTotalMagicalDamage(CharacterStats target)
     {
-        bool canApplyIgnite = _fireDamage > _iceDamage && _fireDamage > _lightningDamage;
-        bool canApplyChill = _iceDamage > _fireDamage && _iceDamage > _lightningDamage;
-        bool canApplyShock = _lightningDamage > _fireDamage && _lightningDamage > _iceDamage;
-        
-        while (!canApplyIgnite && !canApplyChill && !canApplyShock)
-        {
-            if (Random.value < .5f && _fireDamage > 0)
-            {
-                canApplyIgnite = true;
-                target.ApplyAilments(canApplyIgnite, canApplyChill, canApplyShock);
-                Debug.Log("Ignited");
-                return;
-            }
-            if (Random.value < .5f && _iceDamage > 0)
-            {
-                canApplyChill = true;
-                target.ApplyAilments(canApplyIgnite, canApplyChill, canApplyShock);
-                Debug.Log("Chilled");
-                return;
-            }
-            if (Random.value < .5f && _lightningDamage > 0)
-            {
-                canApplyShock = true;
-                target.ApplyAilments(canApplyIgnite, canApplyChill, canApplyShock);
-                Debug.Log("Shocked");
-                return;
-            }
-        }
-
-        if (canApplyIgnite)
-        {
-            target.SetupIgniteDamage(_fireDamage * ignitedDamagePercentPerSecond);
-            // Apply 20% of fire damage per 0.3 second.
-        }
-
-        if (canApplyShock)
-        {
-            target.SetupShockStrikeDamage(_lightningDamage * shockDamagePercent);
-            // Apply 10% of lightning damage per second.
-        }
-        
-        target.ApplyAilments(canApplyIgnite, canApplyChill, canApplyShock);
+        float totalMagicalDamage = magicalDamage.GetValue() + intelligence.GetValue() * magicResistanceIncreasePerIntelligence
+                    - target.magicResistance.GetValue();
+        totalMagicalDamage = Mathf.Clamp(totalMagicalDamage, 0, float.MaxValue);
+        return totalMagicalDamage;
     }
 
-    private float CalculateTotalMagicDamage(CharacterStats target, float totalMagicDamage)
-    {
-        totalMagicDamage -= target.magicResistance.GetValue() 
-                            + (target.intelligence.GetValue() * magicResistanceIncreasePerIntelligence);
-        totalMagicDamage = Mathf.Clamp(totalMagicDamage, 0, float.MaxValue);
-        return totalMagicDamage;
-    }
-
-    public void ApplyAilments(bool ignite, bool chill, bool shock)
-    {
-        bool canApplyIgnite = !isIgnited && !isChilled && !isShocked;
-        bool canApplyChill = !isIgnited && !isChilled && !isShocked;
-        bool canApplyShock = !isIgnited && !isChilled;
-
-        if (ignite && canApplyIgnite)
-        {
-            isIgnited = ignite;
-            ignitedTimer = spellDuration;
-            entityFX.IgniteFxFor(spellDuration); 
-        }
-        
-        if (chill && canApplyChill)
-        {
-            isChilled = chill;
-            chilledTimer = spellDuration;
-            GetComponent<Entity>().SlowEntityBy(slowPercentage, spellDuration);
-            entityFX.ChillFxFor(spellDuration);
-        }
-        
-        if (shock && canApplyShock)
-        {
-            if (!isShocked)
-            {
-                ApplyShock(shock);
-            }
-            else
-            {
-                if (GetComponent<Player>() != null)
-                {
-                    return;
-                }
-
-                HitNearestTargetWithShockStrike();
-            }
-        }
-        
-    }
-    
-    private void ApplyIgniteDamage()
-    {
-        if (ignitedDamageTimer < 0)
-        {
-            DecreaseHealthBy(ignitedDamage);
-            if (currentHp < 0 && !isDead)
-            {
-                Die();
-            }
-            ignitedDamageTimer = ignitedDamageCooldown;
-            // Burn damage over time (0.3s)
-        }
-    }
-
-    public void ApplyShock(bool shock)
-    {
-        if (isShocked)
-        {
-            return;
-        }
-        
-        isShocked = shock;
-        shockedTimer = spellDuration;
-        entityFX.ShockFxFor(spellDuration);
-    }
-
-    private void HitNearestTargetWithShockStrike()
-    {
-        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, shockedDetectedRadius);
-        
-        float closestDistance = Mathf.Infinity;
-        Transform closestEnemy = null;
-
-        foreach (var hit in colliders)
-        {
-            if (hit.TryGetComponent(out Enemy enemy) && Vector2.Distance(transform.position, hit.transform.position) > 1)
-            {
-                float distanceToEnemy = Vector2.Distance(transform.position, hit.transform.position);
-
-                if (distanceToEnemy < closestDistance)
-                {
-                    closestDistance = distanceToEnemy;
-                    closestEnemy = hit.transform;
-                }
-            }
-
-            if (closestEnemy == null)
-            {
-                closestEnemy = transform;
-            }
-        }
-
-        if (closestEnemy != null)
-        {
-            GameObject newShockStrike = Instantiate(shockStrikePrefab, transform.position, Quaternion.identity);
-            newShockStrike.GetComponent<ShockStrike_Controller>().SetupThunder(shockDamage
-                , closestEnemy.GetComponent<CharacterStats>()
-            );
-        }
-    }
-
-    public void SetupIgniteDamage(float damage)
-    {
-        ignitedDamage = damage;
-    }
-
-    public void SetupShockStrikeDamage(float damage)
-    {
-        shockDamage = damage;
-    }
-    */
-    
     #endregion
 
     #region Calculate character stats
 
-
-    
     public virtual void TakeDamage(float damage)
     {
         if (isDead || isInvincible) return;
@@ -362,15 +174,8 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
     
     protected bool CanAvoidAttack(CharacterStats target)
     {
-        float totalEvasion = target.evasion.GetValue() + target.agility.GetValue();
+        float totalEvasion = CalculateTotalEvasion(target);
 
-        /*
-        if (isShocked)
-        {
-            totalEvasion += evasionBoostWhenShocked;
-        }
-        */
-        
         if (Random.Range(0, 100) < totalEvasion)
         {
             Debug.Log("Missed");
@@ -380,7 +185,22 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
 
         return false;
     }
-    
+
+    private float CalculateTotalEvasion(CharacterStats target)
+    {
+        float totalEvasion = target.evasion.GetValue() + target.agility.GetValue();
+
+        if (status)
+        {
+            if (status.HasAilment(AilmentType.Shock))
+            {
+                totalEvasion += evasionBoostWhenShocked;
+            }
+        }
+
+        return totalEvasion;
+    }
+
     protected bool CanCrit()
     {
         float totalCritChance = critChance.GetValue() + agility.GetValue();
@@ -432,11 +252,9 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
         return totalDamage;
     }
     
-
-    /*
     protected float CalculateTotalDamageWithArmor(CharacterStats target, float totalDamage)
     {
-        if (target.isChilled)
+        if (status && status.HasAilment(AilmentType.Chill))
         {
             totalDamage -= target.armor.GetValue() * armorReductionWhenChilled;
         }
@@ -447,7 +265,6 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
         totalDamage = Mathf.Clamp(totalDamage, 0, float.MaxValue);
         return totalDamage;
     }
-    */
     
     public float GetMaxHp()
     {
