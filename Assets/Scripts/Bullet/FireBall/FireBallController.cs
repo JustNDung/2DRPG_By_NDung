@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class FireBallController : MonoBehaviour
 {
+    [SerializeField] private float damage = 10f; // Sát thương của Fireball
     private AilmentApplier ailmentApplier;
     private IgniteEffect igniteEffect;  // ScriptableObject của IgniteEffect
     private Rigidbody2D rb;
@@ -40,7 +41,9 @@ public class FireBallController : MonoBehaviour
     {
         if (other.gameObject.layer == LayerMask.NameToLayer("Player"))
         {
+            other.gameObject.GetComponent<CharacterStats>()?.TakeDamage(damage);
             ailmentApplier.ApplyTo(other.gameObject);
+            fireballPool.Return(gameObject, 0);
         }
     }
 }
