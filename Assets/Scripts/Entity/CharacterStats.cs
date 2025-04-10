@@ -38,7 +38,6 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
 
     [Header("Magic stats")]
     public float magicDamageIncreasePerIntelligence = 3;
-    [SerializeField] private float slowPercentage = 0.2f;
     
     [Header("Offensive stats")] 
     [SerializeField] private float defaultCritChance = 150;
