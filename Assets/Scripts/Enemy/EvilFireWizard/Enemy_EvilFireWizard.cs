@@ -13,6 +13,7 @@ public class Enemy_EvilFireWizard : Enemy
     private GameObjectPooling fireballPool;
     [SerializeField] private Vector3 fireBallOffset;
     [SerializeField] private float xVelocity;
+    [SerializeField] private IgniteEffect igniteEffect; // Tham chiếu đến IgniteEffect
     public float distanceToShoot;
     public float lastTimeShoot = -200f;
     public float shootCooldown;
@@ -79,7 +80,7 @@ public class Enemy_EvilFireWizard : Enemy
         Vector3 fireballPos = transform.position + facingDirection * fireBallOffset;
 
         if (fireball.TryGetComponent(out FireBallController fireballController)) {
-            fireballController.SetupFireBall(characterStats, fireballPos, fireballPool, xVelocity * facingDirection);
+            fireballController.SetupFireball(igniteEffect, fireballPos, fireballPool, xVelocity * facingDirection);
         }
 
     }

@@ -38,8 +38,13 @@ public class UI_StatSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
                 statValueText.text = playerStats.GetMaxHp().ToString();
             }
 
-            if (statType == StatType.Damage) {
-                statValueText.text = (playerStats.damage.GetValue() + playerStats.strength.GetValue()).ToString();
+            if (statType == StatType.PhysicalDamage) {
+                statValueText.text = (playerStats.physicalDamage.GetValue() + playerStats.strength.GetValue()).ToString();
+            }
+
+            if (statType == StatType.MagicalDamage) {
+                statValueText.text = (playerStats.magicalDamage.GetValue() 
+                + playerStats.intelligence.GetValue() * playerStats.magicDamageIncreasePerIntelligence).ToString();
             }
 
             if (statType == StatType.CritPower) {

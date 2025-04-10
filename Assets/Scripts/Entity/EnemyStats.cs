@@ -23,7 +23,7 @@ public class EnemyStats : CharacterStats
 
     private void ApplyLevelModifiers()
     {
-        Modify(damage);
+        Modify(physicalDamage);
         Modify(maxHp);
         Modify(armor);
         Modify(magicResistance);
@@ -35,9 +35,10 @@ public class EnemyStats : CharacterStats
         Modify(evasion);
         Modify(strength);
         
-        Modify(iceDamage);
-        Modify(lightningDamage);
-        Modify(fireDamage);
+
+        //Modify(iceDamage);
+        //Modify(lightningDamage);
+        //Modify(fireDamage);
 
         Modify(soulsDropAmount);
     }

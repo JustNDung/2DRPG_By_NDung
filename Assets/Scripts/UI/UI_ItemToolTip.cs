@@ -7,7 +7,6 @@ public class UI_ItemToolTip : UI_ToolTip
     [SerializeField] private TextMeshProUGUI itemNameText;
     [SerializeField] private TextMeshProUGUI itemDescriptionText;
     [SerializeField] private TextMeshProUGUI itemTypeText;
-    [SerializeField] private int maxNumberOfLetters = 16;
     [SerializeField] private int initialFontSize = 32;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
