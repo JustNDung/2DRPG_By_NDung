@@ -6,7 +6,6 @@ public class ShockEffect : AilmentEffect
     [SerializeField] private float shockedDetectedRadius = 25f;
     [SerializeField] private GameObject shockStrikePrefab;
     [SerializeField] private float shockDamage;
-    [SerializeField] private float shockDamagePercent = 0.1f;
     public override bool CanApply(GameObject target)
     {
         var handler = target.GetComponent<StatusHandler>();
