@@ -202,5 +202,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf4ce6891da92004dac4be1a69f588a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  effects:
-  - {fileID: 11400000, guid: b0385ad5150c4eb45b6d7dc9c8005389, type: 2}
+  effects: []
+  source: {fileID: 0}

@@ -19,7 +19,6 @@ public class Enemy_Shady : Enemy
     
     [SerializeField] private string idle = "Idle";
     [SerializeField] private string move = "Move";
-    [SerializeField] private string attack = "Attack";
     [SerializeField] private string stunned = "Stunned";
     [SerializeField] private string battle = "MoveFast";
     [SerializeField] private string dead = "Dead";
