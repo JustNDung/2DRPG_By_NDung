@@ -14,7 +14,7 @@ public class AilmentApplier : MonoBehaviour
 
         foreach (var effect in effects)
         {
-            status.ApplyAilment(effect, source);
+            status.ApplyAilment(effect, source); 
         }
     }
 }

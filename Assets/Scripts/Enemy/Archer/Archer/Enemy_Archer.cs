@@ -13,7 +13,7 @@ public class Enemy_Archer : Enemy
     [SerializeField] private GameObject arrowPrefab;
     [SerializeField] private int arrowPoolSize = 2;
     private Transform arrowPoolParent;
-    private GameObjectPooling arrowPool;
+    private ObjectPool arrowPool;
 
     [Header("Additional collision check")]
     [SerializeField] private Transform groundBehindCheck;
@@ -47,7 +47,7 @@ public class Enemy_Archer : Enemy
         jumpState = new ArcherJumpState(stateMachine, this, jump, this);
 
         arrowPoolParent = new GameObject(name + "Arrow Pool").transform;
-        arrowPool = new GameObjectPooling(arrowPrefab, arrowPoolSize, arrowPoolParent);
+        arrowPool = new ObjectPool(arrowPrefab, arrowPoolSize, arrowPoolParent);
     }
 
     protected override void Start()

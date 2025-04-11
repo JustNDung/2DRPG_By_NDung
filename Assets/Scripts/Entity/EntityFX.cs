@@ -10,7 +10,7 @@ public class EntityFX : MonoBehaviour
     [SerializeField] private GameObject popUpTextPrefab;
     private Transform popUpTextParent;
     [SerializeField] private int popUpTextPoolSize = 6;
-    private GameObjectPooling popUpTextPool;  
+    private ObjectPool popUpTextPool;  
 
     [Header("Flash FX")] 
     [SerializeField] private float flashDuration;
@@ -32,13 +32,13 @@ public class EntityFX : MonoBehaviour
     [SerializeField] private GameObject hitFX00Prefab;
     private Transform hitFX00Parent;
     [SerializeField] private int hitFXPoolSize = 5;
-    private GameObjectPooling hitFX00Pool;
+    private ObjectPool hitFX00Pool;
 
     [Space]
     [SerializeField] private GameObject hitFXCriticalPrefab;
     private Transform hitFXCriticalParent;
     [SerializeField] private int hitFXCriticalPoolSize = 2;
-    private GameObjectPooling hitFXCriticalPool;
+    private ObjectPool hitFXCriticalPool;
     private GameObject myHealthBar;
 
     protected virtual void Start()
@@ -48,13 +48,13 @@ public class EntityFX : MonoBehaviour
         player = PlayerManager.instance.player;
 
         hitFX00Parent = new GameObject(name + "HitFX00Holder").transform;
-        hitFX00Pool = new GameObjectPooling(hitFX00Prefab, hitFXPoolSize, hitFX00Parent);
+        hitFX00Pool = new ObjectPool(hitFX00Prefab, hitFXPoolSize, hitFX00Parent);
 
         hitFXCriticalParent = new GameObject(name +"HitFXCriticalHolder").transform;
-        hitFXCriticalPool = new GameObjectPooling(hitFXCriticalPrefab, hitFXCriticalPoolSize, hitFXCriticalParent);
+        hitFXCriticalPool = new ObjectPool(hitFXCriticalPrefab, hitFXCriticalPoolSize, hitFXCriticalParent);
 
         popUpTextParent = new GameObject(name + "PopUpTextHolder").transform;
-        popUpTextPool = new GameObjectPooling(popUpTextPrefab, popUpTextPoolSize, popUpTextParent);
+        popUpTextPool = new ObjectPool(popUpTextPrefab, popUpTextPoolSize, popUpTextParent);
 
         myHealthBar = GetComponentInChildren<UI_HealthBar>().gameObject;
     }

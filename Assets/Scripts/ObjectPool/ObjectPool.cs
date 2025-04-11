@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
-public class GameObjectPooling
+public class ObjectPool
 {    
     private Queue<GameObject> pool = new Queue<GameObject>();
     private GameObject prefab;
@@ -10,7 +10,7 @@ public class GameObjectPooling
     
     private float defaultLifeTime = 10f;
 
-    public GameObjectPooling(GameObject prefab, int initialSize, Transform parent = null, float defaultLifeTime = 10f)
+    public ObjectPool(GameObject prefab, int initialSize, Transform parent = null, float defaultLifeTime = 10f)
     {
         this.prefab = prefab;
         this.parent = parent;

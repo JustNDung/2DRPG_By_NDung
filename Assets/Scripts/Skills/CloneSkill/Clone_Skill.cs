@@ -10,7 +10,7 @@ public class Clone_Skill : Skill
     [SerializeField] private GameObject clonePrefab;
     private Transform cloneParent;
     [SerializeField] private int clonePoolSize;
-    private GameObjectPooling clonePool;
+    private ObjectPool clonePool;
     [SerializeField] private float cloneDuration;
     [Header("Aggresive clone")]
     [SerializeField] private UI_SkillTreeSlot aggresiveCloneUnlockButton;
@@ -42,7 +42,7 @@ public class Clone_Skill : Skill
         aggresiveCloneUnlockButton.GetComponent<Button>().onClick.AddListener(() => UnlockAggresiveClone());
 
         cloneParent = new GameObject("PlayerCloneHolder").transform;
-        clonePool = new GameObjectPooling(clonePrefab, clonePoolSize, cloneParent);
+        clonePool = new ObjectPool(clonePrefab, clonePoolSize, cloneParent);
     }
 
     #region Unlock region

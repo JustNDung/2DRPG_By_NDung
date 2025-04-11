@@ -9,7 +9,7 @@ public class PopUpTextFX : MonoBehaviour
     [SerializeField] private float colorLooseSpeed;
     [SerializeField] private float lifeTime = 2f;
     private float textTimer;
-    private GameObjectPooling popUpTextPool;
+    private ObjectPool popUpTextPool;
 
     void Awake()
     {
@@ -25,7 +25,7 @@ public class PopUpTextFX : MonoBehaviour
         }
     }
 
-    public void SetupText(string text, GameObjectPooling pool, Vector3 textPosition)
+    public void SetupText(string text, ObjectPool pool, Vector3 textPosition)
     {
         if (myText == null)
         {

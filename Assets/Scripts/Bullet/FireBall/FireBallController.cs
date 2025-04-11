@@ -4,17 +4,13 @@ public class FireBallController : MonoBehaviour
 {
     [SerializeField] private float damage = 10f; // Sát thương của Fireball
     private AilmentApplier ailmentApplier;
-    private IgniteEffect igniteEffect;  // ScriptableObject của IgniteEffect
     private Rigidbody2D rb;
-    private Animator anim;
     private float xVelocity;
-    private GameObjectPooling fireballPool; // Pooling cho Fireball
     [SerializeField] private float fireBallLifeTime = 5f; // Thời gian sống của Fireball
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        anim = GetComponent<Animator>();
         ailmentApplier = GetComponent<AilmentApplier>(); // Lấy AilmentApplier từ GameObject
         
         if (ailmentApplier == null)
@@ -23,14 +19,12 @@ public class FireBallController : MonoBehaviour
         }
     }
 
-    public void SetupFireball(IgniteEffect igniteEffect, Vector3 fireballPos, GameObjectPooling fireballPool, float xVelocity)
+    public void SetupFireball(Vector3 fireballPos, float xVelocity)
     {
-        this.igniteEffect = igniteEffect; // Lưu IgniteEffect vào biến
-        this.fireballPool = fireballPool; // Lưu GameObjectPooling vào biến
         this.xVelocity = xVelocity; // Lưu xVelocity vào biến
 
         transform.position = fireballPos; // Đặt vị trí của Fireball
-        fireballPool.Return(gameObject, fireBallLifeTime);
+        PoolManager.Instance.Return("FireballPool", gameObject, fireBallLifeTime);
     }
 
     private void Update()
@@ -43,7 +37,7 @@ public class FireBallController : MonoBehaviour
         {
             other.gameObject.GetComponent<CharacterStats>()?.TakeDamage(damage);
             ailmentApplier.ApplyTo(other.gameObject);
-            fireballPool.Return(gameObject, 0);
+            PoolManager.Instance.Return("FireballPool", gameObject, 0);
         }
     }
 }

@@ -13,7 +13,7 @@ public class PlayerFX : EntityFX
     [SerializeField] private GameObject afterImagePrefab;
     private Transform afterImageParent;
     [SerializeField] private int afterImagePoolSize = 5;
-    private GameObjectPooling afterImagePool;
+    private ObjectPool afterImagePool;
     [SerializeField] private float colorLooseRate;
     [SerializeField] private float afterImageCooldown;
     private float afterImageCooldownTimer;
@@ -26,7 +26,7 @@ public class PlayerFX : EntityFX
         base.Start();
 
         afterImageParent = new GameObject(name + "AfterImageHolder").transform;
-        afterImagePool = new GameObjectPooling(afterImagePrefab, afterImagePoolSize, afterImageParent);
+        afterImagePool = new ObjectPool(afterImagePrefab, afterImagePoolSize, afterImageParent);
         
         screenShake = GetComponent<CinemachineImpulseSource>();
     }
