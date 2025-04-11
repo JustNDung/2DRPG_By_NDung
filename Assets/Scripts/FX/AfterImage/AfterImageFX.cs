@@ -4,9 +4,9 @@ public class AfterImageFX : MonoBehaviour
 {
     public SpriteRenderer spriteRenderer;
     private float colorLooseRate;
-    private GameObjectPooling afterImagePool;
+    private ObjectPool afterImagePool;
 
-    public void SetUpAfterImage(Sprite sprite, float colorLooseRate, GameObjectPooling afterImagePool)
+    public void SetUpAfterImage(Sprite sprite, float colorLooseRate, ObjectPool afterImagePool)
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
         spriteRenderer.sprite = sprite;

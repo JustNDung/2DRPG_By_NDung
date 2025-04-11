@@ -7,7 +7,7 @@ public class Enemy_Shady : Enemy
     [SerializeField] private GameObject explosionPrefab;
     [SerializeField] private int explosionPoolSize = 1;
     private Transform explosionPoolParent;
-    private GameObjectPooling explosionPool;
+    private ObjectPool explosionPool;
     [SerializeField] private float growSpeed;
     [SerializeField] private float maxSize;
     #region States
@@ -36,7 +36,7 @@ public class Enemy_Shady : Enemy
         deadState = new ShadyDeadState(stateMachine, this, dead, this);
 
         explosionPoolParent = new GameObject(name + "Explosion Pool").transform;
-        explosionPool = new GameObjectPooling(explosionPrefab, explosionPoolSize, explosionPoolParent);
+        explosionPool = new ObjectPool(explosionPrefab, explosionPoolSize, explosionPoolParent);
     }
 
     protected override void Start()

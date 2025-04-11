@@ -8,7 +8,7 @@ public class Explosion1_Controller : MonoBehaviour
     private float maxSize = 6f;
     private float explosionRadius;
     private bool canGrow = true;
-    private GameObjectPooling explosionPool;
+    private ObjectPool explosionPool;
     [SerializeField] private string explode = "Explode";
     void Start()
     {
@@ -32,7 +32,7 @@ public class Explosion1_Controller : MonoBehaviour
     }
 
     public void SetupExplosion(CharacterStats stats, float growSpeed, float maxSize
-    , float explosionRadius, GameObjectPooling explosionPool, Transform explPos)
+    , float explosionRadius, ObjectPool explosionPool, Transform explPos)
     {
         anim = GetComponent<Animator>();
         myStats = stats;

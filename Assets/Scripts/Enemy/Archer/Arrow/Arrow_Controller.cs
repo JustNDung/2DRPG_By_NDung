@@ -4,7 +4,7 @@ using UnityEngine;
 public class Arrow_Controller : MonoBehaviour
 {
     private CapsuleCollider2D arrowCollider;
-    private GameObjectPooling arrowPool;
+    private ObjectPool arrowPool;
     [SerializeField] private float damage;
     [SerializeField] private float xVelocity;
     [SerializeField] private string targetLayerName = "Player";
@@ -19,7 +19,7 @@ public class Arrow_Controller : MonoBehaviour
         arrowCollider = GetComponent<CapsuleCollider2D>();
     }
 
-    public void SetupArrow(Transform arrowPosition, GameObjectPooling arrowPool,
+    public void SetupArrow(Transform arrowPosition, ObjectPool arrowPool,
         Transform arrowParent, CharacterStats characterStats, float speed, int direction) {
 
         transform.position = arrowPosition.position;
