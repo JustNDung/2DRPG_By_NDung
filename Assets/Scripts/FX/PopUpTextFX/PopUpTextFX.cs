@@ -9,7 +9,6 @@ public class PopUpTextFX : MonoBehaviour
     [SerializeField] private float colorLooseSpeed;
     [SerializeField] private float lifeTime = 2f;
     private float textTimer;
-    private ObjectPool popUpTextPool;
 
     void Awake()
     {
@@ -25,7 +24,7 @@ public class PopUpTextFX : MonoBehaviour
         }
     }
 
-    public void SetupText(string text, ObjectPool pool, Vector3 textPosition)
+    public void SetupText(string text, Vector3 textPosition)
     {
         if (myText == null)
         {
@@ -34,7 +33,6 @@ public class PopUpTextFX : MonoBehaviour
 
         myText.text = text;
         myText.color = new Color(myText.color.r, myText.color.g, myText.color.b, 1f);
-        popUpTextPool = pool;
         transform.position = textPosition;
         textTimer = lifeTime;
     }
@@ -55,7 +53,8 @@ public class PopUpTextFX : MonoBehaviour
             }
 
             if (myText.color.a <= 0) {
-                popUpTextPool.Return(gameObject, 0);
+                // Return to pool when the text is completely transparent
+                PoolManager.Instance.Return("PopUpTextPool", gameObject, 0.1f);
             }
         }
     }
