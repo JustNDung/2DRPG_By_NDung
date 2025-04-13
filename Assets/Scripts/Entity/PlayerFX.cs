@@ -10,10 +10,6 @@ public class PlayerFX : EntityFX
     public Vector3 shakeHighDamage;  
 
     [Header("After image fx")]
-    [SerializeField] private GameObject afterImagePrefab;
-    private Transform afterImageParent;
-    [SerializeField] private int afterImagePoolSize = 5;
-    private ObjectPool afterImagePool;
     [SerializeField] private float colorLooseRate;
     [SerializeField] private float afterImageCooldown;
     private float afterImageCooldownTimer;
@@ -24,10 +20,6 @@ public class PlayerFX : EntityFX
     protected override void Start()
     {
         base.Start();
-
-        afterImageParent = new GameObject(name + "AfterImageHolder").transform;
-        afterImagePool = new ObjectPool(afterImagePrefab, afterImagePoolSize, afterImageParent);
-        
         screenShake = GetComponent<CinemachineImpulseSource>();
     }
 
@@ -46,12 +38,12 @@ public class PlayerFX : EntityFX
         {
             afterImageCooldownTimer = afterImageCooldown;
             
-            GameObject afterImage = afterImagePool.Get(); 
+            GameObject afterImage = PoolManager.Instance.Get("PlayerAfterImagePool");
             afterImage.transform.position = transform.position;
             afterImage.transform.rotation = transform.rotation;
             
             if (afterImage.TryGetComponent(out AfterImageFX afterImageFX)) {
-                afterImageFX.SetUpAfterImage(spriteRenderer.sprite, colorLooseRate, afterImagePool);
+                afterImageFX.SetUpAfterImage(spriteRenderer.sprite, colorLooseRate);
             }
         }
     }
