@@ -8,7 +8,6 @@ public class Explosion1_Controller : MonoBehaviour
     private float maxSize = 6f;
     private float explosionRadius;
     private bool canGrow = true;
-    private ObjectPool explosionPool;
     [SerializeField] private string explode = "Explode";
     void Start()
     {
@@ -32,14 +31,13 @@ public class Explosion1_Controller : MonoBehaviour
     }
 
     public void SetupExplosion(CharacterStats stats, float growSpeed, float maxSize
-    , float explosionRadius, ObjectPool explosionPool, Transform explPos)
+    , float explosionRadius, Transform explPos)
     {
         anim = GetComponent<Animator>();
         myStats = stats;
         this.growSpeed = growSpeed;
         this.maxSize = maxSize;
         this.explosionRadius = explosionRadius;
-        this.explosionPool = explosionPool;
         transform.position = explPos.position;
 
     }
@@ -64,6 +62,6 @@ public class Explosion1_Controller : MonoBehaviour
     }
 
     private void SelfDestroy() {
-        explosionPool.Return(gameObject, 0);
+        PoolManager.Instance.Return("Explosion1Pool", gameObject, 0.1f);
     }
 }

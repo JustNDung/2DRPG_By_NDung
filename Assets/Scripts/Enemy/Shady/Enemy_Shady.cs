@@ -4,10 +4,6 @@ public class Enemy_Shady : Enemy
 {
     [Header("Shady specific")]
     public float battleMoveSpeed;
-    [SerializeField] private GameObject explosionPrefab;
-    [SerializeField] private int explosionPoolSize = 1;
-    private Transform explosionPoolParent;
-    private ObjectPool explosionPool;
     [SerializeField] private float growSpeed;
     [SerializeField] private float maxSize;
     #region States
@@ -35,8 +31,6 @@ public class Enemy_Shady : Enemy
         stunnedState = new ShadyStunnedState(stateMachine, this, stunned, this);
         deadState = new ShadyDeadState(stateMachine, this, dead, this);
 
-        explosionPoolParent = new GameObject(name + "Explosion Pool").transform;
-        explosionPool = new ObjectPool(explosionPrefab, explosionPoolSize, explosionPoolParent);
     }
 
     protected override void Start()
@@ -68,11 +62,11 @@ public class Enemy_Shady : Enemy
 
     public override void AnimationSpecialAttackTrigger()
     {
-        GameObject explosion = explosionPool.Get();
+        GameObject explosion = PoolManager.Instance.Get("Explosion1Pool");
 
         if (explosion.TryGetComponent(out Explosion1_Controller explosionController)) {
             Transform explPos = attackCheck.transform;
-            explosionController.SetupExplosion(characterStats, growSpeed, maxSize, attackCheckRadius, explosionPool, explPos);
+            explosionController.SetupExplosion(characterStats, growSpeed, maxSize, attackCheckRadius, explPos);
 
             cd.enabled = false;
             rb.gravityScale = 0;
