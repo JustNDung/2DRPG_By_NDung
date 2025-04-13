@@ -26,14 +26,21 @@ public class PoolBootstrap : MonoBehaviour
     [SerializeField] private string popUpTextPoolName = "PopUpTextPool";
     [SerializeField] private int popUpTextPoolSize = 10;
 
+    [Header("Explosion1")]
+    [SerializeField] private GameObject explosion1;
+    [SerializeField] private string explosion1PoolName = "Explosion1Pool";
+    [SerializeField] private int explosion1PoolSize = 5;
+
     void Start()
     {
         PoolManager.Instance.CreatePool(fireballPoolName, fireball, fireballPoolSize);
         PoolManager.Instance.CreatePool(arrowPoolName, arrow, arrowPoolSize);
-        
+
         PoolManager.Instance.CreatePool(hitFX00PoolName, hitFX00, hitFX00PoolSize);
         PoolManager.Instance.CreatePool(hitFXCriticalPoolName, hitFXCritical, hitFXCriticalPoolSize);
         PoolManager.Instance.CreatePool(popUpTextPoolName, popUpText, popUpTextPoolSize);
+
+        PoolManager.Instance.CreatePool(explosion1PoolName, explosion1, explosion1PoolSize);
 
     }
 }

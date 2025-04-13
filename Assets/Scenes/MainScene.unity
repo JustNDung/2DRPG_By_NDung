@@ -34652,7 +34652,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1045416822
 Transform:
   m_ObjectHideFlags: 0
@@ -36569,6 +36569,9 @@ MonoBehaviour:
   popUpText: {fileID: 2028776328222337427, guid: ef36795164637fe47b38911abf6c670b, type: 3}
   popUpTextPoolName: PopUpTextPool
   popUpTextPoolSize: 10
+  explosion1: {fileID: 136748890167263692, guid: d5df0e3b85fce944aacb32019b34ae2f, type: 3}
+  explosion1PoolName: Explosion1Pool
+  explosion1PoolSize: 5
 --- !u!1001 &1150249062
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -50726,7 +50729,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1580578281
 Transform:
   m_ObjectHideFlags: 0
@@ -69848,11 +69851,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5835802907515189308, guid: 18011d098355bba4a8daa2b788e72ee6, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5835802907515189308, guid: 18011d098355bba4a8daa2b788e72ee6, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -70389,11 +70392,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 6085845008021435945, guid: a3d77fd1c51075b49ac8cea443e12aa6, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6085845008021435945, guid: a3d77fd1c51075b49ac8cea443e12aa6, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8644469993594673766, guid: a3d77fd1c51075b49ac8cea443e12aa6, type: 3}
       propertyPath: m_LocalPosition.x
