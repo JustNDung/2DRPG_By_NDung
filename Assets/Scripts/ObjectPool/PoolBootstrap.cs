@@ -31,6 +31,15 @@ public class PoolBootstrap : MonoBehaviour
     [SerializeField] private string explosion1PoolName = "Explosion1Pool";
     [SerializeField] private int explosion1PoolSize = 5;
 
+    [Header("PlayerClone")]
+    [SerializeField] private GameObject playerClone;
+    [SerializeField] private string playerClonePoolName = "PlayerClonePool";
+    [SerializeField] private int playerClonePoolSize = 5;
+    [Header("PlayerAfterImage")]
+    [SerializeField] private GameObject playerAfterImage;
+    [SerializeField] private string playerAfterImagePoolName = "PlayerAfterImagePool";
+    [SerializeField] private int playerAfterImagePoolSize = 5;
+
     void Start()
     {
         PoolManager.Instance.CreatePool(fireballPoolName, fireball, fireballPoolSize);
@@ -41,6 +50,9 @@ public class PoolBootstrap : MonoBehaviour
         PoolManager.Instance.CreatePool(popUpTextPoolName, popUpText, popUpTextPoolSize);
 
         PoolManager.Instance.CreatePool(explosion1PoolName, explosion1, explosion1PoolSize);
+
+        PoolManager.Instance.CreatePool(playerClonePoolName, playerClone, playerClonePoolSize);
+        PoolManager.Instance.CreatePool(playerAfterImagePoolName, playerAfterImage, playerAfterImagePoolSize);
 
     }
 }

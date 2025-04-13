@@ -12092,8 +12092,6 @@ MonoBehaviour:
   shakeMultiplier: 0.15
   shakeSwordImpact: {x: 1, y: 0, z: 0}
   shakeHighDamage: {x: 2, y: 2, z: 0}
-  afterImagePrefab: {fileID: 9187132529201647990, guid: 21a111c214d87aa4ab8063bd45dbc1d2, type: 3}
-  afterImagePoolSize: 5
   colorLooseRate: 1.5
   afterImageCooldown: 0.05
   dustFX: {fileID: 361720587}
@@ -20288,8 +20286,6 @@ MonoBehaviour:
   cooldownTimer: 0
   cooldownText: Cooldown
   attackMultiplier: 0
-  clonePrefab: {fileID: 6640543995736855837, guid: 5f5ff9e5ece7f2b489a264515ed3b819, type: 3}
-  clonePoolSize: 10
   cloneDuration: 1.5
   aggresiveCloneUnlockButton: {fileID: 1406672472}
   aggresiveCloneAttackMultiplier: 0.8
@@ -36572,6 +36568,12 @@ MonoBehaviour:
   explosion1: {fileID: 136748890167263692, guid: d5df0e3b85fce944aacb32019b34ae2f, type: 3}
   explosion1PoolName: Explosion1Pool
   explosion1PoolSize: 5
+  playerClone: {fileID: 6640543995736855837, guid: 5f5ff9e5ece7f2b489a264515ed3b819, type: 3}
+  playerClonePoolName: PlayerClonePool
+  playerClonePoolSize: 5
+  playerAfterImage: {fileID: 9187132529201647990, guid: 21a111c214d87aa4ab8063bd45dbc1d2, type: 3}
+  playerAfterImagePoolName: PlayerAfterImagePool
+  playerAfterImagePoolSize: 5
 --- !u!1001 &1150249062
 PrefabInstance:
   m_ObjectHideFlags: 0

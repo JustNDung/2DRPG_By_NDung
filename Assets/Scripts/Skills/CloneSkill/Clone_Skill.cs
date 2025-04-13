@@ -7,10 +7,6 @@ public class Clone_Skill : Skill
 {
     [Header("Clone info")]
     [SerializeField] private float attackMultiplier;
-    [SerializeField] private GameObject clonePrefab;
-    private Transform cloneParent;
-    [SerializeField] private int clonePoolSize;
-    private ObjectPool clonePool;
     [SerializeField] private float cloneDuration;
     [Header("Aggresive clone")]
     [SerializeField] private UI_SkillTreeSlot aggresiveCloneUnlockButton;
@@ -40,9 +36,6 @@ public class Clone_Skill : Skill
         mutipleCloneUnlockButton.GetComponent<Button>().onClick.AddListener(() => UnlockMutipleClone());
         crystalInsteadOfCloneUnlockButton.GetComponent<Button>().onClick.AddListener(() => UnlockCrystalInsteadOfClone());
         aggresiveCloneUnlockButton.GetComponent<Button>().onClick.AddListener(() => UnlockAggresiveClone());
-
-        cloneParent = new GameObject("PlayerCloneHolder").transform;
-        clonePool = new ObjectPool(clonePrefab, clonePoolSize, cloneParent);
     }
 
     #region Unlock region
@@ -92,7 +85,9 @@ public class Clone_Skill : Skill
             SkillManager.instance.crystal.CreateCrystal();
             return;
         }
-        GameObject clone = clonePool.GetAndReturnAfter();
+        
+        GameObject clone = PoolManager.Instance.Get("PlayerClonePool");
+
         clone.GetComponent<Clone_Skill_Controller>().SetupClone(clonePosition, cloneDuration
             , canAttack, offset
             , FindClosestEnemy(clone.transform, attackCheckRadius), canDuplicateClone
