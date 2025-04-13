@@ -7,10 +7,6 @@ public class Enemy_EvilFireWizard : Enemy
     public float windownBetweenAttacks = 1f;
 
     [Header("Fireball")]
-    [SerializeField] private GameObject fireballPrefab;
-    private Transform fireBallParent;
-    [SerializeField] private int fireballPoolSize = 1;
-    private ObjectPool fireballPool;
     [SerializeField] private Vector3 fireBallOffset;
     [SerializeField] private float xVelocity;
     [SerializeField] private IgniteEffect igniteEffect; // Tham chiếu đến IgniteEffect
@@ -43,9 +39,6 @@ public class Enemy_EvilFireWizard : Enemy
         stunnedState = new EFWStunnedState(stateMachine, this, stunned, this);
         deadState = new EFWDeadState(stateMachine, this, idle, this);
         shootFireBallState = new EFWShootFireBallState(stateMachine, this, shootFireBall, this);
-
-        fireBallParent = new GameObject(name + "FireBallHolder").transform;
-        fireballPool = new ObjectPool(fireballPrefab, fireballPoolSize, fireBallParent);
     }
 
     protected override void Start()
