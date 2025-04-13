@@ -10,10 +10,6 @@ public class Enemy_Archer : Enemy
     [SerializeField] private float arrowSpeed;
     [SerializeField] private float arrowDamage;
     [HideInInspector] public float lastTimeJumped;
-    [SerializeField] private GameObject arrowPrefab;
-    [SerializeField] private int arrowPoolSize = 2;
-    private Transform arrowPoolParent;
-    private ObjectPool arrowPool;
 
     [Header("Additional collision check")]
     [SerializeField] private Transform groundBehindCheck;
@@ -46,8 +42,6 @@ public class Enemy_Archer : Enemy
         deadState = new ArcherDeadState(stateMachine, this, idle, this);
         jumpState = new ArcherJumpState(stateMachine, this, jump, this);
 
-        arrowPoolParent = new GameObject(name + "Arrow Pool").transform;
-        arrowPool = new ObjectPool(arrowPrefab, arrowPoolSize, arrowPoolParent);
     }
 
     protected override void Start()
@@ -81,11 +75,11 @@ public class Enemy_Archer : Enemy
     public override void AnimationSpecialAttackTrigger()
     {
         Debug.Log("Special attack triggered");
-        GameObject arrow = arrowPool.Get();
+        GameObject arrow = PoolManager.Instance.Get("ArrowPool");
         
         if (arrow.TryGetComponent(out Arrow_Controller arrowController)) {
             Transform arrowPos = attackCheck.transform;
-            arrowController.SetupArrow(arrowPos, arrowPool, arrowPoolParent, characterStats, arrowSpeed, facingDirection);
+            arrowController.SetupArrow(arrowPos, characterStats, arrowSpeed, facingDirection);
         }
     }
 
