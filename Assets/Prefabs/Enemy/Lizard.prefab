@@ -189,7 +189,7 @@ RectTransform:
   m_Father: {fileID: 9009136217734851808}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -603,6 +603,7 @@ GameObject:
   - component: {fileID: 4882963254510354633}
   - component: {fileID: 7016331629601450455}
   - component: {fileID: 1468435540919485605}
+  - component: {fileID: 6664218716069108383}
   m_Layer: 7
   m_Name: Lizard
   m_TagString: Untagged
@@ -771,8 +772,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5f1b0dabfb69fe46bb19204fbaa76f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  popUpTextPrefab: {fileID: 2028776328222337427, guid: ef36795164637fe47b38911abf6c670b, type: 3}
-  popUpTextPoolSize: 6
   flashDuration: 0.2
   hitMaterial: {fileID: 2100000, guid: ee7b3b18d8f6389429678795ac6f6c49, type: 2}
   chillColors:
@@ -788,10 +787,6 @@ MonoBehaviour:
   igniteFX: {fileID: 7839964281670170026}
   chillFX: {fileID: 4267882522947023450}
   shockFX: {fileID: 2691307524308625907}
-  hitFX00Prefab: {fileID: 4264409959805975740, guid: 4315c4e6d6940e54a86a5f0644bca700, type: 3}
-  hitFXPoolSize: 2
-  hitFXCriticalPrefab: {fileID: 6864004878981769622, guid: 4f044b4b9cae1b141a37eaa0de7c9873, type: 3}
-  hitFXCriticalPoolSize: 2
 --- !u!114 &4882963254510354633
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -845,8 +840,6 @@ MonoBehaviour:
   attackCooldown: 3
   lastTimeAttacked: 0
   attackDistance: 10
-  fireballPrefab: {fileID: 785868276220084471, guid: dcd3072b5916b924391fcd3d69814f8c, type: 3}
-  fireballPoolSize: 1
   fireBallOffset: {x: 1, y: 0, z: 0}
   xVelocity: 10
   igniteEffect: {fileID: 11400000, guid: b0385ad5150c4eb45b6d7dc9c8005389, type: 2}
@@ -865,6 +858,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e696c596861c645946177930021802, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &6664218716069108383
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6367228266657873522}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf4ce6891da92004dac4be1a69f588a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  effects: []
+  source: {fileID: 0}
 --- !u!1 &6750966419962980087
 GameObject:
   m_ObjectHideFlags: 0
