@@ -12,7 +12,7 @@ public class Enemy_Slime : Enemy
     [SerializeField] private SlimeType slimeType;
     [SerializeField] private int slimeToCreate;
     [SerializeField] private GameObject slimePrefab;
-    private GameObjectPooling slimePool;
+    private ObjectPool slimePool;
     [SerializeField] private int slimePoolSize;
     private Transform slimeParent;
     [SerializeField] private Vector2 minCreationVelocity;
@@ -46,7 +46,7 @@ public class Enemy_Slime : Enemy
         }
 
         slimeParent = new GameObject(slimePrefab.name + "SlimeHolder").transform;
-        slimePool = new GameObjectPooling(slimePrefab, slimePoolSize, slimeParent);
+        slimePool = new ObjectPool(slimePrefab, slimePoolSize, slimeParent);
     }
     protected override void Start() {
         base.Start();

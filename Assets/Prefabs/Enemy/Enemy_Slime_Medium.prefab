@@ -320,7 +320,8 @@ GameObject:
   - component: {fileID: 3733747476068978011}
   - component: {fileID: 2696246349290719497}
   - component: {fileID: 4680071823621622103}
-  - component: {fileID: 8664451825136496008}
+  - component: {fileID: 2436171064028024931}
+  - component: {fileID: 2772086527637606667}
   m_Layer: 7
   m_Name: Enemy_Slime_Medium
   m_TagString: Untagged
@@ -453,29 +454,13 @@ MonoBehaviour:
   magicResistance:
     baseValue: 0
     modifiers: []
-  magicResistanceIncreasePerIntelligence: 3
-  slowPercentage: 0.2
-  shockedDetectedRadius: 25
-  shockStrikePrefab: {fileID: 4268879827457491755, guid: 6b892129566ea9d45b5d5ea1ad51d72d, type: 3}
-  shockDamage: 0
-  fireDamage:
-    baseValue: 0
-    modifiers: []
-  iceDamage:
-    baseValue: 0
-    modifiers: []
-  lightningDamage:
-    baseValue: 0
-    modifiers: []
-  isIgnited: 0
-  isChilled: 0
-  isShocked: 0
-  spellDuration: 2
-  ignitedDamageCooldown: 0.3
-  ignitedDamage: 0
+  magicDamageIncreasePerIntelligence: 3
   defaultCritChance: 0
-  damage:
-    baseValue: 5
+  physicalDamage:
+    baseValue: 0
+    modifiers: []
+  magicalDamage:
+    baseValue: 0
     modifiers: []
   critChance:
     baseValue: 0
@@ -505,8 +490,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5f1b0dabfb69fe46bb19204fbaa76f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  popUpTextPrefab: {fileID: 2028776328222337427, guid: ef36795164637fe47b38911abf6c670b, type: 3}
-  popUpTextPoolSize: 6
   flashDuration: 0.2
   hitMaterial: {fileID: 2100000, guid: ee7b3b18d8f6389429678795ac6f6c49, type: 2}
   chillColors:
@@ -522,10 +505,6 @@ MonoBehaviour:
   igniteFX: {fileID: 6152992938168415665}
   chillFX: {fileID: 588247248488724908}
   shockFX: {fileID: 5663861291583467249}
-  hitFX00Prefab: {fileID: 4264409959805975740, guid: 4315c4e6d6940e54a86a5f0644bca700, type: 3}
-  hitFXPoolSize: 2
-  hitFXCriticalPrefab: {fileID: 6864004878981769622, guid: 4f044b4b9cae1b141a37eaa0de7c9873, type: 3}
-  hitFXCriticalPoolSize: 2
 --- !u!114 &2696246349290719497
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -589,7 +568,7 @@ MonoBehaviour:
   move: Move
   attack: Attack
   stunned: Stunned
---- !u!114 &8664451825136496008
+--- !u!114 &2436171064028024931
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -598,30 +577,23 @@ MonoBehaviour:
   m_GameObject: {fileID: 998237056397314792}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5f1b0dabfb69fe46bb19204fbaa76f1, type: 3}
+  m_Script: {fileID: 11500000, guid: bf4ce6891da92004dac4be1a69f588a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  popUpTextPrefab: {fileID: 2028776328222337427, guid: ef36795164637fe47b38911abf6c670b, type: 3}
-  popUpTextPoolSize: 6
-  flashDuration: 0.2
-  hitMaterial: {fileID: 2100000, guid: ee7b3b18d8f6389429678795ac6f6c49, type: 2}
-  chillColors:
-  - {r: 0.39937097, g: 0.7564172, b: 1, a: 1}
-  - {r: 0.6194968, g: 0.8458091, b: 1, a: 1}
-  igniteColors:
-  - {r: 1, g: 0.36163503, b: 0.36163503, a: 1}
-  - {r: 0.9748427, g: 0.6897471, b: 0.6897471, a: 1}
-  shockColors:
-  - {r: 1, g: 0.8901961, b: 0.38431373, a: 1}
-  - {r: 0.94509804, g: 0.8745098, b: 0.54901963, a: 1}
-  igniteRepeatRate: 0.3
-  igniteFX: {fileID: 0}
-  chillFX: {fileID: 0}
-  shockFX: {fileID: 0}
-  hitFX00Prefab: {fileID: 4264409959805975740, guid: 4315c4e6d6940e54a86a5f0644bca700, type: 3}
-  hitFXPoolSize: 2
-  hitFXCriticalPrefab: {fileID: 6864004878981769622, guid: 4f044b4b9cae1b141a37eaa0de7c9873, type: 3}
-  hitFXCriticalPoolSize: 2
+  effects: []
+  source: {fileID: 0}
+--- !u!114 &2772086527637606667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 998237056397314792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7e696c596861c645946177930021802, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1530273114891682852
 GameObject:
   m_ObjectHideFlags: 0

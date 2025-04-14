@@ -4,7 +4,6 @@ using UnityEngine;
 public class Arrow_Controller : MonoBehaviour
 {
     private CapsuleCollider2D arrowCollider;
-    private GameObjectPooling arrowPool;
     [SerializeField] private float damage;
     [SerializeField] private float xVelocity;
     [SerializeField] private string targetLayerName = "Player";
@@ -19,11 +18,9 @@ public class Arrow_Controller : MonoBehaviour
         arrowCollider = GetComponent<CapsuleCollider2D>();
     }
 
-    public void SetupArrow(Transform arrowPosition, GameObjectPooling arrowPool,
-        Transform arrowParent, CharacterStats characterStats, float speed, int direction) {
+    public void SetupArrow(Transform arrowPosition, CharacterStats characterStats, float speed, int direction) {
 
         transform.position = arrowPosition.position;
-        this.arrowPool = arrowPool;
         this.characterStats = characterStats;
         this.direction = direction;
 
@@ -33,7 +30,6 @@ public class Arrow_Controller : MonoBehaviour
         arrowCollider.enabled = true;
         rb.bodyType = RigidbodyType2D.Dynamic;
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
-        transform.SetParent(arrowParent);
         canMove = true;
 
     }
@@ -71,7 +67,7 @@ public class Arrow_Controller : MonoBehaviour
         rb.constraints = RigidbodyConstraints2D.FreezeAll;
         transform.SetParent(collision.transform);
 
-        arrowPool.Return(gameObject, 1.5f);
+        PoolManager.Instance.Return("ArrowPool", gameObject, 1.5f);
     }
 
     public void FlipArrow() {

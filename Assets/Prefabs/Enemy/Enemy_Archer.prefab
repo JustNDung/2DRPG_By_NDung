@@ -603,6 +603,7 @@ GameObject:
   - component: {fileID: 260644644992968612}
   - component: {fileID: 2869356130041850554}
   - component: {fileID: 3860215172234102794}
+  - component: {fileID: 2086806814328498911}
   m_Layer: 7
   m_Name: Enemy_Archer
   m_TagString: Untagged
@@ -772,8 +773,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5f1b0dabfb69fe46bb19204fbaa76f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  popUpTextPrefab: {fileID: 2028776328222337427, guid: ef36795164637fe47b38911abf6c670b, type: 3}
-  popUpTextPoolSize: 6
   flashDuration: 0.2
   hitMaterial: {fileID: 2100000, guid: ee7b3b18d8f6389429678795ac6f6c49, type: 2}
   chillColors:
@@ -789,10 +788,6 @@ MonoBehaviour:
   igniteFX: {fileID: 953974513125366261}
   chillFX: {fileID: 8651373770683026247}
   shockFX: {fileID: 1989058257791699709}
-  hitFX00Prefab: {fileID: 4264409959805975740, guid: 4315c4e6d6940e54a86a5f0644bca700, type: 3}
-  hitFXPoolSize: 2
-  hitFXCriticalPrefab: {fileID: 6864004878981769622, guid: 4f044b4b9cae1b141a37eaa0de7c9873, type: 3}
-  hitFXCriticalPoolSize: 2
 --- !u!114 &260644644992968612
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -852,8 +847,6 @@ MonoBehaviour:
   arrowSpeed: 7
   arrowDamage: 15
   lastTimeJumped: 0
-  arrowPrefab: {fileID: 6012034285220911780, guid: d542fd80222a2d644a24c5182439bf45, type: 3}
-  arrowPoolSize: 2
   groundBehindCheck: {fileID: 4165808838641236558}
   groundBehindCheckSize: {x: 4, y: 8}
   idle: Idle
@@ -873,6 +866,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e696c596861c645946177930021802, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &2086806814328498911
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7006266672775084968}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf4ce6891da92004dac4be1a69f588a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  effects: []
+  source: {fileID: 0}
 --- !u!1 &7977209804026687595
 GameObject:
   m_ObjectHideFlags: 0
@@ -1024,7 +1031,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 524598056300193892, guid: 73d1050a50524fe4ca1311499715c34e, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6480784761681087985, guid: 73d1050a50524fe4ca1311499715c34e, type: 3}
       propertyPath: m_LocalScale.x
@@ -1159,7 +1166,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6611140393049061697, guid: 8cc4890d5dc4f67488a40b7305d2bf75, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1242,7 +1249,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5402958429898059308, guid: 134ed57fe1f3b3c4697be25577916929, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

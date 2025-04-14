@@ -6,12 +6,6 @@ public class EntityFX : MonoBehaviour
     protected Player player;
     protected SpriteRenderer spriteRenderer;
 
-    [Header("Pop up text FX")]
-    [SerializeField] private GameObject popUpTextPrefab;
-    private Transform popUpTextParent;
-    [SerializeField] private int popUpTextPoolSize = 6;
-    private GameObjectPooling popUpTextPool;  
-
     [Header("Flash FX")] 
     [SerializeField] private float flashDuration;
     [SerializeField] private Material hitMaterial;
@@ -28,17 +22,6 @@ public class EntityFX : MonoBehaviour
     [SerializeField] private ParticleSystem chillFX;
     [SerializeField] private ParticleSystem shockFX;
 
-    [Header("Hit FX")]
-    [SerializeField] private GameObject hitFX00Prefab;
-    private Transform hitFX00Parent;
-    [SerializeField] private int hitFXPoolSize = 5;
-    private GameObjectPooling hitFX00Pool;
-
-    [Space]
-    [SerializeField] private GameObject hitFXCriticalPrefab;
-    private Transform hitFXCriticalParent;
-    [SerializeField] private int hitFXCriticalPoolSize = 2;
-    private GameObjectPooling hitFXCriticalPool;
     private GameObject myHealthBar;
 
     protected virtual void Start()
@@ -46,15 +29,6 @@ public class EntityFX : MonoBehaviour
         spriteRenderer = GetComponentInChildren<SpriteRenderer>(); 
         defaultMaterial = spriteRenderer.material;   
         player = PlayerManager.instance.player;
-
-        hitFX00Parent = new GameObject(name + "HitFX00Holder").transform;
-        hitFX00Pool = new GameObjectPooling(hitFX00Prefab, hitFXPoolSize, hitFX00Parent);
-
-        hitFXCriticalParent = new GameObject(name +"HitFXCriticalHolder").transform;
-        hitFXCriticalPool = new GameObjectPooling(hitFXCriticalPrefab, hitFXCriticalPoolSize, hitFXCriticalParent);
-
-        popUpTextParent = new GameObject(name + "PopUpTextHolder").transform;
-        popUpTextPool = new GameObjectPooling(popUpTextPrefab, popUpTextPoolSize, popUpTextParent);
 
         myHealthBar = GetComponentInChildren<UI_HealthBar>().gameObject;
     }
@@ -69,10 +43,10 @@ public class EntityFX : MonoBehaviour
         float randomY = Random.Range(3f, 5f);
         Vector3 positionOffset = new Vector3(randomX, randomY, 0);
 
-        GameObject popUpText = popUpTextPool.Get();
+        GameObject popUpText = PoolManager.Instance.Get("PopUpTextPool");
         
         if (popUpText.TryGetComponent(out PopUpTextFX popUpTextFX)) {
-            popUpTextFX.SetupText(text, popUpTextPool, transform.position + positionOffset);
+            popUpTextFX.SetupText(text, transform.position + positionOffset);
         }
 
     }
@@ -184,17 +158,31 @@ public class EntityFX : MonoBehaviour
 
         if (!critical)
         {
-            hitPrefab = hitFX00Pool.GetAndReturnAfter(.5f);
-            hitPrefab.transform.rotation = Quaternion.Euler(0, 0, randomZRotation);
+            hitPrefab = HitFX00Setup(randomZRotation);
         }
         else
         {
-            hitPrefab = hitFXCriticalPool.GetAndReturnAfter(.5f);
-            hitPrefab.transform.localScale = new Vector3(GetComponent<Entity>().facingDirection, 1, 1);
-            hitPrefab.transform.rotation = Quaternion.Euler(0, 0, Random.Range(-45, 45));
+            hitPrefab = HitFXCriticalSetup();
         }
 
         hitPrefab.transform.parent = target;
         hitPrefab.transform.position = target.position + new Vector3(xPosition, yPosition, 0);
+    }
+
+    private GameObject HitFXCriticalSetup()
+    {
+        GameObject hitPrefab = PoolManager.Instance.Get("HitFXCriticalPool");
+        PoolManager.Instance.Return("HitFX00Pool", hitPrefab, 0.5f);
+        hitPrefab.transform.localScale = new Vector3(GetComponent<Entity>().facingDirection, 1, 1);
+        hitPrefab.transform.rotation = Quaternion.Euler(0, 0, Random.Range(-45, 45));
+        return hitPrefab;
+    }
+
+    private GameObject HitFX00Setup(float randomZRotation)
+    {
+        GameObject hitPrefab = PoolManager.Instance.Get("HitFX00Pool");
+        PoolManager.Instance.Return("HitFXCriticalPool", hitPrefab, 0.5f);
+        hitPrefab.transform.rotation = Quaternion.Euler(0, 0, randomZRotation);
+        return hitPrefab;
     }
 }
