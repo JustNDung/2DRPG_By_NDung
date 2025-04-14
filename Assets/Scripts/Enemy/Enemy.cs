@@ -7,6 +7,8 @@ using UnityEngine;
 [RequireComponent(typeof(EnemyStats))]
 [RequireComponent(typeof(EntityFX))]    
 [RequireComponent(typeof(ItemDrop))]
+[RequireComponent(typeof(AilmentApplier))]
+[RequireComponent(typeof(StatusHandler))]
 public class Enemy : Entity
 {
     [SerializeField] protected LayerMask whatIsPlayer;
