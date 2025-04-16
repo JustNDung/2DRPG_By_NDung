@@ -29,7 +29,7 @@ public class Enemy : Entity
 
     public float agroDistance = 2;
     public float attackCooldown = 1.5f;
-    public float lastTimeAttacked;
+    public float lastTimeAttacked = -200f;
     public float attackDistance = 2f;
     public EnemyStateMachine stateMachine { get; private set; } 
     public string lastAnimBoolName { get; private set; }

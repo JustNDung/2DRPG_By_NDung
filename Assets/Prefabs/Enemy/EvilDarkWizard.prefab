@@ -62,7 +62,7 @@ Rigidbody2D:
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDamping: 0
-  m_AngularDamping: 0.05
+  m_AngularDamping: 0
   m_GravityScale: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -258,7 +258,7 @@ MonoBehaviour:
   knockbackOffset: {x: 0.5, y: 2}
   knockbackDuration: 0.07
   groundCheck: {fileID: 7547601816516221183}
-  groundCheckDistance: 1
+  groundCheckDistance: 0.5
   wallCheck: {fileID: 7468977459321852486}
   wallCheckDistance: 1.5
   whatIsGround:
@@ -276,14 +276,26 @@ MonoBehaviour:
   idleTime: 2
   battleTime: 7
   agroDistance: 10
-  attackCooldown: 5
-  lastTimeAttacked: 0
-  attackDistance: 2
+  attackCooldown: 3
+  lastTimeAttacked: -200
+  attackDistance: 5.5
   idle: Idle
   move: Move
   attack: Attack
   stunned: Stunned
   jump: Jump
+  maxJumpHeight: 3.5
+  maxJumpTime: 0.75
+  jumpHeightMultiplier: 1.2
+  jumpSpeedMultiplier: 1.1
+  mutiplerIfFalling: 2
+  mutiplerIfNotFalling: 1
+  isJumping: 0
+  comboCounterStr: ComboCounter
+  comboCounter: 0
+  comboWindow: 2
+  specialAttackCooldown: 7
+  lastTimeSpecialAttacked: -200
 --- !u!1 &3185350621408613415
 GameObject:
   m_ObjectHideFlags: 0
