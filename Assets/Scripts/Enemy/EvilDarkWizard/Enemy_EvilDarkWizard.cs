@@ -37,6 +37,13 @@ public class Enemy_EvilDarkWizard : Enemy
     public bool isJumping = false;
     private Vector2 targetPosition; // Lưu vị trí đích
 
+    [Header("Attack Settings")]
+    public string comboCounterStr = "ComboCounter";
+    public int comboCounter;
+    public float comboWindow = 2;
+    public float specialAttackCooldown = 7f;
+    public float lastTimeSpecialAttacked = -200f;
+
     protected override void Awake()
     {
         base.Awake();

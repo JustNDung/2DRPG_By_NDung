@@ -70305,33 +70305,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 185635092}
     m_Modifications:
-    - target: {fileID: 1061337946552385224, guid: 1970ba404d5860f4d8c56e3ff10adf46, type: 3}
-      propertyPath: maxJumpHeight
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 1061337946552385224, guid: 1970ba404d5860f4d8c56e3ff10adf46, type: 3}
-      propertyPath: attackDistance
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 1061337946552385224, guid: 1970ba404d5860f4d8c56e3ff10adf46, type: 3}
-      propertyPath: speedMultiplier
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 1061337946552385224, guid: 1970ba404d5860f4d8c56e3ff10adf46, type: 3}
-      propertyPath: heightMultiplier
-      value: 0.5
-      objectReference: {fileID: 0}
     - target: {fileID: 1335085368634038120, guid: 1970ba404d5860f4d8c56e3ff10adf46, type: 3}
       propertyPath: m_Name
       value: EvilDarkWizard
-      objectReference: {fileID: 0}
-    - target: {fileID: 1554837009281354312, guid: 1970ba404d5860f4d8c56e3ff10adf46, type: 3}
-      propertyPath: m_GravityScale
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1554837009281354312, guid: 1970ba404d5860f4d8c56e3ff10adf46, type: 3}
-      propertyPath: m_AngularDamping
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7369874827543820651, guid: 1970ba404d5860f4d8c56e3ff10adf46, type: 3}
       propertyPath: m_LocalPosition.x

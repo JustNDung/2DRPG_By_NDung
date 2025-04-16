@@ -28,9 +28,13 @@ public class EDWBattleState : EnemyState
             }
         }
 
+        if (NormalAttack() && Vector2.Distance(player.transform.position, enemyEDW.transform.position) < enemyEDW.attackDistance) {
+            stateMachine.ChangeState(enemyEDW.attackState);
+        }
+
         if (enemyEDW.IsPlayerDetected()) {
-            if (CanAttack()) {
-                rb.linearVelocity = Vector2.zero;
+            if (SpecialAttack()) {
+                    
                 stateMachine.ChangeState(enemyEDW.jumpState);
             } 
         } else {
@@ -47,7 +51,16 @@ public class EDWBattleState : EnemyState
         base.Exit();
     }
 
-    private bool CanAttack() {
+    private bool SpecialAttack() {
+        if (Time.time >= enemyEDW.lastTimeSpecialAttacked + enemyEDW.specialAttackCooldown) {
+            enemyEDW.lastTimeSpecialAttacked = Time.time;
+            return true;
+        }
+
+        return false;
+    }
+
+    private bool NormalAttack() {
         if (Time.time >= enemyEDW.lastTimeAttacked + enemyEDW.attackCooldown) {
             enemyEDW.lastTimeAttacked = Time.time;
             return true;
