@@ -42,6 +42,7 @@ public class Enemy_EvilDarkWizard : Enemy
     public int comboCounter;
     public float specialAttackCooldown = 7f;
     public float lastTimeSpecialAttacked = -200f;
+    [SerializeField] private Vector3 specialAttackOffset;
 
     protected override void Awake()
     {
@@ -105,7 +106,7 @@ public class Enemy_EvilDarkWizard : Enemy
         if (!IsGroundedDetected()) return; // Chỉ nhảy khi đang đứng trên mặt đất
     
         isJumping = true;
-        targetPosition = target.position; // Lưu vị trí đích
+        targetPosition = target.position + specialAttackOffset * -facingDirection; // Lưu vị trí đích
         
         Vector2 startPos = transform.position;
         
