@@ -16,7 +16,7 @@ public class EDWAttackState : EnemyState
         base.Enter();
         player = PlayerManager.instance.player.transform;
 
-        if (enemyEDW.comboCounter > 1 || Time.time > enemyEDW.lastTimeAttacked + enemyEDW.comboWindow) {
+        if (enemyEDW.comboCounter > 1) {
             enemyEDW.comboCounter = 0;
         }
         enemyEDW.anim.SetInteger(enemyEDW.comboCounterStr, enemyEDW.comboCounter);
@@ -32,8 +32,6 @@ public class EDWAttackState : EnemyState
             }
         }
 
-
-
         if (triggerCalled) {
             stateMachine.ChangeState(enemyEDW.idleState);
         }
@@ -45,9 +43,7 @@ public class EDWAttackState : EnemyState
     public override void Exit()
     {
         base.Exit();
-
-        enemyEDW.lastTimeAttacked = Time.time;
-        //enemyEDW.StartCoroutine("BusyFor", 0.2f);
+    
         enemyEDW.comboCounter++;
     }
 }

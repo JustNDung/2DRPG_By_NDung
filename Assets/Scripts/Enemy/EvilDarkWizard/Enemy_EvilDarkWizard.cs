@@ -40,7 +40,6 @@ public class Enemy_EvilDarkWizard : Enemy
     [Header("Attack Settings")]
     public string comboCounterStr = "ComboCounter";
     public int comboCounter;
-    public float comboWindow = 2;
     public float specialAttackCooldown = 7f;
     public float lastTimeSpecialAttacked = -200f;
 
