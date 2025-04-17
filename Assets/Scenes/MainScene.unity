@@ -1115,7 +1115,7 @@ MonoBehaviour:
   unlocked: 0
   skillPrice: 0
   skillName: Parry with a mirage
-  skillDescription: 
+  skillDescription: You create a clone after parry.
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
   shouldBeUnlocked:
   - {fileID: 613255275}
@@ -53680,7 +53680,9 @@ MonoBehaviour:
   unlocked: 0
   skillPrice: 0
   skillName: Bullet sword
-  skillDescription: 
+  skillDescription: "Forged with speed and fury, this blade fires forward like a
+    bullet \u2014 slicing clean through anything in its path. No bounce. No mercy.
+    Just pure, unstoppable force."
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
   shouldBeUnlocked:
   - {fileID: 1627042623}
@@ -55102,7 +55104,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &185635092
 Transform:
   m_ObjectHideFlags: 0
@@ -60641,7 +60643,10 @@ MonoBehaviour:
   unlocked: 0
   skillPrice: 0
   skillName: Multiple mirage
-  skillDescription: 
+  skillDescription: 'Your mirage has 30% of your damage.
+
+    Your mirage can spawn
+    another mirage.'
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
   shouldBeUnlocked:
   - {fileID: 1306484096}
@@ -73065,7 +73070,7 @@ MonoBehaviour:
   unlocked: 0
   skillPrice: 0
   skillName: Parry - Hp/Energy
-  skillDescription: 
+  skillDescription: Restore HP after a successful parry.
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
   shouldBeUnlocked:
   - {fileID: 1583858672}
@@ -75640,7 +75645,7 @@ MonoBehaviour:
   unlocked: 0
   skillPrice: 500
   skillName: Dash - "Here I am"
-  skillDescription: 
+  skillDescription: Dash with a clone.
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
   shouldBeUnlocked:
   - {fileID: 1290670495}
@@ -83162,7 +83167,10 @@ MonoBehaviour:
   unlocked: 0
   skillPrice: 0
   skillName: Crystal
-  skillDescription: 
+  skillDescription: 'You create magic crystal which can do magical damage.
+
+    By
+    clicking again, you can teleport to your crystal.'
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
   shouldBeUnlocked: []
   shouldBeLocked: []
@@ -86120,7 +86128,9 @@ MonoBehaviour:
   unlocked: 0
   skillPrice: 0
   skillName: Chainsaw sword
-  skillDescription: 
+  skillDescription: "Throw it and watch it dance through the air \u2014 slicing enemies
+    before whooshing right back to your hand. This blade isn\u2019t just deadly\u2026
+    it\u2019s loyal."
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
   shouldBeUnlocked:
   - {fileID: 1627042623}
@@ -88792,7 +88802,10 @@ MonoBehaviour:
   unlocked: 0
   skillPrice: 0
   skillName: Controlled destruction
-  skillDescription: 
+  skillDescription: 'Crystal moves towards the enemy.
+
+    You can no longer teleport
+    to crystal.'
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
   shouldBeUnlocked:
   - {fileID: 1474376354}
@@ -89073,7 +89086,10 @@ MonoBehaviour:
   unlocked: 0
   skillPrice: 0
   skillName: Mirage blink
-  skillDescription: 
+  skillDescription: 'You leave your mirage instead of you when you blink.
+
+    [Only
+    one upgrade can be chosen]'
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
   shouldBeUnlocked:
   - {fileID: 868373496}
@@ -91845,7 +91861,7 @@ MonoBehaviour:
   unlocked: 0
   skillPrice: 5000
   skillName: Dash - "Actually here I am"
-  skillDescription: 
+  skillDescription: Dash with more clones??
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
   shouldBeUnlocked:
   - {fileID: 735962166}
@@ -92676,7 +92692,7 @@ MonoBehaviour:
   unlocked: 0
   skillPrice: 0
   skillName: Mutiple destruction
-  skillDescription: 
+  skillDescription: You can create up to 3 crystals at a time.
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
   shouldBeUnlocked:
   - {fileID: 1150481798}
@@ -93468,7 +93484,8 @@ MonoBehaviour:
   unlocked: 0
   skillPrice: 100
   skillName: Dash
-  skillDescription: 
+  skillDescription: Instantly surge forward in a burst of speed, dodging danger or
+    closing the gap. Blink, and you're already gone.
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
   shouldBeUnlocked: []
   shouldBeLocked: []
@@ -93723,7 +93740,12 @@ MonoBehaviour:
   unlocked: 0
   skillPrice: 0
   skillName: Time mirage
-  skillDescription: 
+  skillDescription: 'Your mirage can attack targets.
+
+    Your mirage has 30% off
+    your damage.
+
+'
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
   shouldBeUnlocked: []
   shouldBeLocked: []
@@ -94782,7 +94804,8 @@ MonoBehaviour:
   unlocked: 0
   skillPrice: 0
   skillName: Blackhole
-  skillDescription: 
+  skillDescription: You trap enemies in a blackhole which allows you to do tons of
+    damage.
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
   shouldBeUnlocked:
   - {fileID: 1306484096}
@@ -95646,7 +95669,8 @@ MonoBehaviour:
   unlocked: 0
   skillPrice: 500
   skillName: Bouncy sword
-  skillDescription: 
+  skillDescription: A sword that defies physics and expectations! With every strike,
+    it wobbles, wiggles, and bounces with unpredictable flair.
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
   shouldBeUnlocked:
   - {fileID: 1627042623}
@@ -95771,7 +95795,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1382560386
 Transform:
   m_ObjectHideFlags: 0
@@ -95996,7 +96020,12 @@ MonoBehaviour:
   unlocked: 0
   skillPrice: 0
   skillName: Aggresive mirage
-  skillDescription: 
+  skillDescription: 'Your mirage has 80% of your damage.
+
+    Your mirage can apply
+    on hit effects.
+
+    [Only one upgrade can be chosen]'
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
   shouldBeUnlocked:
   - {fileID: 1306484096}
@@ -101997,7 +102026,9 @@ MonoBehaviour:
   unlocked: 0
   skillPrice: 0
   skillName: Explosion
-  skillDescription: 
+  skillDescription: 'Crystal can explode.
+
+    [Only one upgrade can be chosen]'
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
   shouldBeUnlocked:
   - {fileID: 868373496}
@@ -102136,7 +102167,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 322639802}
-  currency: 10000
+  currency: 100000
 --- !u!4 &1475798627
 Transform:
   m_ObjectHideFlags: 0
@@ -103843,7 +103874,8 @@ MonoBehaviour:
   unlocked: 0
   skillPrice: 0
   skillName: Parry
-  skillDescription: 
+  skillDescription: "Time it right to deflect incoming attacks, leaving enemies staggered
+    and wide open. It\u2019s not defense \u2014 it\u2019s domination."
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
   shouldBeUnlocked: []
   shouldBeLocked: []
@@ -105453,7 +105485,8 @@ MonoBehaviour:
   unlocked: 0
   skillPrice: 0
   skillName: Crystal mirage
-  skillDescription: 
+  skillDescription: "You create crystal  instead of mirage. \nWith all it's qualities.\n[Only
+    one upgrade can be chosen]"
   lockedSkillColor: {r: 0.49411765, g: 0.4117647, b: 0.4117647, a: 1}
   shouldBeUnlocked:
   - {fileID: 1406672472}
@@ -146015,13 +146048,9 @@ PrefabInstance:
       propertyPath: m_Name
       value: EvilDarkWizard
       objectReference: {fileID: 0}
-    - target: {fileID: 1554837009281354312, guid: 1970ba404d5860f4d8c56e3ff10adf46, type: 3}
-      propertyPath: m_GravityScale
-      value: 10
-      objectReference: {fileID: 0}
     - target: {fileID: 7369874827543820651, guid: 1970ba404d5860f4d8c56e3ff10adf46, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -7.93
+      value: -2.02
       objectReference: {fileID: 0}
     - target: {fileID: 7369874827543820651, guid: 1970ba404d5860f4d8c56e3ff10adf46, type: 3}
       propertyPath: m_LocalPosition.y
@@ -146061,11 +146090,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8199900905655348800, guid: 1970ba404d5860f4d8c56e3ff10adf46, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8199900905655348800, guid: 1970ba404d5860f4d8c56e3ff10adf46, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
