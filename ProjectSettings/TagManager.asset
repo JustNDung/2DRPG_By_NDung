@@ -47,6 +47,9 @@ TagManager:
   - name: Ground
     uniqueID: 2383734681
     locked: 0
+  - name: Decoration Back
+    uniqueID: 3677500487
+    locked: 0
   - name: Checkpoint
     uniqueID: 4273976733
     locked: 0
@@ -64,6 +67,9 @@ TagManager:
     locked: 0
   - name: FX
     uniqueID: 3264679385
+    locked: 0
+  - name: Decoration Front
+    uniqueID: 2970528675
     locked: 0
   m_RenderingLayers:
   - Default
