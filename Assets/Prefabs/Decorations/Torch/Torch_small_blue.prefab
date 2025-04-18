@@ -46,7 +46,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b470db38cb5d7f248b95e7b00dc54819, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  boltCooldown: 2
+  minBoltCooldown: 5
+  maxBoltCooldown: 7
 --- !u!1 &3039638374115475758
 GameObject:
   m_ObjectHideFlags: 0

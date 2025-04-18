@@ -26,7 +26,7 @@ public class ShockEffect : AilmentEffect
 
     public override void EndEffect(GameObject target)
     {
-        
+        Debug.Log("⚡ Shock ended");
     }
 
     private void HitNearestTargetWithShockStrike(GameObject source)

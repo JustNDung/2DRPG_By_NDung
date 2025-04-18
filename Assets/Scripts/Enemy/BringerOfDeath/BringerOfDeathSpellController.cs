@@ -6,6 +6,16 @@ public class BringerOfDeathSpellController : MonoBehaviour
     [SerializeField] private Vector2 boxSize;
     [SerializeField] private LayerMask whatIsPlayer;
     private CharacterStats myStats;
+    private AilmentApplier ailmentApplier;
+
+    private void Awake()
+    {
+        ailmentApplier = GetComponent<AilmentApplier>();
+        if (ailmentApplier == null)
+        {
+            Debug.LogError("AilmentApplier not found on BringerOfDeathSpellController.");
+        }  
+    }
 
     public void SetupSpell(CharacterStats stats) {
         myStats = stats;
@@ -21,6 +31,7 @@ public class BringerOfDeathSpellController : MonoBehaviour
                 if (myStats.GetComponent<IDamageDealer>() != null)
                 {
                     myStats.DoDamage(player.GetComponent<CharacterStats>());
+                    ailmentApplier.ApplyTo(player.gameObject); // Apply ailment to the player
                 }
 
             }

@@ -63067,7 +63067,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   effects:
   - {fileID: 11400000, guid: b0385ad5150c4eb45b6d7dc9c8005389, type: 2}
-  - {fileID: 11400000, guid: ed8147a72b80a4041a9c32134597223a, type: 2}
   source: {fileID: 322639801}
 --- !u!4 &324106078 stripped
 Transform:
@@ -76617,13 +76616,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 792010688}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: -0.0008726012, w: 0.99999964}
+  m_LocalRotation: {x: 0, y: 0, z: -0.004363368, w: 0.9999905}
   m_LocalPosition: {x: 0.05, y: 1.13, z: -0.14954825}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 322639803}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -0.1}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -0.5}
 --- !u!199 &792010690
 ParticleSystemRenderer:
   serializedVersion: 6
@@ -96378,13 +96377,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1412282627}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0.0008726948, w: 0.99999964}
+  m_LocalRotation: {x: 0, y: 0, z: 0.004363274, w: 0.9999905}
   m_LocalPosition: {x: -0.1, y: 1.8500001, z: -0.14954825}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 322639803}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0.1}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0.5}
 --- !u!199 &1412282629
 ParticleSystemRenderer:
   serializedVersion: 6
