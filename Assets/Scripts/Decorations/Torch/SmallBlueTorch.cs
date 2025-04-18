@@ -1,0 +1,51 @@
+using UnityEngine;
+
+public class SmallBlueTorch : MonoBehaviour
+{
+    [SerializeField] private float boltCooldown;
+    private float boltCooldownTimer;
+    private Player player;
+
+    private void Start()
+    {
+        player = PlayerManager.instance.player;   
+    }
+
+    private void Update()
+    {
+        boltCooldownTimer -= Time.deltaTime;
+
+        if (boltCooldownTimer <= 0f)
+        {
+            boltCooldownTimer = boltCooldown;
+            // Do something here, like shooting a bolt or activating the torch
+            ShootBolt();
+        }   
+    }
+
+    private void ShootBolt()
+    {
+        GameObject bolt = PoolManager.Instance.Get("BoltPool"); // Get a bolt from the pool
+        if (bolt != null)
+        {
+            if (bolt.TryGetComponent<Bolt>(out Bolt boltComponent))
+            {
+                Vector2 shootingDirection = GetBoltShootingDirection(); // Get the shooting direction
+                boltComponent.SetupBolt(transform.position, shootingDirection); // Setup the bolt with position and velocity
+            }
+            else
+            {
+                Debug.LogError("Bolt component not found on the bolt GameObject.");
+            }
+        }
+    }
+
+    private Vector2 GetBoltShootingDirection()
+    {
+        Vector2 direction = player.transform.position - transform.position;
+        direction.Normalize(); // Normalize the direction vector to get a unit vector
+        return direction; // Return the normalized direction vector
+    }
+
+
+}

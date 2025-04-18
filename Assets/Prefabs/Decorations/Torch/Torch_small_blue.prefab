@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7465100515774653533}
+  - component: {fileID: 765363512529716701}
   m_Layer: 0
   m_Name: Torch_small_blue
   m_TagString: Untagged
@@ -33,6 +34,19 @@ Transform:
   - {fileID: 3007749493172373889}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &765363512529716701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2086895112061924512}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b470db38cb5d7f248b95e7b00dc54819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  boltCooldown: 2
 --- !u!1 &3039638374115475758
 GameObject:
   m_ObjectHideFlags: 0
