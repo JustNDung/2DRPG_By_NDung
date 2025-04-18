@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class Player : Entity
 {
+    [SerializeField] private float crystalSkillPhaseWindow = 2f;
+    private float crystalSkillPhaseWindowTimer;
     public GameObject sword; 
     public SkillManager skillManager;
     public PlayerFX playerFX { get; private set; }
@@ -98,8 +100,17 @@ public class Player : Entity
         stateMachine.currentState.Update();
         CheckForDashInput();
 
+        crystalSkillPhaseWindowTimer -= Time.deltaTime;
+
         if (Input.GetKeyDown(KeyCode.F) && skillManager.crystal.crystalUnlocked) {
-            skillManager.crystal.CanUseSkill();
+            skillManager.crystal.UseSkill();
+            
+            crystalSkillPhaseWindowTimer = crystalSkillPhaseWindow;
+
+            if (crystalSkillPhaseWindowTimer < 0) {
+                skillManager.crystal.CanUseSkill();
+            }
+
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha1)) {
@@ -152,7 +163,8 @@ public class Player : Entity
             return;
         }
 
-        if (Input.GetKeyDown(KeyCode.LeftShift) && SkillManager.instance.dash.CanUseSkill()) {
+        if (Input.GetKeyDown(KeyCode.LeftShift) && skillManager.dash.CanUseSkill()) {
+            skillManager.dash.UseSkill();
             dashDir = Input.GetAxisRaw("Horizontal");
             if (dashDir == 0) {
                 dashDir = facingDirection;
