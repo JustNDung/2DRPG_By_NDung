@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: Shock
   m_EditorClassIdentifier: 
   ailmentType: 3
-  duration: 0
+  duration: 1.5
   tickInterval: 1
   shockedDetectedRadius: 25
   shockStrikePrefab: {fileID: 4268879827457491755, guid: 6b892129566ea9d45b5d5ea1ad51d72d, type: 3}
   shockDamage: 25
-  shockDamagePercent: 0.1

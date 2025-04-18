@@ -6,6 +6,7 @@ public class FireBallController : MonoBehaviour
     private AilmentApplier ailmentApplier;
     private Rigidbody2D rb;
     private float xVelocity;
+    private CharacterStats myStats;
     [SerializeField] private float fireBallLifeTime = 5f; // Thời gian sống của Fireball
 
     private void Awake()
@@ -19,9 +20,11 @@ public class FireBallController : MonoBehaviour
         }
     }
 
-    public void SetupFireball(Vector3 fireballPos, float xVelocity)
+    public void SetupFireball(Vector3 fireballPos, float xVelocity, CharacterStats myStats)
     {
+        this.myStats = myStats;
         this.xVelocity = xVelocity; // Lưu xVelocity vào biến
+
 
         transform.position = fireballPos; // Đặt vị trí của Fireball
         PoolManager.Instance.Return("FireballPool", gameObject, fireBallLifeTime);

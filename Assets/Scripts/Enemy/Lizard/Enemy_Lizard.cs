@@ -64,7 +64,7 @@ public class Enemy_Lizard : Enemy
         Vector3 fireballPos = transform.position + facingDirection * fireBallOffset;
 
         if (fireball.TryGetComponent(out FireBallController fireballController)) {
-            fireballController.SetupFireball(fireballPos, xVelocity * facingDirection);
+            fireballController.SetupFireball(fireballPos, xVelocity * facingDirection, characterStats);
         }
 
     }

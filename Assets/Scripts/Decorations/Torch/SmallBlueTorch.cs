@@ -2,7 +2,8 @@ using UnityEngine;
 
 public class SmallBlueTorch : MonoBehaviour
 {
-    [SerializeField] private float boltCooldown;
+    [SerializeField] private float minBoltCooldown;
+    [SerializeField] private float maxBoltCooldown;
     private float boltCooldownTimer;
     private Player player;
 
@@ -17,7 +18,7 @@ public class SmallBlueTorch : MonoBehaviour
 
         if (boltCooldownTimer <= 0f)
         {
-            boltCooldownTimer = boltCooldown;
+            boltCooldownTimer = Random.Range(minBoltCooldown, maxBoltCooldown); // Reset the cooldown timer
             // Do something here, like shooting a bolt or activating the torch
             ShootBolt();
         }   
