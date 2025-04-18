@@ -1,6 +1,11 @@
 using UnityEngine;
 public class PoolBootstrap : MonoBehaviour
 {
+    [Header("Bolt")]
+    [SerializeField] private GameObject bolt;
+    [SerializeField] private string boltPoolName = "BoltPool";
+    [SerializeField] private int boltPoolSize = 15;
+
     [Header("Fireball")]
     [SerializeField] private GameObject fireball;
     [SerializeField] private string fireballPoolName = "FireballPool";
@@ -35,6 +40,7 @@ public class PoolBootstrap : MonoBehaviour
     [SerializeField] private GameObject playerClone;
     [SerializeField] private string playerClonePoolName = "PlayerClonePool";
     [SerializeField] private int playerClonePoolSize = 5;
+
     [Header("PlayerAfterImage")]
     [SerializeField] private GameObject playerAfterImage;
     [SerializeField] private string playerAfterImagePoolName = "PlayerAfterImagePool";
@@ -42,6 +48,7 @@ public class PoolBootstrap : MonoBehaviour
 
     void Start()
     {
+        PoolManager.Instance.CreatePool(boltPoolName, bolt, boltPoolSize);
         PoolManager.Instance.CreatePool(fireballPoolName, fireball, fireballPoolSize);
         PoolManager.Instance.CreatePool(arrowPoolName, arrow, arrowPoolSize);
 

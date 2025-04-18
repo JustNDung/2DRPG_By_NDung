@@ -15,4 +15,4 @@ MonoBehaviour:
   ailmentType: 1
   duration: 5
   tickInterval: 1
-  slowAmount: 0.1
+  slowAmount: 0.5
