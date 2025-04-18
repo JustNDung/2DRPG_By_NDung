@@ -34,6 +34,7 @@ public class PlayerBlackHoleState : PlayerState
             {
                 if (player.skillManager.blackHole.CanUseSkill())
                 {
+                    player.skillManager.blackHole.UseSkill();
                     skillUsed = true;
                 }
             }
