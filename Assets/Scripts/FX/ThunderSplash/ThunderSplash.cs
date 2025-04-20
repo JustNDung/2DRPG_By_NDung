@@ -1,9 +1,7 @@
 using UnityEngine;
 
-public class ThunderSplash : MonoBehaviour
+public class ThunderSplash : MonoBehaviour  
 {
-    [SerializeField] private float damageInterval = 0.2f;
-
     private AilmentApplier ailmentApplier;
     [SerializeField] private float thunderSplashLifeTime = 0.5f;
     private CharacterStats sourceStats; // Stats of the entity that created the thunder splash

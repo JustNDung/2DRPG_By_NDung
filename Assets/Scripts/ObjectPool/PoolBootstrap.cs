@@ -9,7 +9,7 @@ public class PoolBootstrap : MonoBehaviour
     [Header("ThunderSplash")]
     [SerializeField] private GameObject thunderSplash;
     [SerializeField] private string thunderSplashPoolName = "ThunderSplashPool";
-    [SerializeField] private int thunderSplashPoolSize = 5;
+    [SerializeField] private int thunderSplashPoolSize = 10;
     [Header("Bolt")]
     [SerializeField] private GameObject bolt;
     [SerializeField] private string boltPoolName = "BoltPool";
