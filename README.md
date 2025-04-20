@@ -1,4 +1,4 @@
-# 🎮 Role-Playing Game 
+# 🎮 2DRPG Game 
 
 [![Unity Version](https://img.shields.io/badge/Unity-2022.3%2B-blue.svg)](https://unity.com/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
