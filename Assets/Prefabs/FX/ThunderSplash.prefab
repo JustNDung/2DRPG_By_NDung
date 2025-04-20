@@ -91,8 +91,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf4ce6891da92004dac4be1a69f588a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  effects:
-  - {fileID: 0}
+  effects: []
   source: {fileID: 0}
 --- !u!114 &9213096647080270904
 MonoBehaviour:

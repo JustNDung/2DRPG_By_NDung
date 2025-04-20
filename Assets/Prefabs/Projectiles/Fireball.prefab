@@ -106,7 +106,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 772159143
-  m_SortingLayer: 7
+  m_SortingLayer: 8
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: c7e070768b2753447b7af0a930a5b799, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -167,6 +167,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d90bc16bd229a9349ba6ffa71e7e5164, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  damage: 10
   fireBallLifeTime: 3
 --- !u!95 &1946220330416575425
 Animator:
@@ -202,5 +203,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf4ce6891da92004dac4be1a69f588a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  effects: []
+  effects:
+  - {fileID: 11400000, guid: b0385ad5150c4eb45b6d7dc9c8005389, type: 2}
   source: {fileID: 0}
