@@ -91,7 +91,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf4ce6891da92004dac4be1a69f588a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  effects: []
+  effects:
+  - {fileID: 0}
   source: {fileID: 0}
 --- !u!114 &9213096647080270904
 MonoBehaviour:
@@ -105,7 +106,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce49d8dbf438f2f45b36ee728af306f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damageInterval: 0.2
   thunderSplashLifeTime: 1
 --- !u!212 &-7073053883890827240
 SpriteRenderer:
