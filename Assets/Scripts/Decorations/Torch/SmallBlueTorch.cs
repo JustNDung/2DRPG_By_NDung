@@ -2,14 +2,18 @@ using UnityEngine;
 
 public class SmallBlueTorch : MonoBehaviour
 {
+    [SerializeField] private GameObject sourceDamage;
     [SerializeField] private float minBoltCooldown;
     [SerializeField] private float maxBoltCooldown;
     private float boltCooldownTimer;
     private Player player;
+    private CharacterStats stats;
 
     private void Start()
     {
         player = PlayerManager.instance.player;   
+        stats = sourceDamage.GetComponent<CharacterStats>();
+        boltCooldownTimer = Random.Range(minBoltCooldown, maxBoltCooldown); // Initialize the cooldown timer
     }
 
     private void Update()
@@ -32,7 +36,7 @@ public class SmallBlueTorch : MonoBehaviour
             if (bolt.TryGetComponent<Bolt>(out Bolt boltComponent))
             {
                 Vector2 shootingDirection = GetBoltShootingDirection(); // Get the shooting direction
-                boltComponent.SetupBolt(transform.position, shootingDirection); // Setup the bolt with position and velocity
+                boltComponent.SetupBolt(transform.position, shootingDirection, stats); // Setup the bolt with position and velocity
             }
             else
             {

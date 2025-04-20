@@ -6,7 +6,7 @@ public class FireBallController : MonoBehaviour
     private AilmentApplier ailmentApplier;
     private Rigidbody2D rb;
     private float xVelocity;
-    private CharacterStats myStats;
+    private CharacterStats stats;
     [SerializeField] private float fireBallLifeTime = 5f; // Thời gian sống của Fireball
 
     private void Awake()
@@ -20,9 +20,9 @@ public class FireBallController : MonoBehaviour
         }
     }
 
-    public void SetupFireball(Vector3 fireballPos, float xVelocity, CharacterStats myStats)
+    public void SetupFireball(Vector3 fireballPos, float xVelocity, CharacterStats stats)
     {
-        this.myStats = myStats;
+        this.stats = stats;
         this.xVelocity = xVelocity; // Lưu xVelocity vào biến
 
 
@@ -38,7 +38,7 @@ public class FireBallController : MonoBehaviour
     {
         if (other.gameObject.layer == LayerMask.NameToLayer("Player"))
         {
-            other.gameObject.GetComponent<CharacterStats>()?.TakeDamage(damage);
+            stats.DoDamage(other.GetComponent<CharacterStats>()); // Gọi phương thức DoDamage trên stats
             ailmentApplier.ApplyTo(other.gameObject);
             PoolManager.Instance.Return("FireballPool", gameObject, 0);
         }
