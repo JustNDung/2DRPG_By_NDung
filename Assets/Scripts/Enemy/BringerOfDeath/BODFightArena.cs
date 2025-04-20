@@ -16,9 +16,11 @@ public class BODFightArena : MonoBehaviour
             Debug.LogError("No states defined!");
             return;
         }
+        currentStateIndex = Random.Range(0, states.Count);
+        stateTimer = Mathf.Infinity;
 
         // Kích hoạt state đầu tiên
-        ActivateState(currentStateIndex);
+        // ActivateState(currentStateIndex);
     }
 
     private void Update()
@@ -34,9 +36,10 @@ public class BODFightArena : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.GetComponent<Player>() != null)
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Player"))
         {
             bodBoss.GetComponent<Enemy_BringerOfDeath>().bostFightBegun = true;
+            ActivateState(currentStateIndex);
         }
     }
 

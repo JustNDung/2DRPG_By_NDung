@@ -69,12 +69,12 @@ public class Enemy_Slime : Enemy
     {
         base.Die();
         stateMachine.ChangeState(deadState);
-        slimePool.Return(gameObject, 1);
-
+        
         if (slimeType == SlimeType.Small) {
             return;
         }
 
+        slimePool.Return(gameObject, 1);
         CreateSlime(slimeToCreate, slimePrefab);
     }
 
@@ -90,9 +90,8 @@ public class Enemy_Slime : Enemy
     }
 
     public void SetupSlime(int facingDir) {
- 
         if (facingDir != facingDirection) {
-            Flip();
+            Invoke(nameof(DelayedFlip), 0.1f);
         }
         float xVelocity = Random.Range(minCreationVelocity.x, maxCreationVelocity.x);
         float yVelocity = Random.Range(minCreationVelocity.y, maxCreationVelocity.y);
@@ -103,9 +102,17 @@ public class Enemy_Slime : Enemy
         Invoke(nameof(CancelKnockback), 1.5f);
     }
 
+    private void DelayedFlip()
+    {
+        Flip();
+    }
+
     private void CancelKnockback() {
         isKnocked = false;
     }
 
     
+
+    
 }
+

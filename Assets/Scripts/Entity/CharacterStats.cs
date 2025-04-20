@@ -134,6 +134,7 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
     public virtual void DoMagicalDamage(CharacterStats target)
     {
         float totalMagicalDamage = CalculateTotalMagicalDamage(target);
+        ailmentApplier.ApplyTo(target.gameObject);
         target.TakeDamage(totalMagicalDamage);
     }
 

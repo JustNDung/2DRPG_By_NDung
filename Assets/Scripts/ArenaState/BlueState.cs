@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class BlueState : StateInfo
 {
-    private void OnEable()
+    private void OnEnable()
     {
         ActivateAll();
     }
