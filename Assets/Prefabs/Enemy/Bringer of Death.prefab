@@ -5270,7 +5270,7 @@ MonoBehaviour:
     baseValue: 0
     modifiers: []
   magicalDamage:
-    baseValue: 0
+    baseValue: 50
     modifiers: []
   critChance:
     baseValue: 0

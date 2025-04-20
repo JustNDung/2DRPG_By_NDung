@@ -119,7 +119,7 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
             criticalStrike = true;
         }
 
-        entityFX.CreateHitFX(target.transform, criticalStrike);
+        target.GetComponent<EntityFX>().CreateHitFX(target.transform, criticalStrike);
 
         target.TakeDamage(totalPhysicalDamage);
     }
@@ -135,7 +135,6 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
     {
         float totalMagicalDamage = CalculateTotalMagicalDamage(target);
         target.TakeDamage(totalMagicalDamage);
-        ailmentApplier.ApplyTo(target.gameObject);
     }
 
     private float CalculateTotalMagicalDamage(CharacterStats target)

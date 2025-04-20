@@ -46,6 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b470db38cb5d7f248b95e7b00dc54819, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sourceDamage: {fileID: 3013997087200423681, guid: cf60b9504b2c4d94d9d9e005e9610aa8, type: 3}
   minBoltCooldown: 5
   maxBoltCooldown: 7
 --- !u!1 &3039638374115475758

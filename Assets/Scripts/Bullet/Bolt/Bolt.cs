@@ -7,6 +7,7 @@ public class Bolt : MonoBehaviour
     private Rigidbody2D rb;
     [SerializeField] private float speed;
     private Vector2 direction;
+    private CharacterStats stats;
     [SerializeField] private float boltLifeTime = 5f; // Thời gian sống của Fireball
 
     private void Awake()
@@ -20,11 +21,12 @@ public class Bolt : MonoBehaviour
         }
     }
 
-    public void SetupBolt(Vector3 fireballPos, Vector2 direction)
+    public void SetupBolt(Vector3 fireballPos, Vector2 direction, CharacterStats stats)
     {
         this.direction = direction; // Lưu hướng bắn
+        this.stats = stats; // Lưu thông tin của nhân vật bắn 
 
-        transform.position = fireballPos; // Đặt vị trí của Fireball
+        transform.position = fireballPos; // Đặt vị trí 
         Rotate(); // Quay Fireball theo hướng bắn
         PoolManager.Instance.Return("BoltPool", gameObject, boltLifeTime);
     }
@@ -43,7 +45,7 @@ public class Bolt : MonoBehaviour
     {
         if (other.gameObject.layer == LayerMask.NameToLayer("Player"))
         {
-            other.gameObject.GetComponent<CharacterStats>()?.TakeDamage(damage);
+            stats.DoDamage(other.GetComponent<CharacterStats>()); // Gọi hàm DoDamage từ CharacterStats
             ailmentApplier.ApplyTo(other.gameObject);
             PoolManager.Instance.Return("BoltPool", gameObject, 0);
         }
