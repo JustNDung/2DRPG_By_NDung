@@ -10,6 +10,7 @@ public class LevelFloor : MonoBehaviour
     private Coroutine blinkCoroutine;
     private bool isPlayingForward = false;
     private bool isAnimating = false; // Thêm biến để kiểm tra animation đang chạy
+    private bool triggered;
 
     [SerializeField] private Sprite initialSR;
     [SerializeField] private Sprite finalSR;
@@ -27,19 +28,18 @@ public class LevelFloor : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.layer == LayerMask.NameToLayer("Player")) {
+            triggered = true;
             if (blinkCoroutine == null)
                 blinkCoroutine = StartCoroutine(BlinkText());
         }
     }
 
-    private void OnTriggerStay2D(Collider2D collision)
+    private void Update()
     {
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Player") && Input.GetKeyDown(KeyCode.E) && !isAnimating) {
-            anim.enabled = true;
+        if (Input.GetKeyDown(KeyCode.E) && triggered && !isAnimating) {
             isPlayingForward = !isPlayingForward;
+            anim.enabled = true;
             anim.SetBool(animBoolParam, isPlayingForward);
-            
-            // Bắt đầu coroutine để kiểm tra khi animation kết thúc
             StartCoroutine(WaitForAnimationToComplete());
         }
     }
@@ -61,6 +61,7 @@ public class LevelFloor : MonoBehaviour
     private void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.gameObject.layer == LayerMask.NameToLayer("Player")) {
+            triggered = false;
             if (blinkCoroutine != null) {
                 StopCoroutine(blinkCoroutine);
                 blinkCoroutine = null;
