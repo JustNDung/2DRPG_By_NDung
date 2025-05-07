@@ -36,7 +36,7 @@ public class LevelFloor : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.E) && triggered && !isAnimating) {
+        if (Input.GetKeyDown(KeyCode.E)) {
             isPlayingForward = !isPlayingForward;
             anim.enabled = true;
             anim.SetBool(animBoolParam, isPlayingForward);
@@ -52,7 +52,7 @@ public class LevelFloor : MonoBehaviour
         yield return new WaitForSeconds(anim.GetCurrentAnimatorStateInfo(0).length);
         
         // Cập nhật sprite sau khi animation hoàn thành
-        sr.sprite = isPlayingForward ? finalSR : initialSR;
+        sr.sprite = isPlayingForward ? initialSR : finalSR;
         
         isAnimating = false;
         anim.enabled = false;
