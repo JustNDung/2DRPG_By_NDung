@@ -4,80 +4,125 @@ using System.Collections;
 
 public class LevelFloor : MonoBehaviour
 {
-    private Animator anim;
-    private SpriteRenderer sr;
-    [SerializeField] private TextMeshPro tipText;
-    private Coroutine blinkCoroutine;
-    private bool isPlayingForward = false;
-    private bool isAnimating = false; // Thêm biến để kiểm tra animation đang chạy
-    private bool triggered;
+    [Header("Prompt Text")]
+    [SerializeField] private TextMeshPro promptText;
+    private Color blinkColor;
+    private Color defaultColor;
 
-    [SerializeField] private Sprite initialSR;
-    [SerializeField] private Sprite finalSR;
-    [SerializeField] private string animBoolParam = "isOpen"; // Thay đổi thành tham số bool
-
-    private void Awake()
+    [Space]
+    private Player player;
+    [SerializeField] private float detectionRange = 3f;
+    
+    private Animator animator;
+    private SpriteRenderer spriteRenderer;
+    [SerializeField] private Sprite defaultSprite;
+    [SerializeField] private Sprite alternateSprite;
+    
+    private bool isPlayerNear = false;
+    private bool isAnimationInProgress = false;
+    private bool isEnabled = false;
+    
+    void Start()
     {
-        anim = GetComponentInChildren<Animator>();
-        sr = GetComponentInChildren<SpriteRenderer>();
-
-        anim.enabled = false;
-        sr.sprite = initialSR;
+        animator = GetComponentInChildren<Animator>();
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        
+        player = PlayerManager.instance.player;
+        
+        SetupPromptText();
+            
+        // Đảm bảo animator bị vô hiệu hóa khi bắt đầu
+        animator.enabled = false;
+        
+        // Thiết lập sprite mặc định    
+        spriteRenderer.sprite = defaultSprite;
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Player")) {
-            triggered = true;
-            if (blinkCoroutine == null)
-                blinkCoroutine = StartCoroutine(BlinkText());
-        }
-    }
-
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.E)) {
-            isPlayingForward = !isPlayingForward;
-            anim.enabled = true;
-            anim.SetBool(animBoolParam, isPlayingForward);
-            StartCoroutine(WaitForAnimationToComplete());
-        }
+    void SetupPromptText() {
+        defaultColor = promptText.color;
+        blinkColor = promptText.color;
+        promptText.enabled = false;
     }
     
-    private IEnumerator WaitForAnimationToComplete()
+    void Update()
     {
-        isAnimating = true;
-        
-        // Đợi cho animation hoàn thành (điều chỉnh thời gian phù hợp với animation của bạn)
-        yield return new WaitForSeconds(anim.GetCurrentAnimatorStateInfo(0).length);
-        
-        // Cập nhật sprite sau khi animation hoàn thành
-        sr.sprite = isPlayingForward ? initialSR : finalSR;
-        
-        isAnimating = false;
-        anim.enabled = false;
-    }
-    
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Player")) {
-            triggered = false;
-            if (blinkCoroutine != null) {
-                StopCoroutine(blinkCoroutine);
-                blinkCoroutine = null;
-
-                tipText.enabled = false; 
-                anim.enabled = false;
+        // Kiểm tra nếu người chơi ở gần
+        if (player != null && Vector3.Distance(player.transform.position, transform.position) <= detectionRange)
+        {
+            promptText.enabled = true;
+            BlinkText();
+            if (!isPlayerNear)
+            {
+                isPlayerNear = true;
+            }
+            
+            // Kiểm tra nếu người chơi nhấn phím E và không có animation đang chạy
+            if (Input.GetKeyDown(KeyCode.E) && !isAnimationInProgress)
+            {
+                ToggleFloorState();
+            }
+        }
+        else
+        {
+            promptText.enabled = false;
+            if (isPlayerNear)
+            {
+                isPlayerNear = false;
             }
         }
     }
 
-    private IEnumerator BlinkText()
+    private void BlinkText()
     {
-        while (true)
+        // Sử dụng Mathf.PingPong để thay đổi alpha qua lại
+        blinkColor.a = Mathf.Round(Mathf.PingPong(Time.unscaledTime * 2.0f, 1));
+    
+        // Gán alpha mới cho text
+        promptText.color = blinkColor;
+    }
+    
+    void ToggleFloorState()
+    {
+        isAnimationInProgress = true;
+        
+        // Bật animator
+        animator.enabled = true;
+        
+        // Chạy animation tương ứng dựa trên trạng thái hiện tại
+        if (!isEnabled)
         {
-            tipText.enabled = !tipText.enabled;
-            yield return new WaitForSeconds(0.5f);
+            animator.SetTrigger("enable");
+            StartCoroutine(WaitForAnimationToComplete());
         }
+        else
+        {
+            animator.SetTrigger("disable");
+            StartCoroutine(WaitForAnimationToComplete());
+        }
+    }
+    
+    IEnumerator WaitForAnimationToComplete()
+    {
+        // Đợi cho animation hoàn thành
+        AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+        float animationLength = stateInfo.length;
+        
+        yield return new WaitForSeconds(animationLength);
+        
+        // Sau khi animation hoàn thành, cập nhật trạng thái và sprite
+        isEnabled = !isEnabled;
+        spriteRenderer.sprite = isEnabled ? alternateSprite : defaultSprite;
+        
+        // Tắt animator sau khi animation hoàn thành
+        animator.enabled = false;
+        isAnimationInProgress = false;
+    }
+    
+    
+    void OnDrawGizmosSelected()
+    {
+        // Hiển thị phạm vi phát hiện trong Scene view
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, detectionRange);
     }
 }
