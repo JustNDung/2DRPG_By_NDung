@@ -10,10 +10,10 @@ public class UI_MainMenu : MonoBehaviour
     [SerializeField] private UI_FadeScene fadeScene;
     [SerializeField] private float fadeOutDelay = 1.5f;
 
-    private void Start() {
-        if (!SaveManager.instance.HasSavedData()) {
-            continueButton.SetActive(false);
-        }
+    private void Awake() {
+        var expedition = new GameObject("Ashfall").AddComponent<Ashfall.ExpeditionPlayer>();
+        expedition.Initialize(sceneName);
+        gameObject.SetActive(false);
     }
 
     public void ContinueGame() {
