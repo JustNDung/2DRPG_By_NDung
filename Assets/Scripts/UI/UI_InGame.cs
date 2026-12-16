@@ -23,9 +23,22 @@ public class UI_InGame : MonoBehaviour
     private void Start()
     {
         skills = SkillManager.instance;
+        var counter = currentSouls.rectTransform;
+        counter.anchoredPosition = new Vector2(-36, counter.anchoredPosition.y);
+        // Four skills share a layout group. The two smaller slots are its siblings.
+        Dock(dashImage.transform.parent.parent as RectTransform, 0);
+        Dock(parryImage.transform.parent as RectTransform, -258);
+        Dock(flaskImage.transform.parent as RectTransform, 258);
         if (playerStats == null) return;
         playerStats.onHealthChanged += UpdateHealthUI;
         UpdateHealthUI();
+    }
+
+    private void Dock(RectTransform slot, float x)
+    {
+        if (slot == null || slot.parent != transform) return;
+        slot.anchorMin = slot.anchorMax = new Vector2(.5f, 0);
+        slot.anchoredPosition = new Vector2(x, 78);
     }
 
     private void OnDestroy()

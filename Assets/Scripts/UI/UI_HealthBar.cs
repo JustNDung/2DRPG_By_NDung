@@ -1,21 +1,18 @@
-using System;
 using UnityEngine;
 using UnityEngine.UI;
 public class UI_HealthBar : MonoBehaviour
 {
-    private Entity entity => GetComponentInParent<Entity>();
-    private CharacterStats characterStats => GetComponentInParent<CharacterStats>();
+    private Entity entity;
+    private CharacterStats characterStats;
     private RectTransform rectTransform;
     private Slider slider;
 
-    private void Start()
+    private void Awake()
     {
-        slider = GetComponentInChildren<Slider>();
+        entity = GetComponentInParent<Entity>();
+        characterStats = GetComponentInParent<CharacterStats>();
+        slider = GetComponentInChildren<Slider>(true);
         rectTransform = GetComponent<RectTransform>();
-        
-        entity.onFlipped += FlipUI;
-        characterStats.onHealthChanged += UpdateHealthUI;
-        UpdateHealthUI();
     }
     
     private void UpdateHealthUI()
@@ -43,7 +40,10 @@ public class UI_HealthBar : MonoBehaviour
         if (entity != null)
             entity.onFlipped += FlipUI;
             
-        if (characterStats != null)
+        if (characterStats != null && slider != null)
+        {
             characterStats.onHealthChanged += UpdateHealthUI;
+            UpdateHealthUI();
+        }
     }
 }
