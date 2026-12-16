@@ -1,207 +1,76 @@
-# 🎮 2DRPG Game 
+﻿# Ashfall — The Ninth Gate
 
-[![Unity Version](https://img.shields.io/badge/Unity-2022.3%2B-blue.svg)](https://unity.com/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+A 2D action RPG by NDung. **Expedition** is a nine-room, seed-based challenge. **Campaign** opens the original castle adventure, with its skill tree, crafting, equipment, checkpoints and Bringer of Death fight.
 
-> An epic 2D action RPG built with Unity featuring dynamic boss battles, magical items, and stunning environmental effects! ⚔️
+![Moonlit title screen with the warrior above the castle](docs/title.png)
 
-![Gameplay Preview](Assets/Graphics/preview.gif)
+## Play on Windows
 
-## ✨ Features
+Open `Builds/Ashfall-Win64/Ashfall.exe` in the release workspace or extract the entire `Builds/Ashfall-Win64.zip` archive first. Keep the executable, data folder, DLLs and Mono runtime together. Builds are local artifacts excluded from Git.
 
-### ⚔️ Player Combat System
-#### Core Combat Abilities
-- 🗡️ **Primary Attack**: Basic sword combat
-- 🛡️ **Counter Attack**: Defensive combat maneuvers
-- 🎯 **Sword Throw**: Projectile weapon mechanics
-- ⚡ **Black Hole**: Special area control ability
-- 🔄 **Sword Catch**: Dynamic weapon recovery system
+Press **Enter** on Start expedition. Type up to six digits on the title screen to set a seed or press **R** to reroll. Try **135790**. Repeating the seed and route choices reproduces the layout and equipment offers in this build.
 
-#### Movement Abilities
-- 💨 **Dash**: Quick evasive maneuvers
-- 🦘 **Wall Jump**: Vertical traversal
-- 🏃 **Wall Slide**: Strategic positioning
-- 🌟 **Air Control**: Mid-air maneuverability
-- 🏃‍♂️ **Ground Movement**: Precise character control
+| Expedition input | Action |
+| --- | --- |
+| A / D or left / right | Move |
+| Space | Jump. Hold for height, release for a shorter jump. |
+| S + Space | Drop through a platform |
+| J or left mouse | Hold for a three-hit combo, including in midair |
+| Shift | Dash. Pass through a foe winding up under a red **!** to interrupt, reset dash and gain 40 charge. |
+| K or right mouse | Spend 100 charge to hit nearby foes and clear projectiles |
+| E | Cross the glowing gate after defeating all foes |
+| Escape | Pause, inspect relics, change sound or reduce motion |
+| Arrows / WASD, Enter or click | Navigate and choose |
 
-#### State System
-Advanced state machine managing:
-- 🎮 Combat states
-- 🏃‍♂️ Movement states
-- 🌟 Special ability states
-- 💫 Animation transitions
+Green vials on high platforms give 18 health and 25 charge. Small red arrows point toward enemies outside the camera. Jump over the floor vents as their red warning spikes rise. After the opening room, look for gates on raised platforms.
 
-### 👿 Enemy System
-#### Bringer of Death Boss
-A formidable boss with complex AI and multiple battle states:
-- 🗡️ **Attack State**: Executes melee combat sequences
-- 🌟 **Spell Cast State**: Unleashes powerful magical attacks
-- ⚡ **Teleport State**: Strategic positioning and surprise attacks
-- ⚔️ **Battle State**: Manages overall combat flow and strategy
-- 💀 **Death State**: Handles defeat sequence and rewards
-- 🧘 **Idle State**: Recovery and preparation phases
+## Choose a route
 
-Special Abilities:
-- 🎯 Precision targeting system
-- 🌀 Area-of-effect spells
-- ⚡ Thunder-based attacks
-- 🔮 Teleportation mechanics
-- 🛡️ Dynamic difficulty scaling
+After each of the first eight rooms, **Refuge** restores 22 HP and equips one relic. **Peril** adds a Lamplost to the next room and equips two copies. Ranks stack until death, victory or leaving the run. Retry starts fresh with the same seed. Expeditions are session-only and do not write the campaign save.
 
-### 💎 Magical Items
-Collect and use powerful artifacts:
-- ⚡ Thunder Strike
-- ❄️ Ice and Fire
-- 🌀 Freeze Enemies
-- 💚 Healing
-- ⭐ Buff System
-- 🎯 Status Ailments
+| Region | Gatekeeper | What to watch |
+| --- | --- | --- |
+| Russet Hollow | Thorn Warden | Jump or counter the lunge. Watch for low waves after impact. |
+| The Drowned Ward | Tide Oracle | Cross the fan of orbs and track the Oracle after a blink. |
+| Cinder Spire | Cinder Regent | Move out of marked columns. Below half health three columns ignite together. |
 
-### 🏟️ Dynamic Arenas
-Epic battle environments:
-- 🌊 Blue state with ethereal effects
-- 🔥 Fire state with thunder attacks
-- 🎮 Interactive state system
+![Tide Oracle begins a cast under the moon](docs/battle5-102.png)
 
-### 🛠️ Technical Features
-- ♻️ Object pooling for smooth performance
-- 🤖 State machine for intelligent AI
-- 📦 Scriptable Objects for flexible item system
-- 🎨 Universal Render Pipeline (URP)
-- 🎮 Customizable Input System
+Briar Cats pounce, Lamplost fire from the air and Veil Runners lunge across a longer lane. Ember Edge raises base damage, Echo Bell charges burst faster, Wind Spurs shorten dash recovery, Ironheart increases health, Briar Fang heals on kills and Sun Glass strengthens combo finishers.
 
-## 🚀 Requirements
+## Original campaign
 
-- ⚙️ Unity 2022.3 LTS or later
-- 🎨 Universal Render Pipeline package
-- 🎮 Input System package
-- 📝 TextMesh Pro package
+Choose **Campaign → Play campaign** to load existing progress or begin if no save exists. **New campaign** asks before deleting the previous save. The campaign retains the original Unity product name and save location.
 
-## 📁 Project Structure
+Move with A/D, jump with Space and strike with left mouse. Unlocked abilities use Shift for dash, Q for counter, right mouse for sword, F for crystal and R for black hole. Use 1 for an equipped flask. C opens character equipment, B opens crafting, K opens skills and O opens options.
 
-```bash
-Assets/
-├── 🎬 Animation/    # Animation files
-├── 🎨 Graphics/     # Visual assets
-├── 💾 ItemData/     # Scriptable Objects
-├── 🎭 Materials/    # Material files
-├── 📦 Prefabs/      # Game objects
-├── 📚 Resources/    # Runtime assets
-├── 🎮 Scenes/       # Game scenes
-├── 📝 Scripts/      # C# scripts
-│   ├── 🎯 Ailments/ # Status effects
-│   ├── 🏟️ ArenaState/# Arena system
-│   ├── 👾 Enemy/    # Enemy AI
-│   │   └── 👿 BringerOfDeath/  # Boss scripts
-│   ├── 🦸‍♂️ Player/   # Player mechanics
-│   ├── 💎 Item/     # Item system
-│   └── ♻️ ObjectPool/# Pooling system
-└── ⚙️ Settings/     # Configuration
+## Develop and verify
+
+Use Unity Hub with Windows Build Support. Check `ProjectSettings/ProjectVersion.txt` for your checkout. The Windows player was tested on Unity **6000.3.10f1** with the existing local project upgrade. The tracked baseline specifies **6000.0.24f1**. Open `Assets/Scenes/MainMenu.unity` for the title and expedition or `MainScene.unity` for direct campaign testing. Keep both input backends enabled.
+
+With .NET 10 SDK, run the engine-independent checks from the repository root.
+
+```powershell
+dotnet run --project Checks/Expedition.csproj
 ```
 
-## 🎮 Installation
+These check 18,000 room configurations, seed replay, boss counts, spawn clearance, ledge and gate constraints, movement, defeat and 30 complete simulated mixed-route runs. The pilot sends gameplay commands. It does not test Unity rendering or physical devices.
 
-1. 📥 Clone the repository
-```bash
-git clone https://github.com/yourusername/role-playing-game.git
+Build with MainMenu first and MainScene second in the Windows build profile. From PowerShell with the project closed in Unity, run the following command or use Build Profiles in the editor.
+
+```powershell
+$unity = "C:\Program Files\Unity\Hub\Editor\6000.3.10f1\Editor\Unity.exe"
+New-Item -ItemType Directory -Force Builds/Ashfall-Win64
+& $unity -batchmode -nographics -quit -projectPath "$PWD" -logFile "$PWD\Builds\windows.log" -buildWindows64Player "$PWD\Builds\Ashfall-Win64\Ashfall.exe"
 ```
 
-2. 🚀 Open in Unity 2022.3+
-3. 📦 Install required packages:
-   - 🎨 Universal Render Pipeline
-   - 🎮 Input System
-   - 📝 TextMesh Pro
-4. 🎯 Open main scene from `Assets/Scenes/`
+Check the log for a successful build and open the player in a visible window. Test seed 135790, the pause menu, a raised exit, both rewards, all bosses, defeat and retry. Use an isolated save when testing campaign creation. Review both 1280×720 and a smaller window. Exclude Unity's debug symbols folder from the release archive.
 
-## 🛠️ Development
+## Architecture and art direction
 
-### 🦸‍♂️ Adding Player States
-```csharp
-public class NewPlayerState : PlayerState
-{
-    public override void Enter()
-    {
-        // State initialization
-    }
+- `Assets/Scripts/Expedition/Model` contains the route generator, 120 Hz simulation, attack patterns and relic rules. Keep cosmetics independent of the layout seed.
+- `ExpeditionPlayer` connects input, sound, navigation and scene loading. `ExpeditionMenu`, `Landscape` and `Canvas2D` render a fitted 640×360 frame with display-resolution type.
+- `Assets/Resources/Ashfall.asset` references the project's existing textures, font and sound. Use warm gold for focus, mint for recovery and coral for danger. Pair warning colors with shapes or motion. Preserve the player's silhouette over the parallax layers.
+- The campaign retains its own Unity physics, state machines, inventory, pooled effects and save services. Keep expedition upgrades out of serialized campaign data.
 
-    public override void Update()
-    {
-        // State behavior logic
-    }
-
-    public override void Exit()
-    {
-        // Cleanup
-    }
-}
-```
-
-### 💎 Adding New Items
-```csharp
-public class NewEffect : ItemEffect
-{
-    public override void ExecuteEffect(Transform target)
-    {
-        // Implement effect logic
-    }
-}
-```
-
-### 👿 Creating New Enemy States
-```csharp
-public class NewEnemyState : EnemyState
-{
-    public override void Enter()
-    {
-        // State entry logic
-    }
-
-    public override void Update()
-    {
-        // State behavior
-    }
-
-    public override void Exit()
-    {
-        // Cleanup logic
-    }
-}
-```
-
-### 🏟️ Creating Arena States
-```csharp
-public class NewArenaState : StateInfo
-{
-    private void OnEnable()
-    {
-        // Initialize state
-    }
-}
-```
-
-## 🎮 Controls
-
-Configure in `InputSystem_Actions`:
-- ⌨️ Keyboard & Mouse (default)
-- 🎮 Gamepad support
-
-## 🚀 Build
-
-1. ⚙️ Set platform in Build Settings
-2. 📝 Add scenes to build
-3. 🎯 Configure Player Settings
-4. 🚀 Build and run!
-
-## 🤝 Contributing
-
-1. 🔱 Fork repository
-2. 🌟 Create feature branch
-3. 💫 Submit pull request
-
-## 📜 License
-
-This project is under the MIT License - see [LICENSE](LICENSE) for details
-
----
-Made with ❤️ by our awesome team!
+See the [implementation prompt and workflow references](docs/IMPLEMENTATION_PROMPT.md) for continuing development.
