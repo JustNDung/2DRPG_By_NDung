@@ -38,8 +38,9 @@ public class ItemData_Equipment : ItemData
     [SerializeField] private int maxDescriptionLength = 5;
 
     public void Effect(Transform enemyPosition) {
+        if (itemEffects == null) return;
         foreach (ItemEffect effect in itemEffects) {
-            effect.ExecuteEffect(enemyPosition);
+            if (effect) effect.ExecuteEffect(enemyPosition);
         }
     }
 

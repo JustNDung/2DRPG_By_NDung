@@ -58,7 +58,7 @@ namespace Ashfall
         private void Show(Page next)
         {
             page = next;
-            selected = 0;
+            selected = next == Page.Book ? ChapterSession.Available : 0;
             editing = false;
             pending = default;
             accumulator = 0;
@@ -77,11 +77,13 @@ namespace Ashfall
             switch (page)
             {
                 case Page.Title:
-                    if (selected == 0) StartRun();
-                    else if (selected == 1) Show(Page.Campaign);
-                    else if (selected == 2) Show(Page.Guide);
+                    if (selected == 0) Show(Page.Book);
+                    else if (selected == 1) StartRun();
+                    else if (selected == 2) Show(Page.Campaign);
+                    else if (selected == 3) Show(Page.Guide);
                     else Application.Quit();
                     break;
+                case Page.Book: ChapterSession.Enter(selected); break;
                 case Page.Guide: Show(Page.Title); break;
                 case Page.Campaign:
                     if (selected == 0) SceneManager.LoadScene(campaign);
@@ -160,7 +162,7 @@ namespace Ashfall
                 else Show(page == Page.Confirm ? Page.Campaign : Page.Title);
                 return;
             }
-            if (page == Page.Title)
+            if (page == Page.Title && selected == 1)
             {
                 if (Press(KeyCode.R)) { seed = Random.Range(100000, 1000000); editing = false; }
                 foreach (char digit in Input.inputString)
@@ -177,6 +179,15 @@ namespace Ashfall
             if (hover >= 0 && (pointer != lastPointer || clicked)) selected = hover;
             lastPointer = pointer;
             int count = ExpeditionMenu.Count(page);
+            if (page == Page.Book)
+            {
+                if (Press(KeyCode.UpArrow) || Press(KeyCode.W)) selected = (selected + count - 2) % count;
+                if (Press(KeyCode.DownArrow) || Press(KeyCode.S)) selected = (selected + 2) % count;
+                if (Press(KeyCode.LeftArrow) || Press(KeyCode.A)) selected = (selected + count - 1) % count;
+                if (Press(KeyCode.RightArrow) || Press(KeyCode.D)) selected = (selected + 1) % count;
+                if (clicked || Press(KeyCode.Return) || Press(KeyCode.KeypadEnter)) Choose();
+                return;
+            }
             if (Press(KeyCode.UpArrow) || Press(KeyCode.LeftArrow) || Press(KeyCode.W) || Press(KeyCode.A))
                 selected = (selected + count - 1) % count;
             if (Press(KeyCode.DownArrow) || Press(KeyCode.RightArrow) || Press(KeyCode.S) || Press(KeyCode.D))

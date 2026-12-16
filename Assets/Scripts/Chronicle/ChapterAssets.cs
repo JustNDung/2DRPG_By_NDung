@@ -11,5 +11,6 @@ namespace Ashfall
         public ItemData[] materials;
         public Texture2D[] portraits, tiles, scenery, pulses;
         public AudioClip[] themes;
+        public Texture2D burn;
     }
 }

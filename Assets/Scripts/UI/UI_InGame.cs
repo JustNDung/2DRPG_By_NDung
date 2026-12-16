@@ -23,6 +23,7 @@ public class UI_InGame : MonoBehaviour
     private void Start()
     {
         skills = SkillManager.instance;
+        if (Ashfall.ChapterSession.Active) soulsAmount = 0;
         var counter = currentSouls.rectTransform;
         counter.anchoredPosition = new Vector2(-36, counter.anchoredPosition.y);
         // Four skills share a layout group. The two smaller slots are its siblings.

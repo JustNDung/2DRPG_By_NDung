@@ -15,6 +15,8 @@ namespace Ashfall
         private readonly Camera camera;
         private readonly float centre;
         private float follow;
+        private readonly List<Sprite> flames = new List<Sprite>();
+        private readonly List<SpriteRenderer> embers = new List<SpriteRenderer>();
         public const float ExitInset = 2.5f;
         public float Exit => tale.Width - ExitInset;
         public BoxCollider2D Arena { get; private set; }
@@ -158,9 +160,36 @@ namespace Ashfall
             return r;
         }
 
+        public SpriteRenderer Flames()
+        {
+            var tex = kit.burn;
+            float h = tex.height / 10f;
+            for (int i = 0; i < 6; i++)
+                flames.Add(Sprite.Create(tex, new Rect(0, h * (8 - i), tex.width, h), new Vector2(.5f,0), 16));
+            var front = new GameObject("The burning hour").AddComponent<SpriteRenderer>();
+            front.transform.SetParent(root);
+            for (int i = 0; i < 24; i++)
+            {
+                var r = new GameObject("Flame").AddComponent<SpriteRenderer>();
+                r.transform.SetParent(front.transform);
+                r.transform.localPosition = new Vector3(-i % 6 * 1.4f, i / 6 * 2.7f - 1);
+                r.transform.localScale = Vector3.one * .62f;
+                r.sortingLayerName = "FX";
+                embers.Add(r);
+            }
+            return front;
+        }
+
+        public void AnimateFire(float time)
+        {
+            for (int i = 0; i < embers.Count; i++)
+                embers[i].sprite = flames[((int)(time * 11) + i * 5 + i / 6) % flames.Count];
+        }
+
         public void Dispose()
         {
             foreach (var sprite in sprites.Values) Object.Destroy(sprite);
+            foreach (var sprite in flames) Object.Destroy(sprite);
         }
     }
 }

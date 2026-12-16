@@ -102,6 +102,7 @@ namespace Ashfall
                     }
                     break;
                 case Trial.Recall:
+                    world.Draw(kit.scenery[4], 9, 0, 2.4f, 1.2f, "Decoration Back", 4).color = StageSet.Blue;
                     Mark(9, .5f, true);
                     Mark(17, .5f);
                     break;
@@ -118,8 +119,7 @@ namespace Ashfall
                     foreach (float x in new[] { 10, 25, 39 }) Mark(x, .65f);
                     break;
                 case Trial.Escape:
-                    fire = world.Draw(kit.pulses[0], -4, -.1f, 4, 12, "FX", 1);
-                    fire.color = new Color(1, .25f, .05f);
+                    fire = world.Flames();
                     for (int i = 0; i < 4; i++) world.Ground(13 + 13 * i, 2.1f, 7);
                     break;
                 case Trial.Vigil:
@@ -192,6 +192,8 @@ namespace Ashfall
         {
             r.enabled = false;
             score++;
+            if (tale.Trial == Trial.Relay)
+                Instantiate(kit.props[1], r.transform.position + Vector3.up * 1.35f, Quaternion.identity);
             AudioManager.instance.PlaySFX(7, null);
             player.characterStats.IncreaseHealthBy(20);
         }
@@ -233,6 +235,7 @@ namespace Ashfall
                 case Trial.Escape:
                     float front = Mathf.Min(tale.Width - 3, elapsed * 4.25f - 7);
                     fire.transform.position = new Vector3(front, 0);
+                    world.AnimateFire(elapsed);
                     if (pos.x < front + 1 && elapsed >= nextBurn)
                     {
                         player.characterStats.TakeDamage(50);

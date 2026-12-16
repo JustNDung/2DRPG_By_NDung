@@ -95,11 +95,11 @@ namespace Ashfall
             Glow(126, 172, 128, Alpha(Mint, .42f));
             switch (cast)
             {
-                case Cast.Hood: Image(tex, 66, 90, 115, 137, White, frame % 4, 12, 11); break;
+                case Cast.Hood: Image(tex, 3, 6, 238, 282, White, frame % 4, 12, 11); break;
                 case Cast.Shady: Image(tex, 84, 126, 85, 85, White, frame % 2, 8, 9); break;
                 case Cast.Spirit: Image(tex, 95, 112, 59, 104, White); break;
                 case Cast.Mage: Image(tex, 20, 65, 207, 207, White, frame % 10, 10, 1); break;
-                default: Image(tex, 17, 80, 222, 147, White, frame % 6, 8, 8, true); break;
+                default: Image(tex, 80, 91, 181, 120, White, frame % 6, 8, 8, true); break;
             }
         }
     }

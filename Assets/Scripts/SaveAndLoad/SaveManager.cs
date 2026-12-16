@@ -45,7 +45,7 @@ public class SaveManager : MonoBehaviour
         yield return new WaitForSeconds(0.1f); // Wait for 0.1 seconds
         
         // Try to find any UI_SkillTreeSlot to verify UI initialization
-        var skillSlots = FindObjectsByType<UI_SkillTreeSlot>(FindObjectsSortMode.None);
+        var skillSlots = FindObjectsByType<UI_SkillTreeSlot>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         Debug.Log($"Found {skillSlots.Length} UI_SkillTreeSlot objects");
         
         if (skillSlots.Length == 0) {

@@ -16,7 +16,7 @@ public class AudioManager : MonoBehaviour
         if (instance == null)
         {
             instance = this;
-            DontDestroyOnLoad(gameObject);
+            if (transform.parent == null && !Ashfall.ChapterSession.Active) DontDestroyOnLoad(gameObject);
         }
         else
         {

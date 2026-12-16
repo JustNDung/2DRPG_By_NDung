@@ -3,11 +3,11 @@ using static UnityEngine.TextAnchor;
 
 namespace Ashfall
 {
-    internal enum Page { Title, Play, Pause, Draft, Victory, Defeat, Campaign, Confirm, Guide }
+    internal enum Page { Title, Play, Pause, Draft, Victory, Defeat, Campaign, Confirm, Guide, Book }
 
     internal sealed class ExpeditionMenu : Landscape
     {
-        private static readonly string[] StartRows = { "Start expedition", "Campaign", "Field guide", "Quit" };
+        private static readonly string[] StartRows = { "Story chapters", "Start expedition", "Classic campaign", "Field guide", "Quit" };
         private static readonly string[] ResultRows = { "Retry seed", "New expedition", "Title screen" };
         private static readonly int[] IconX = { 6, 9, 2, 0, 7, 4 }, IconY = { 5, 10, 8, 6, 17, 18 };
         public ExpeditionMenu(ExpeditionArt assets) : base(assets) { }
@@ -16,7 +16,9 @@ namespace Ashfall
         {
             switch (page)
             {
-                case Page.Title: case Page.Pause: return 4;
+                case Page.Title: return StartRows.Length;
+                case Page.Book: return Chronicle.Levels.Length;
+                case Page.Pause: return 4;
                 case Page.Draft: case Page.Confirm: return 2;
                 case Page.Guide: return 1;
                 default: return 3;
@@ -27,7 +29,8 @@ namespace Ashfall
         {
             switch (p)
             {
-                case Page.Title: return new Rect(54, 156 + i * 33, 210, 29);
+                case Page.Title: return new Rect(54, 149 + i * 30, 210, 27);
+                case Page.Book: return new Rect(207 + i % 2 * 196, 87 + i / 2 * 40, 189, 33);
                 case Page.Draft: return new Rect(79 + 248 * i, 119, 234, 134);
                 case Page.Pause: return new Rect(183, 104 + 32 * i, 274, 28);
                 case Page.Guide: return new Rect(210, 274, 220, 28);
@@ -44,24 +47,26 @@ namespace Ashfall
         public void Render(Encounter b, Page page, int selected, int seed, bool mute)
         {
             BeginFrame();
-            bool home = page == Page.Title || page == Page.Guide || page == Page.Campaign || page == Page.Confirm;
+            bool home = page == Page.Title || page == Page.Guide || page == Page.Campaign || page == Page.Confirm || page == Page.Book;
             if (home) Cover(); else World(b);
             if (page == Page.Play) Hud(b);
             else if (page == Page.Title)
             {
                 Gem(60, 53, 4, Gold);
                 Box(71, 53, 28, 1, Gold);
-                Label("N D U N G    /    0 1", 108, 53, 194, 10, Gold);
+                Label("N D U N G    /    0 2", 108, 53, 194, 10, Gold);
                 Label("ASHFALL", 50, 96, 330, 62, Paper, MiddleLeft, true);
                 Label("T H E   N I N T H   G A T E", 56, 132, 310, 11, Mint);
                 Rows(page, selected, StartRows);
-                Label($"SEED  {seed:D6}     [R] Reroll    [0-9] Edit", 55, 312, 351, 10, Paper);
+                Label(selected == 1 ? $"SEED  {seed:D6}     [R] Reroll    [0-9] Edit" :
+                    selected == 0 ? "The Thirteenth Bell    /    5 chapters" : "Ashfall    /    The Ninth Gate", 55, 312, 351, 10, Paper);
                 Label("Arrows to choose    Enter to select", 55, 334, 320, 9, Soft);
             }
             else
             {
                 Box(0, 0, 640, 360, Alpha(Ink, .88f));
-                if (page == Page.Draft) Draft(b, selected);
+                if (page == Page.Book) Book(selected);
+                else if (page == Page.Draft) Draft(b, selected);
                 else if (page == Page.Guide)
                 {
                     Heading("Field guide", "EXPEDITION");
@@ -107,6 +112,29 @@ namespace Ashfall
                 }
             }
             EndFrame();
+        }
+
+        private void Book(int selected)
+        {
+            int cleared = ChapterSession.Cleared;
+            Center("C A M P A I G N     /     " + cleared + " OF 10", 26, 10, Gold);
+            Center("The Thirteenth Bell", 54, 27, Paper);
+            for (int i = 0; i < Chronicle.Levels.Length; i++)
+            {
+                var r = Bounds(Page.Book, i);
+                var t = Chronicle.Levels[i];
+                if (i % 2 == 0)
+                    Label($"{t.Chapter + 1}   {t.Act}", 30, r.center.y, 175, 11, Gold);
+                bool focus = i == selected;
+                bool locked = i > cleared;
+                Box(r.x, r.y, r.width, r.height, focus ? Gold : C(0x1a2841));
+                if (i < cleared) Gem(r.x + 11, r.center.y, 4, focus ? Ink : Mint);
+                Label(locked ? "-  Sealed  -" : t.Title, r.x + 17, r.center.y, r.width - 20, 11,
+                    focus ? Ink : locked ? C(0x8b9bb0) : Paper, MiddleLeft, focus);
+            }
+            Center(selected > cleared ? "Clear the previous passage to open this one." :
+                Chronicle.Levels[selected].Objective, 305, 12, Mint);
+            Center("Arrows   Choose      Enter   Play      Esc   Back", 332, 10, Soft);
         }
 
         private void Rows(Page page, int selected, params string[] labels)

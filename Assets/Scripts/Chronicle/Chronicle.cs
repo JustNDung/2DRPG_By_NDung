@@ -42,7 +42,7 @@ namespace Ashfall
             new Tale(Trial.Relay, "The unlit road", Cast.Hood,
                 "The village bell rang twelve times. My brother vanished on the thirteenth. Light the old posts. He always follows the lamps home.",
                 "A child's scarf hangs from the last post. Its shadow keeps walking. You follow it into the trees.",
-                "Dash past the three lamps", "Shift near each gold lamp. A mirage will mark your trail.", 48,
+                "Dash past the three lamps", "A/D move, Shift dash, Space jump, left click strike. Esc for skills.", 48,
                 FoeKind.Small, FoeKind.Small, FoeKind.Medium),
             new Tale(Trial.Rescue, "Names in the moss", Cast.Shady,
                 "Don't touch my hood. I can still hear her calling. The slimes swallowed our names. Find the three pieces of mine.",

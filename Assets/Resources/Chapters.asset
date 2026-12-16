@@ -101,3 +101,4 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 8b79e962044a26741976608820e73518, type: 3}
   - {fileID: 8300000, guid: cda7c87295c706745a70be9029f09920, type: 3}
   - {fileID: 8300000, guid: b7e50e520924e3a458ddd47dfe5e54ce, type: 3}
+  burn: {fileID: 2800000, guid: 5180419c57c62bf4e9c0c203da0b9884, type: 3}
