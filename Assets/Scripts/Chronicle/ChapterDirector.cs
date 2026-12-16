@@ -64,7 +64,7 @@ namespace Ashfall
         {
             var bag = Inventory.instance;
             var hero = player.characterStats;
-            hero.maxHp.SetDefaultValue(300);
+            hero.maxHp.SetDefaultValue(MemoryGame.Restored(tale.Index) ? 330 : 300);
             hero.physicalDamage.SetDefaultValue(22);
             hero.magicalDamage.SetDefaultValue(17);
             var sword = kit.weapons[tale.Chapter];

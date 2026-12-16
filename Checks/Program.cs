@@ -70,5 +70,21 @@ static class Program
         }
         Check(Chronicle.Levels.SelectMany(l => l.Guard).Distinct().Count() == Enum.GetValues<FoeKind>().Length, "Enemy roster");
         Console.WriteLine("10 stages, 24 campaign skills and all 10 enemy prefabs covered.");
+        var pictures = new System.Collections.Generic.HashSet<int>();
+        var data = System.IO.File.ReadAllLines("Assets/Resources/Memories.asset");
+        int count = data.Count(line => line.Contains("fileID: 2800000"));
+        Check(count == 564 && data.Count(line => line.Contains("fileID: 8300000")) == 42, "Asset coverage");
+        for (int i = 0; i < count / MemoryBoard.Pairs; i++)
+        {
+            var board = new MemoryBoard(i, count);
+            foreach (var group in Enumerable.Range(0, 12).GroupBy(n => board.Cards[n]))
+            {
+                Check(group.Count() == 2 && pictures.Add(group.Key), "Pair deal");
+                Check(board.Choose(group.First()) && !board.Choose(group.First()) && board.Choose(group.Last()), "Flip");
+            }
+            Check(board.Complete && board.Turns == 6, "Completion");
+        }
+        Check(count == pictures.Count, "Missing art");
+        Console.WriteLine("All 94 memory sets solved.");
     }
 }

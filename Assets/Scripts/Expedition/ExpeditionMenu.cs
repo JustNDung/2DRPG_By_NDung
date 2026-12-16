@@ -114,6 +114,8 @@ namespace Ashfall
             EndFrame();
         }
 
+        public static readonly Rect MemoryButton = new Rect(446, 319, 158, 26);
+
         private void Book(int selected)
         {
             int cleared = ChapterSession.Cleared;
@@ -134,7 +136,10 @@ namespace Ashfall
             }
             Center(selected > cleared ? "Clear the previous passage to open this one." :
                 Chronicle.Levels[selected].Objective, 305, 12, Mint);
-            Center("Arrows   Choose      Enter   Play      Esc   Back", 332, 10, Soft);
+            Label("Arrows   Choose      Enter   Play      Esc   Back", 31, 332, 398, 10, Soft);
+            Box(446, 319, 158, 26, C(0x253e50));
+            Label(MemoryGame.Restored(selected) ? "[Tab] Memory  +30 HP" : "[Tab] Memory pairs",
+                446, 332, 158, 10, Mint, MiddleCenter);
         }
 
         private void Rows(Page page, int selected, params string[] labels)

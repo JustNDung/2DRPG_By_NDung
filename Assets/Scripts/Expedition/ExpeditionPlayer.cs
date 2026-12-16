@@ -17,6 +17,8 @@ namespace Ashfall
         private string campaign;
         private SaveManager saves;
         private Command pending;
+        private MemoryGame memories;
+        private AudioSource memorySound;
 
         public void Initialize(string scene)
         {
@@ -29,6 +31,7 @@ namespace Ashfall
             run.Feedback += Feedback;
             seed = Random.Range(100000, 1000000);
             audioFx = gameObject.AddComponent<AudioSource>();
+            memorySound = gameObject.AddComponent<AudioSource>();
             music = gameObject.AddComponent<AudioSource>();
             music.clip = art.music;
             music.loop = true;
@@ -123,6 +126,17 @@ namespace Ashfall
 
         private void Update()
         {
+            if (memories != null)
+            {
+                if (!memories.Tick())
+                {
+                    memories.Dispose();
+                    memories = null;
+                    music.mute = muted;
+                    lastPointer = view.Pointer(Input.mousePosition);
+                }
+                return;
+            }
             float dt = Mathf.Min(Time.unscaledDeltaTime, .08f);
             if (page == Page.Play)
             {
@@ -181,6 +195,13 @@ namespace Ashfall
             int count = ExpeditionMenu.Count(page);
             if (page == Page.Book)
             {
+                if (Press(KeyCode.Tab) || Input.GetMouseButtonDown(0) && ExpeditionMenu.MemoryButton.Contains(pointer))
+                {
+                    music.mute = true;
+                    memorySound.mute = muted;
+                    memories = new MemoryGame(art, memorySound, selected);
+                    return;
+                }
                 if (Press(KeyCode.UpArrow) || Press(KeyCode.W)) selected = (selected + count - 2) % count;
                 if (Press(KeyCode.DownArrow) || Press(KeyCode.S)) selected = (selected + 2) % count;
                 if (Press(KeyCode.LeftArrow) || Press(KeyCode.A)) selected = (selected + count - 1) % count;
@@ -202,12 +223,15 @@ namespace Ashfall
 
         private void OnGUI()
         {
-            if (Event.current.type == EventType.Repaint) view?.Render(run, page, selected, seed, muted);
+            if (Event.current.type != EventType.Repaint) return;
+            if (memories != null) memories.Draw();
+            else view?.Render(run, page, selected, seed, muted);
         }
 
         private void OnDestroy()
         {
             run.Feedback -= Feedback;
+            memories?.Dispose();
             view?.Dispose();
         }
     }
