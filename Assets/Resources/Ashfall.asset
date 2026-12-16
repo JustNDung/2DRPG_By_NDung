@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a93e5e09f964446a199f0cd34c876d0, type: 3}
+  m_Name: Ashfall
+  m_EditorClassIdentifier:
+  type: {fileID: 12800000, guid: 42b4ab0313ed7344598f94460d918be9, type: 3}
+  hero: {fileID: 2800000, guid: ae72133dacba6ec4eb33ecde48f50e56, type: 3}
+  icons: {fileID: 2800000, guid: be55291aae08d434db3da3b59db3ab4a, type: 3}
+  floor: {fileID: 2800000, guid: 7f1c70acd3a44df4594d7d5a99659736, type: 3}
+  brick: {fileID: 2800000, guid: 94da0f710e3e2d04fbb4d1218a34f8f2, type: 3}
+  lamp: {fileID: 2800000, guid: 695ab07178d13d74c9094b2518e703c8, type: 3}
+  grass: {fileID: 2800000, guid: 1037d5b1d410e6840b6a375495f12dad, type: 3}
+  rock: {fileID: 2800000, guid: f4967c4025ee38d4cbf9d20efd574026, type: 3}
+  door: {fileID: 2800000, guid: 57ee61f3a6ac2574fad41cb9d8e4dfdc, type: 3}
+  flag: {fileID: 2800000, guid: 4b4b02c4847c1ff46a4c5f6b4364e1b4, type: 3}
+  redFlag: {fileID: 2800000, guid: 98b7ea68eca09804d8620ebfab6e9b01, type: 3}
+  castle:
+  - {fileID: 2800000, guid: be8c9daed4a4fed4cbc669e1c42e6de0, type: 3}
+  - {fileID: 2800000, guid: 99a4a23701ec66e4f993efdcb794e764, type: 3}
+  - {fileID: 2800000, guid: 8aece87d29dd54f46b72dc064351c1c1, type: 3}
+  grove:
+  - {fileID: 2800000, guid: 685ac49f3878f9840a2f742bc741eee1, type: 3}
+  - {fileID: 2800000, guid: fafa8dd8d61ecf849b062e3d83693997, type: 3}
+  - {fileID: 2800000, guid: 0844f08e635e44544a387f36bfb6f9b6, type: 3}
+  cat:
+  - {fileID: 2800000, guid: c5650e72c34344f699287f969a247dee, type: 3}
+  - {fileID: 2800000, guid: d16f6ba6c89844e598ca1a4864cd8372, type: 3}
+  - {fileID: 2800000, guid: a9d1b1763e4e44edc8ae416cba5b8521, type: 3}
+  - {fileID: 2800000, guid: 04e5a1d1ff3dc4c7f81a700a52c1d002, type: 3}
+  ghost:
+  - {fileID: 2800000, guid: 3bd6ae9ed48144bf6b53332d6b4a753a, type: 3}
+  - {fileID: 2800000, guid: 3faa96492b9604acc8a0d0f42598b6e9, type: 3}
+  - {fileID: 2800000, guid: 1d34a9c9c4889499385ae57a53c8ca93, type: 3}
+  - {fileID: 2800000, guid: 7ddda95dbd0f54007b8531f7d48c082e, type: 3}
+  runner: {fileID: 2800000, guid: 0bd97e23f8b532a4f8969605a3b00a4e, type: 3}
+  sprint: {fileID: 2800000, guid: 02be9b757efc1074bb374de531df0219, type: 3}
+  slash: {fileID: 2800000, guid: c50b517797d93614aac4ca58aaf97355, type: 3}
+  warden: {fileID: 2800000, guid: e82644eceb07e4d479b96d4178c1c02a, type: 3}
+  oracle: {fileID: 2800000, guid: 90c7332c857b6b043bad30766e14a946, type: 3}
+  tide: {fileID: 2800000, guid: 77eb5f6454af20a439335a0a923065dd, type: 3}
+  regent: {fileID: 2800000, guid: 836ba81373ddf664c8a192783efe0ecd, type: 3}
+  fire: {fileID: 2800000, guid: 286e888c7c071b047930dd3085b26e6c, type: 3}
+  music: {fileID: 8300000, guid: cda7c87295c706745a70be9029f09920, type: 3}
+  hit: {fileID: 8300000, guid: 2e96f80570da1214bbedf344e4dff00d, type: 3}
+  cut: {fileID: 8300000, guid: dadc9b6883f1eca4e9325f2b20929dd2, type: 3}
+  dash: {fileID: 8300000, guid: 24844792cb2f4f74dac1ad98e998a975, type: 3}
+  heal: {fileID: 8300000, guid: 8f397150faf31264bb32d32283c6b851, type: 3}
+  pulse: {fileID: 8300000, guid: f291df89fb8a72b43ab05d7b155e3b19, type: 3}
+  death: {fileID: 8300000, guid: 8bcfb15309781d6438880e3ae204b0f3, type: 3}
+  click: {fileID: 8300000, guid: 09203079898303140a806f6507022d32, type: 3}
