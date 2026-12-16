@@ -35,6 +35,10 @@ public class Clone_Skill_Controller : MonoBehaviour
         if (cloneTimer < 0)
         {
             spriteRenderer.color = new Color(1, 1, 1, spriteRenderer.color.a - colorLosingSpeed * Time.deltaTime);
+            if (spriteRenderer.color.a <= 0)
+            {
+                PoolManager.Instance.Return("PlayerClonePool", gameObject, 0);
+            }
         }
     }
     public void SetupClone(Transform newTransform, float cloneDuration, bool canAttack
@@ -46,6 +50,8 @@ public class Clone_Skill_Controller : MonoBehaviour
             anim.SetInteger(attackNumber, Random.Range(minAttackNumber, maxAttackNumber));
         }
 
+        transform.rotation = Quaternion.identity;
+        facingDirection = 1;
         spriteRenderer.color = originalColor;
         transform.position = newTransform.position + offset;
         cloneTimer = cloneDuration;

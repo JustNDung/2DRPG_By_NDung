@@ -9,7 +9,7 @@ public class PlayerDeadState : PlayerState
     public override void Enter()
     {
         base.Enter();
-        GameObject.Find("Canvas").GetComponent<UI>().SwitchOnEndScene();
+        if (!Ashfall.ChapterSession.Active) GameObject.Find("Canvas").GetComponent<UI>().SwitchOnEndScene();
     }
 
     public override void Update()

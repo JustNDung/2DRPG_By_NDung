@@ -7,6 +7,9 @@ public class Crystal_Skill : Skill
     [SerializeField] private float crystalDuration;
     [SerializeField] private GameObject crystalPrefab;
     private GameObject currentCrystal;
+    public bool HasAnchor => currentCrystal;
+    public event System.Action<Vector3> Cast;
+    public event System.Action<Vector3, Vector3> Blink;
 
     [Header("Crystal mirage")]
     [SerializeField] private UI_SkillTreeSlot unlockCloneInsteadOfCrystalButton;
@@ -97,7 +100,11 @@ public class Crystal_Skill : Skill
         
         if (currentCrystal == null)
         {
-            if (CanUseSkill()) CreateCrystal();
+            if (CanUseSkill())
+            {
+                CreateCrystal();
+                Cast?.Invoke(player.transform.position);
+            }
         }
         else
         {
@@ -109,6 +116,7 @@ public class Crystal_Skill : Skill
             Vector2 playerPos = player.transform.position;
             player.transform.position = currentCrystal.transform.position;
             currentCrystal.transform.position = playerPos;
+            Blink?.Invoke(playerPos, player.transform.position);
 
             if (cloneInsteadOfCrystal)
             {
@@ -126,7 +134,7 @@ public class Crystal_Skill : Skill
     {
         currentCrystal = Instantiate(crystalPrefab, player.transform.position, Quaternion.identity);
         Crystal_Skill_Controller crystalSkillController = currentCrystal.GetComponent<Crystal_Skill_Controller>();
-        crystalSkillController.SetupCrystal(crystalDuration, canExplode 
+        crystalSkillController.SetupCrystal(Ashfall.ChapterSession.Recall ? 6 : crystalDuration, canExplode
             , canMoveToEnemy, moveSpeed, FindClosestEnemy(currentCrystal.transform, attackCheckRadius)
             , player
         ); 
@@ -153,6 +161,7 @@ public class Crystal_Skill : Skill
                 }
                 GameObject crystalToSpawn = crystalLeft[crystalLeft.Count - 1];
                 GameObject newCrystal = Instantiate(crystalToSpawn, player.transform.position, Quaternion.identity);
+                Cast?.Invoke(player.transform.position);
                 
                 crystalLeft.Remove(crystalToSpawn);
                 newCrystal.GetComponent<Crystal_Skill_Controller>().SetupCrystal(crystalDuration, canExplode 

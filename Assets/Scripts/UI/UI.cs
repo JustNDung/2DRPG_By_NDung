@@ -41,6 +41,7 @@ public class UI : MonoBehaviour, ISaveManager
     // Update is called once per frame
     void Update()
     {
+        if (Ashfall.ChapterSession.Blocking) return;
         if (Input.GetKeyDown(KeyCode.C)) {
             SwitchWithKeyTo(characterUI);
         }

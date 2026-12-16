@@ -35,11 +35,7 @@ public class UI_SkillTreeSlot : MonoBehaviour, IPointerEnterHandler, IPointerExi
     }
 
     public void UnlockSkillSlot() {
-        if (unlocked) {
-            return;
-        }
-        
-        if (!PlayerManager.instance.HaveEnoughMoney(skillPrice)) {
+        if (unlocked || Ashfall.ChapterSession.Active) {
             return;
         }
         
@@ -57,6 +53,7 @@ public class UI_SkillTreeSlot : MonoBehaviour, IPointerEnterHandler, IPointerExi
             }
         }
 
+        if (!PlayerManager.instance.HaveEnoughMoney(skillPrice)) return;
         unlocked = true;
         skillImage.color = Color.white;
     }
@@ -79,6 +76,7 @@ public class UI_SkillTreeSlot : MonoBehaviour, IPointerEnterHandler, IPointerExi
         Debug.Log("Loaded skill tree"); 
         if (gameData.skillTree.TryGetValue(skillName, out bool value)) {
             unlocked = value;
+            if (skillImage) skillImage.color = unlocked ? Color.white : lockedSkillColor;
         }
     }
 

@@ -90,7 +90,7 @@ public class Clone_Skill : Skill
 
         clone.GetComponent<Clone_Skill_Controller>().SetupClone(clonePosition, cloneDuration
             , canAttack, offset
-            , FindClosestEnemy(clone.transform, attackCheckRadius), canDuplicateClone
+            , FindClosestEnemy(clonePosition, attackCheckRadius), canDuplicateClone
             , createCloneRate
             , player
             , attackMultiplier
@@ -106,6 +106,6 @@ public class Clone_Skill : Skill
     private IEnumerator CloneDelayCoroutine(Transform clonePosition, Vector3 offset)
     {
         yield return new WaitForSeconds(cloneDelay);
-        CreateClone(clonePosition, offset);
+        if (clonePosition) CreateClone(clonePosition, offset);
     }
 }

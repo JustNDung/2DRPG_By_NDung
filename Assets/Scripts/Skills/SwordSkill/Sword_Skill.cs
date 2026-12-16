@@ -143,6 +143,7 @@ public class Sword_Skill : Skill
         UnlockSpin();
         UnlockTimeStop();
         UnlockVulnerable();
+        SetupGravity();
         // Unlock in execution order.
     }
     private void UnlockTimeStop() {

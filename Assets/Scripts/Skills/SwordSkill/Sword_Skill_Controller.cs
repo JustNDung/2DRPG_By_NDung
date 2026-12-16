@@ -126,6 +126,9 @@ public class Sword_Skill_Controller : MonoBehaviour
 
     private void BouncingLogic()
     {
+        enemyTarget.RemoveAll(t => !t);
+        if (enemyTarget.Count == 0) { ReturnSword(); return; }
+        if (targetIndex >= enemyTarget.Count) targetIndex = 0;
         transform.position = Vector2.MoveTowards(transform.position
             , enemyTarget[targetIndex].position
             , bounceSpeed * Time.deltaTime
@@ -202,6 +205,7 @@ public class Sword_Skill_Controller : MonoBehaviour
 
     public void ReturnSword()
     {
+        isBouncing = isSpinning = false;
         //rb.bodyType = RigidbodyType2D.Dynamic;
         rb.constraints = RigidbodyConstraints2D.FreezeAll;
         transform.parent = null;
@@ -212,10 +216,7 @@ public class Sword_Skill_Controller : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (isReturning)
-        {
-            return;
-        }
+        if (isReturning || (other.isTrigger && !other.TryGetComponent<Enemy>(out _))) return;
 
         if (other.TryGetComponent(out Enemy enemy))
         {

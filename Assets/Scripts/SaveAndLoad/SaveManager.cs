@@ -12,6 +12,7 @@ public class SaveManager : MonoBehaviour
     private GameData gameData;
     private List<ISaveManager> saveManagers;
     private FileDataHandler dataHandler;
+    private bool chapter;
 
     [ContextMenu("Delete Save Data")]
     public void DeleteSaveData() {
@@ -24,6 +25,8 @@ public class SaveManager : MonoBehaviour
         if (instance == null) {
             instance = this;
             isLoaded = false;
+            if (Ashfall.ChapterSession.Active)
+                gameObject.AddComponent<Ashfall.ChapterDirector>();
         } else {
             Destroy(gameObject);
         }
@@ -31,6 +34,7 @@ public class SaveManager : MonoBehaviour
     }
 
     private void Start() {
+        chapter = Ashfall.ChapterSession.Active;
         dataHandler = new FileDataHandler(Application.persistentDataPath, fileName, encrypt);
         // Delay finding save managers to ensure all objects are initialized
         StartCoroutine(DelayedStart());
@@ -58,7 +62,7 @@ public class SaveManager : MonoBehaviour
     }
 
     public void LoadGame() {
-        gameData = dataHandler.Load();
+        gameData = chapter ? Ashfall.ChapterSession.StartingData() : dataHandler.Load();
         if (this.gameData == null) {
             Debug.Log("No saved data found");
             NewGame();
@@ -72,7 +76,7 @@ public class SaveManager : MonoBehaviour
     }
 
     public void SaveGame() {
-        if (gameData == null || saveManagers == null || !isLoaded) return;
+        if (chapter || gameData == null || saveManagers == null || !isLoaded) return;
 
         foreach(ISaveManager saveManager in saveManagers) {
             saveManager.SaveData(ref gameData);

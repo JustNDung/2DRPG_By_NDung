@@ -110,6 +110,8 @@ public class BlackHole_Skill_Controller : MonoBehaviour
     {
         if (cloneAttackTimer < 0 && cloneAttackRelease && amountOfAttacks > 0)
         {
+            targets.RemoveAll(t => !t);
+            if (targets.Count == 0) { FinishBlackHoleAbility(); return; }
             cloneAttackTimer = cloneAttackCooldown;
             int randomIndex = Random.Range(0, targets.Count);
             

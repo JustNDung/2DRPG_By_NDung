@@ -73,13 +73,19 @@ public class ObjectPool
 
     public void Return(GameObject obj, float delay)
     {
+        if (delay <= 0) { Recycle(obj); return; }
         CoroutineHelper.Instance.StartCoroutine(ReturnAfter(obj, delay));
     }
 
     private IEnumerator ReturnAfter(GameObject obj, float delay)
     {
         yield return new WaitForSeconds(delay);
-        if (obj.activeSelf) // Chỉ trả về nếu đối tượng vẫn đang hoạt động
+        Recycle(obj);
+    }
+
+    private void Recycle(GameObject obj)
+    {
+        if (obj && obj.activeSelf)
         {
             obj.transform.SetParent(parent);  
             obj.SetActive(false);

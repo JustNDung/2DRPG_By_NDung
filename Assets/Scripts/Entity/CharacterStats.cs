@@ -93,7 +93,7 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
 
     public virtual void DoDamage(CharacterStats target)
     {
-        if (CanAvoidAttack(target) && target.GetComponent<IDamageable>() == null)
+        if (target.isDead || CanAvoidAttack(target))
         {
             return; 
         }
@@ -135,7 +135,7 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
     public virtual void DoMagicalDamage(CharacterStats target)
     {
         float totalMagicalDamage = CalculateTotalMagicalDamage(target);
-        ailmentApplier.ApplyTo(target.gameObject);
+        if (ailmentApplier) ailmentApplier.ApplyTo(target.gameObject);
         target.TakeDamage(totalMagicalDamage);
     }
 

@@ -49,11 +49,11 @@ namespace Ashfall
             top = Round((Screen.height - 360 * scale) / 2);
         }
 
-        protected void BeginFrame()
+        protected void BeginFrame(bool overlay = false)
         {
             Fit();
             GUI.color = Ink;
-            GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
+            if (!overlay) GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
             GUI.color = White;
             GUI.BeginGroup(new Rect(left, top, Round(scale * 640), Round(scale * 360)));
             if (text == null) text = new GUIStyle { font = art.type, clipping = TextClipping.Clip };

@@ -72,17 +72,24 @@ public class Enemy_BringerOfDeath : Enemy
         newSpell.GetComponent<BringerOfDeathSpellController>().SetupSpell(characterStats);
     }
 
+    public void BeginDuel(BoxCollider2D bounds)
+    {
+        arena = bounds;
+        bostFightBegun = true;
+    }
+
     public void FindPosition() {
-        float x = Random.Range(arena.bounds.min.x + 3, arena.bounds.max.x - 3);
-        float y = Random.Range(arena.bounds.min.y + 3, arena.bounds.max.y + 3);
-
-        transform.position = new Vector3(x, y);
-        transform.position = new Vector3(transform.position.x, transform.position.y - GroundBelowCheck().distance + (cd.size.y / 2));
-
-        if (!GroundBelowCheck() || SomethingIsAround()) {
-            Debug.Log("Looking for new position");
-            FindPosition(); 
+        if (!arena) return;
+        var previous = transform.position;
+        for (int attempt = 0; attempt < 12; attempt++)
+        {
+            float x = Random.Range(arena.bounds.min.x + 3, arena.bounds.max.x - 3);
+            var hit = Physics2D.Raycast(new Vector2(x, arena.bounds.max.y), Vector2.down, 100, whatIsGround);
+            if (!hit) continue;
+            transform.position = new Vector3(x, hit.point.y + cd.bounds.extents.y + .08f);
+            if (!SomethingIsAround()) return;
         }
+        transform.position = previous;
     }
 
     private RaycastHit2D GroundBelowCheck() 
