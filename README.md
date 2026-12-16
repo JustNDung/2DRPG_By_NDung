@@ -6,6 +6,8 @@ A 2D action RPG by NDung. **Story chapters** follows Red Hood and the warrior th
 
 ## Play on Windows
 
+Press **F11** anywhere to switch between a window and borderless fullscreen. In windowed mode, drag a corner to resize or double-click the title bar to maximize or restore. **Alt+Enter** also switches display mode.
+
 Open `Builds/ThirteenthBell/Ashfall.exe` in the release workspace or extract the entire `Builds/ThirteenthBell.zip` archive first. Keep the executable, data folder, DLLs and Mono runtime together. Builds are local artifacts excluded from Git.
 
 ## Story chapters
@@ -64,7 +66,7 @@ With .NET 10 SDK, run the engine-independent checks from the repository root.
 dotnet run --project Checks/Expedition.csproj
 ```
 
-These check 18,000 room configurations, seed replay, boss counts, spawn clearance, ledge and gate constraints, movement, defeat and 30 complete simulated mixed-route runs. The pilot sends gameplay commands. It does not test Unity rendering or physical devices.
+These check 18,000 room configurations, seed replay, boss counts, spawn clearance, ledge and gate constraints, movement, defeat and 30 complete simulated mixed-route runs. They also check all 24 skill keys, 10 enemy prefabs and 94 memory boards. The pilot sends gameplay commands. It does not test Unity rendering or physical devices.
 
 Build with MainMenu first and MainScene second in the Windows build profile. From PowerShell with the project closed in Unity, run the following command or use Build Profiles in the editor.
 
@@ -74,7 +76,7 @@ New-Item -ItemType Directory -Force Builds/ThirteenthBell
 & $unity -batchmode -nographics -quit -projectPath "$PWD" -logFile "$PWD\Builds\windows.log" -buildWindows64Player "$PWD\Builds\ThirteenthBell\Ashfall.exe"
 ```
 
-Check the log for a successful build and open the player in a visible window. Test seed 135790, the pause menu, a raised exit, both rewards, all bosses, defeat and retry. Use an isolated save when testing campaign creation. Review both 1280×720 and a smaller window. Exclude Unity's debug symbols folder from the release archive.
+Check the log for a successful build and open the player in a visible window. Test seed 135790, the pause menu, a raised exit, both rewards, all bosses, defeat and retry. Use an isolated save when testing campaign creation. Review both 1280×720 and a smaller window. Verify the Windows maximize and restore buttons, F11 during a chapter and Alt+Enter. Keep Resizable Window enabled in Player Settings. Exclude Unity's debug symbols folder from the release archive.
 
 ## Architecture and art direction
 

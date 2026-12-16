@@ -61,6 +61,7 @@ namespace Ashfall
                 Label(selected == 1 ? $"SEED  {seed:D6}     [R] Reroll    [0-9] Edit" :
                     selected == 0 ? "The Thirteenth Bell    /    5 chapters" : "Ashfall    /    The Ninth Gate", 55, 312, 351, 10, Paper);
                 Label("Arrows to choose    Enter to select", 55, 334, 320, 9, Soft);
+                Label(Screen.fullScreen ? "[F11] Windowed" : "[F11] Fullscreen", 453, 334, 148, 10, Paper, MiddleRight);
             }
             else
             {

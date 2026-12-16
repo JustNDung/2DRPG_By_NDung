@@ -41,7 +41,7 @@ namespace Ashfall
             if (page == StoryPage.Pause || page == StoryPage.Lost)
             {
                 title = page == StoryPage.Pause ? "The hour holds" : "The hour repeats";
-                body = "A/D move   Space jump   Left click strike   Shift dash\nQ parry   Right click throw   F crystal   R black hole\n1 flask   C gear   B craft   K skill tree   O options";
+                body = "A/D move    Space jump    Shift dash\nLeft click strike    Right click throw\nQ parry    F crystal    R black hole    1 flask\nC gear    B craft    K skills    O options";
                 speaker = "Campaign controls";
                 keys = page == StoryPage.Pause ? "Esc   Resume     /     T   Retry     /     M   Title" : "Enter   Retry     /     M   Title";
             }
