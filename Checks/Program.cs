@@ -21,6 +21,8 @@ static class Program
             Check(room.Foes.Count(f => f.Kind >= Species.Warden) == (index % 3 == 2 ? 1 : 0), "Gatekeeper");
             Check(room.Foes.All(f => f.X >= 240 && f.X < room.Width - 60), "Spawn clearance");
             Check(room.Ledges.All(p => p.X >= 0 && p.X + p.Width <= room.Width), "Outside room");
+            Check(room.GateY == 0 || room.Ledges.Any(p => p.Y == room.GateY && p.X < room.GateX &&
+                p.X + p.Width > room.GateX && p.Y <= 90), "Gate landing");
             Check(room.Ledges.All(p => p.Y <= 90 || room.Ledges.Any(q =>
                 q.Y < p.Y && p.Y - q.Y <= 85 && Math.Abs(p.X - q.X) <= 145)), "Unreachable ledge");
         }

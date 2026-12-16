@@ -179,7 +179,8 @@ namespace Ashfall
                 }
             }
             Box(0, 330, 640, 30, Alpha(Ink, .94f));
-            Center(b.AtGate ? "[E]   Cross the gate" : b.Clear ? "Room clear     /     Find the gate on the right  >" :
+            Center(b.AtGate ? "[E]   Cross the gate" : b.Clear ? (b.Room.GateY > 0 ?
+                "Room clear   /   Jump up to the glowing gate on the right" : "Room clear   /   Find the gate on the right  >") :
                 b.Room.Index == 0 ? "A/D Move   Space Jump   J Strike   Shift Dash   K Burst   Esc Pause" :
                 "Dash through a red ! to counter    /    Green vials restore health", 345, 11, b.Clear ? Mint : Paper);
         }

@@ -136,12 +136,26 @@ namespace Ashfall
                 if (region != 0 && p.Y > 90)
                     Image(region == 1 ? art.flag : art.redFlag, x + 7, y + 10, 19, 34, stone);
             }
-            float gate = room.Width - 46 - cam;
-            Image(art.door, gate - 21, Ground - 67, 42, 67, b.Clear ? White : Soft);
+            foreach (int vent in room.Vents)
+            {
+                float x = vent - cam;
+                float phase = room.VentTime(vent, b.Elapsed);
+                Box(x - 24, Ground, 48, 5, phase < -.75f ? Ink : Red);
+                if (phase < -.75f) continue;
+                Glow(x, Ground - 9, 96, Alpha(Red, .62f));
+                for (int k = -2; k <= 2; k++)
+                {
+                    float h = phase < 0 ? 8 : 37 + Sin(phase * 22 + k) * 4;
+                    Box(x + k * 10 - 3, Ground - h, 6, h, phase < 0 ? Red : Gold);
+                    Gem(x + k * 10, Ground - h, 4, Red);
+                }
+            }
+            float gate = room.GateX - cam, gateY = Ground - room.GateY;
+            Image(art.door, gate - 21, gateY - 67, 42, 67, b.Clear ? White : Soft);
             if (b.Clear)
             {
-                Glow(gate, Ground - 36, 118, Mint);
-                Gem(gate, Ground - 82, 5, Mint);
+                Glow(gate, gateY - 36, 118, Mint);
+                Gem(gate, gateY - 82, 5, Mint);
             }
             if (b.Spring)
             {
@@ -149,7 +163,15 @@ namespace Ashfall
                 Glow(sx, sy, 52, Alpha(Mint, .82f));
                 Icon(6, 9, sx - 10, sy - 10, 20);
             }
-            foreach (var f in b.Enemies) Enemy(f, cam, b.Elapsed);
+            bool left = false, right = false;
+            foreach (var f in b.Enemies)
+            {
+                left |= f.X < cam;
+                right |= f.X > cam + 640;
+                Enemy(f, cam, b.Elapsed);
+            }
+            if (left) Marker(8, "<");
+            if (right) Marker(611, ">");
             foreach (var h in b.Hazards)
             {
                 float x = h.X - cam, y = Ground - h.Y;
@@ -194,6 +216,12 @@ namespace Ashfall
             if (wound > 0 && !Calm) Box(0, 0, 640, 360, Alpha(Red, wound * .42f));
         }
 
+        private void Marker(int x, string direction)
+        {
+            Box(x, 198, 21, 21, Ink);
+            Label(direction, x, 208, 21, 14, Red, TextAnchor.MiddleCenter, true);
+        }
+
         private void Hero(float x, float y, int frame, bool flip, Color tint, float size = 1.32f) =>
             Image(art.hero, x - (flip ? 42 : 27) * size, y - 43 * size, 69 * size, 44 * size, tint, frame, 6, 17, flip);
 
@@ -226,7 +254,7 @@ namespace Ashfall
             switch (f.Kind)
             {
                 case Species.Prowler:
-                    Image(art.cat[step % 4], x - 40, y - 44 - (cast ? Sin(t * PI) * 9 : 0), 80, 44, tint, flip: flip);
+                    Image(art.cat[step % 4], x - 40, y - 44 - (cast ? Sin(t * PI) * 9 : 0), 80, 44, tint, flip: !flip);
                     break;
                 case Species.Lantern:
                     Image(art.ghost[step % 4], x - 16, y - 51 + Sin(time * 4) * 4, 32, 56, tint, flip: flip);

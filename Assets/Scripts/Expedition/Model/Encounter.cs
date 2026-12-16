@@ -42,7 +42,7 @@ namespace Ashfall
         public bool Grounded, Moving, Spring;
         public int SpringY { get; private set; }
         public bool Clear => Enemies.Count == 0;
-        public bool AtGate => Clear && X > Room.Width - 85 && Y < 45;
+        public bool AtGate => Clear && Abs(X - Room.GateX) < 41 && Abs(Y - Room.GateY) < 45;
         public float DashDelay = .84f;
         private float coyote, buffer, chain, attackBuffer, dropTimer;
         private bool struck, echo;
@@ -80,6 +80,9 @@ namespace Ashfall
             Swing -= Step;
             Dash -= Step;
             Travel(input);
+            foreach (int vent in Room.Vents)
+                if (Y < 38 && Abs(X - vent) < 30 && Room.VentTime(vent, Elapsed) >= 0)
+                    Hurt(10);
             if (input.Pulse && Energy >= 100)
             {
                 Energy = 0;

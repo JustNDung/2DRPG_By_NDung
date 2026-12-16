@@ -18,6 +18,12 @@ namespace Ashfall
         public readonly List<(int X, int Y, int Width)> Ledges = new List<(int, int, int)>();
         public readonly List<(Species Kind, int X)> Foes = new List<(Species, int)>();
         public int SpringX { get; private set; }
+        public int GateX { get; private set; }
+        public int GateY { get; private set; }
+        public readonly List<int> Vents = new List<int>();
+
+        // Negative values are the warning interval. Positive values are active.
+        public float VentTime(int x, float time) => (time + (x % 11) * .15f) % 3.2f - 2.46f;
 
         private Route(int index, int width, bool peril)
         {
@@ -32,12 +38,21 @@ namespace Ashfall
             var rng = new Random(unchecked(seed * 397 ^ index * 8191 ^ (peril ? 12347 : 0)));
             int spans = index % 3 == 2 ? 2 : rng.Next(3, 5);
             var room = new Route(index, 320 * spans, peril);
+            room.GateX = room.Width - 46;
             int spring = rng.Next(spans);
             for (int i = 0; i < spans; i++)
             {
                 int x = i * 320 + rng.Next(24, 55);
                 int low = rng.Next(55, 76);
                 bool reverse = rng.Next(2) == 1;
+                if (i == spans - 1 && !room.Boss && index != 0)
+                {
+                    reverse = true;
+                    room.GateX = x + 188;
+                    room.GateY = low;
+                }
+                if (room.Region > 0 && !room.Boss && i > 0)
+                    room.Vents.Add(x + 64);
                 int highX = x + (reverse ? 0 : 128);
                 room.Ledges.Add((x + (reverse ? 128 : 0), low, rng.Next(96, 133)));
                 if (spring == i || rng.Next(3) != 0)
