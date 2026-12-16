@@ -38,5 +38,22 @@ static class Program
         for (int i = 0; i < 9000; i++) battle.Tick(default);
         Check(battle.Hp == 0, "Defeat");
         Console.WriteLine("Movement and defeat passed.");
+        for (int seed = 1; seed <= 30; seed++)
+        {
+            battle.Begin(seed);
+            Check(battle.Hp == 100 && battle.Kills == 0 && battle.Ranks.Sum() == 0, "Retry");
+            for (int room = 0; room < Route.Count; room++)
+            {
+                Check(battle.Room.Index == room && battle.Offer(true) != battle.Offer(false), "Route choice");
+                for (int i = 0; i < 7200 && !battle.AtGate && battle.Hp > 0; i++)
+                    battle.Tick(Pilot.Read(battle));
+                Check(battle.AtGate, $"Seed {seed}, room {room}, HP {battle.Hp}");
+                int previous = battle.Ranks.Sum();
+                bool risk = room == 1 || room == 3;
+                battle.Advance(risk);
+                Check(battle.Ranks.Sum() == previous + (room == 8 ? 0 : risk ? 2 : 1), "Draft");
+            }
+        }
+        Console.WriteLine("30 complete mixed-path runs passed.");
     }
 }

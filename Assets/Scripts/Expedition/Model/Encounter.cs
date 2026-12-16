@@ -187,7 +187,7 @@ namespace Ashfall
                 float dx = (f.X - X) * Facing;
                 if (dx < -19 || dx > (Combo == 2 ? 78 : 63) || Abs(Y - f.Height) > (f.Boss ? 68 : 47)) continue;
                 Strike(f, Damage(Combo));
-                Charge(13);
+                Charge(13 + 5 * Ranks[(int)Relic.Bell]);
             }
         }
 
@@ -212,7 +212,5 @@ namespace Ashfall
         public void Heal(int amount) { Hp = Min(MaxHp, Hp + amount); Emit(Cue.Heal); }
         private void Charge(int amount) => Energy = Min(100, Energy + amount);
         private void Emit(Cue cue) => Feedback?.Invoke(cue, X, Y + 16);
-        private int Damage(int combo) => combo == 2 ? 25 : 15;
-        private void OnKill() { }
     }
 }
