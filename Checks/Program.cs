@@ -57,5 +57,18 @@ static class Program
             }
         }
         Console.WriteLine("30 complete mixed-path runs passed.");
+        var slots = System.IO.File.ReadLines("Assets/Scenes/MainScene.unity")
+            .Where(line => line.StartsWith("  skillName: ")).Select(line => line.Substring(13).Trim()).ToHashSet();
+        var taught = Chronicle.Levels.SelectMany(level => Chronicle.Skills(level.Index)).ToHashSet();
+        Check(slots.Count == 24 && taught.SetEquals(slots), "Skill keys drifted: " + string.Join(", ", slots.Except(taught)));
+        foreach (var level in Chronicle.Levels)
+        {
+            Check(Chronicle.Levels[level.Index] == level && level.Width >= 30 && level.Guard.Length > 0, "Chapter order");
+            var kit = Chronicle.Skills(level.Index).ToArray();
+            Check(kit.Count(k => k.EndsWith(" sword")) <= 1, "Conflicting sword forms");
+            Check(!kit.Contains("Mirage blink") || !kit.Contains("Controlled destruction"), "Blink cancelled");
+        }
+        Check(Chronicle.Levels.SelectMany(l => l.Guard).Distinct().Count() == Enum.GetValues<FoeKind>().Length, "Enemy roster");
+        Console.WriteLine("10 stages, 24 campaign skills and all 10 enemy prefabs covered.");
     }
 }
