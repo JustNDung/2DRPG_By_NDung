@@ -1,4 +1,4 @@
-using TMPro;
+﻿using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,72 +18,37 @@ public class UI_InGame : MonoBehaviour
     [SerializeField] private float soulsAmount;
     [SerializeField] private float increaseRate = 100;
     private SkillManager skills;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        if (playerStats != null) {
-            playerStats.onHealthChanged += UpdateHealthUI;
-        }
+    private int displayed = -1;
 
+    private void Start()
+    {
         skills = SkillManager.instance;
+        if (playerStats == null) return;
+        playerStats.onHealthChanged += UpdateHealthUI;
+        UpdateHealthUI();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnDestroy()
     {
-        UpdateSoulsUI();
-
-        if (Input.GetKeyDown(KeyCode.LeftShift) && skills.dash.dashUnlocked)
-        {
-            SetCooldownOf(dashImage);
-        }
-
-        if (Input.GetKeyDown(KeyCode.Q) && skills.parry.parryUnlocked)
-        {
-            SetCooldownOf(parryImage);
-        }
-
-        if (Input.GetKeyDown(KeyCode.F) && skills.crystal.crystalUnlocked)
-        {
-            SetCooldownOf(crystalImage);
-        }
-
-        if (Input.GetKeyDown(KeyCode.Mouse1) && skills.sword.swordUnlocked)
-        {
-            SetCooldownOf(swordImage);
-        }
-
-        if (Input.GetKeyDown(KeyCode.R) && skills.blackHole.blackHoleUnlocked)
-        {
-            SetCooldownOf(blackHoleImage);
-        }
-
-        if (Input.GetKeyDown(KeyCode.Alpha1) && Inventory.instance.GetEquipment(EquipmentType.Flask) != null)
-        {
-            SetCooldownOf(flaskImage);
-        }
-
-        CheckCooldownOf(dashImage, skills.dash.cooldown);
-        CheckCooldownOf(parryImage, skills.parry.cooldown);
-        CheckCooldownOf(crystalImage, skills.crystal.cooldown);
-        CheckCooldownOf(swordImage, skills.sword.cooldown);
-        CheckCooldownOf(blackHoleImage, skills.blackHole.cooldown);
-
-        CheckCooldownOf(flaskImage, Inventory.instance.flaskCooldown);
+        if (playerStats != null) playerStats.onHealthChanged -= UpdateHealthUI;
     }
 
-    private void UpdateSoulsUI()
+    private void LateUpdate()
     {
-        if (soulsAmount < PlayerManager.instance.CurrentCurrencyAmount())
+        soulsAmount = Mathf.MoveTowards(soulsAmount, PlayerManager.instance.CurrentCurrencyAmount(), increaseRate * Time.deltaTime);
+        if ((int)soulsAmount != displayed)
         {
-            soulsAmount += increaseRate * Time.deltaTime;
-        }
-        else
-        {
-            soulsAmount = PlayerManager.instance.CurrentCurrencyAmount();
+            displayed = (int)soulsAmount;
+            currentSouls.text = displayed.ToString();
         }
 
-        currentSouls.text = ((int)soulsAmount).ToString();
+        ShowCooldown(dashImage, skills.dash);
+        ShowCooldown(parryImage, skills.parry);
+        ShowCooldown(crystalImage, skills.crystal);
+        ShowCooldown(swordImage, skills.sword);
+        ShowCooldown(blackHoleImage, skills.blackHole);
+        var inventory = Inventory.instance;
+        flaskImage.fillAmount = Fraction(inventory.FlaskRemaining, inventory.flaskCooldown);
     }
 
     private void UpdateHealthUI()
@@ -92,20 +57,9 @@ public class UI_InGame : MonoBehaviour
         slider.value = playerStats.currentHp;
     }
 
-    private void SetCooldownOf(Image image) {
-        if (image.fillAmount <= 0) {
-            image.fillAmount = 1;
-        }
-    }
+    private static void ShowCooldown(Image image, Skill skill) =>
+        image.fillAmount = Fraction(skill.cooldownTimer, skill.cooldown);
 
-    /// <summary>
-    /// Updates the fill amount of the given image to reflect the cooldown progress.
-    /// </summary>
-    /// <param name="image">The UI image representing the cooldown.</param>
-    /// <param name="cooldown">The total cooldown duration in seconds.</param>
-    private void CheckCooldownOf(Image image, float cooldown) {
-        if (image.fillAmount > 0) {
-            image.fillAmount -= 1 / cooldown * Time.deltaTime;
-        }
-    }
+    private static float Fraction(float remaining, float duration) =>
+        duration > 0 ? Mathf.Clamp01(remaining / duration) : 0;
 }

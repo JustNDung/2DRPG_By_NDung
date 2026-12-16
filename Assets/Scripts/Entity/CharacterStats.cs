@@ -59,6 +59,7 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
     {
         critChance.SetDefaultValue(defaultCritChance);
         currentHp = GetMaxHp();
+        onHealthChanged?.Invoke();
         
         entityFX = GetComponent<EntityFX>();
         collider = GetComponent<Collider2D>();
@@ -163,7 +164,7 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
             Die();
         }
 
-        onHealthChanged();
+        onHealthChanged?.Invoke();
     }
 
     public virtual void OnEvasion() {

@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.XR;
 
 public class PlayerGroundedState : PlayerState
 {
@@ -17,8 +16,14 @@ public class PlayerGroundedState : PlayerState
     {
         base.Update();
 
-        //TODO:
-        //Vẫn vào blackHoleState, swordState, parryState mặc dù skill đang cooldown
+        if (!player.IsGroundedDetected()) {
+            stateMachine.ChangeState(player.airState);
+            return;
+        }
+        if (player.ConsumeJump()) {
+            stateMachine.ChangeState(player.jumpState);
+            return;
+        }
         if (Input.GetKeyDown(KeyCode.R) && player.skillManager.blackHole.blackHoleUnlocked)
         {
             if (player.skillManager.blackHole.cooldownTimer > 0) {
@@ -26,28 +31,25 @@ public class PlayerGroundedState : PlayerState
                 return;
             }
             stateMachine.ChangeState(player.blackHoleState);
+            return;
         }
 
-        if (Input.GetKeyDown(KeyCode.Mouse1) && HasNoSword() && player.skillManager.sword.swordUnlocked)
+        if (Input.GetKeyDown(KeyCode.Mouse1) && player.skillManager.sword.swordUnlocked)
         {
-            stateMachine.ChangeState(player.aimSwordState);
+            if (HasNoSword() && player.skillManager.sword.CanUseSkill())
+                stateMachine.ChangeState(player.aimSwordState);
+            return;
         }
         
         if (Input.GetKeyDown(KeyCode.Q) && player.skillManager.parry.parryUnlocked)
         {
-            stateMachine.ChangeState(player.counterAttackState);
+            if (player.skillManager.parry.CanUseSkill())
+                stateMachine.ChangeState(player.counterAttackState);
+            return;
         }
 
         if (Input.GetKeyDown(KeyCode.Mouse0)) {
             stateMachine.ChangeState(player.primaryAttackState);
-        }
-        
-        if (!player.IsGroundedDetected()) {
-            stateMachine.ChangeState(player.airState);
-        }
-
-        if (Input.GetKeyDown(KeyCode.Space) && player.IsGroundedDetected()) {
-            stateMachine.ChangeState(player.jumpState);
         }
     }
 

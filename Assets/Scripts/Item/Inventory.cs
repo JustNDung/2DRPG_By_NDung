@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using UnityEngine;
 
 public class Inventory : MonoBehaviour, ISaveManager
@@ -27,6 +29,7 @@ public class Inventory : MonoBehaviour, ISaveManager
 
     [Header("Item cooldown")]
     public float flaskCooldown {get; private set;}
+    public float FlaskRemaining => Mathf.Max(0, lastTimeFlaskUsed + flaskCooldown - Time.time);
     private float armorCooldown;
     private float lastTimeFlaskUsed;
     private float lastTimeUseArmor;

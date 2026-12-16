@@ -36,7 +36,7 @@ public class Skill : MonoBehaviour
 
     public virtual bool CanUseSkill()
     {
-        if (cooldownTimer < 0)
+        if (cooldownTimer <= 0)
         {
             // UseSkill();
             cooldownTimer = cooldown;

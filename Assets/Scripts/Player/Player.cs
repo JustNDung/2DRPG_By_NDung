@@ -4,8 +4,14 @@ using UnityEngine;
 
 public class Player : Entity
 {
-    [SerializeField] private float crystalSkillPhaseWindow = 2f;
-    private float crystalSkillPhaseWindowTimer;
+    private float jumpUntil = -1;
+
+    public bool ConsumeJump()
+    {
+        if (Time.time > jumpUntil) return false;
+        jumpUntil = -1;
+        return true;
+    }
     public GameObject sword; 
     public SkillManager skillManager;
     public PlayerFX playerFX { get; private set; }
@@ -97,20 +103,13 @@ public class Player : Entity
         }
         
         base.Update();
+        if (Input.GetKeyDown(KeyCode.Space) && (stateMachine.currentState == airState ||
+            stateMachine.currentState is PlayerGroundedState)) jumpUntil = Time.time + .12f;
         stateMachine.currentState.Update();
         CheckForDashInput();
 
-        crystalSkillPhaseWindowTimer -= Time.deltaTime;
-
         if (Input.GetKeyDown(KeyCode.F) && skillManager.crystal.crystalUnlocked) {
             skillManager.crystal.UseSkill();
-            
-            crystalSkillPhaseWindowTimer = crystalSkillPhaseWindow;
-
-            if (crystalSkillPhaseWindowTimer < 0) {
-                skillManager.crystal.CanUseSkill();
-            }
-
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha1)) {

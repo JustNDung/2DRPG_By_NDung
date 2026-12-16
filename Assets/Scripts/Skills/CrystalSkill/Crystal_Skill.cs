@@ -81,6 +81,7 @@ public class Crystal_Skill : Skill
     private void UnlockMultiStack() {
         if (unlockMuiltiStackButton.unlocked) {
             canUseMultiStacks = true;
+            RefillCrystal();
         }
     }
     #endregion
@@ -96,7 +97,7 @@ public class Crystal_Skill : Skill
         
         if (currentCrystal == null)
         {
-            CreateCrystal();
+            if (CanUseSkill()) CreateCrystal();
         }
         else
         {
@@ -143,13 +144,13 @@ public class Crystal_Skill : Skill
     {
         if (canUseMultiStacks)
         {
+            if (cooldownTimer > 0) return true;
             if (crystalLeft.Count > 0)
             {
                 if (crystalLeft.Count == amountOfStacks)
                 {
                     Invoke("ResetAbility", useTimeWindow);
                 }
-                cooldown = 0;
                 GameObject crystalToSpawn = crystalLeft[crystalLeft.Count - 1];
                 GameObject newCrystal = Instantiate(crystalToSpawn, player.transform.position, Quaternion.identity);
                 
@@ -158,11 +159,11 @@ public class Crystal_Skill : Skill
                     , canMoveToEnemy, moveSpeed, FindClosestEnemy(newCrystal.transform, attackCheckRadius)
                     , player
                 );
-            }
-            else
-            {
-                cooldown = multiStackCooldown;
-                RefillCrystal();
+                if (crystalLeft.Count == 0)
+                {
+                    CancelInvoke(nameof(ResetAbility));
+                    ResetAbility();
+                }
             }
             return true;
         }
@@ -185,7 +186,7 @@ public class Crystal_Skill : Skill
         {
             return;
         }
-        cooldownTimer = multiStackCooldown;
+        cooldown = cooldownTimer = multiStackCooldown;
         RefillCrystal();
     }
 }

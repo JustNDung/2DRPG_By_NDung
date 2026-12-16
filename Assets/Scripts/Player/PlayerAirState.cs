@@ -20,11 +20,13 @@ public class PlayerAirState : PlayerState
     public override void Update()
     {
         base.Update();
-        if (player.IsWallDetected()) {
-            stateMachine.ChangeState(player.wallSlideState);    
-        }
         if (player.IsGroundedDetected()) {
             stateMachine.ChangeState(player.idleState);
+            return;
+        }
+        if (player.IsWallDetected()) {
+            stateMachine.ChangeState(player.wallSlideState);
+            return;
         }
         if (xInput != 0) {
             player.SetVelocity(player.moveSpeed * .8f * xInput, rb.linearVelocity.y); 

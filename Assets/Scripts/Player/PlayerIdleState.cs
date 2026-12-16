@@ -17,6 +17,7 @@ public class PlayerIdleState : PlayerGroundedState
     public override void Update()
     {
         base.Update();
+        if (stateMachine.currentState != this) return;
         if (xInput == player.facingDirection && player.IsWallDetected()) {
             return;
         }

@@ -23,6 +23,7 @@ public class SaveManager : MonoBehaviour
     
         if (instance == null) {
             instance = this;
+            isLoaded = false;
         } else {
             Destroy(gameObject);
         }
@@ -71,6 +72,7 @@ public class SaveManager : MonoBehaviour
     }
 
     public void SaveGame() {
+        if (gameData == null || saveManagers == null || !isLoaded) return;
 
         foreach(ISaveManager saveManager in saveManagers) {
             saveManager.SaveData(ref gameData);
