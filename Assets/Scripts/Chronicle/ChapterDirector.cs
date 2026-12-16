@@ -137,7 +137,7 @@ namespace Ashfall
 
         private void Mark(float x, float y, bool blue = false)
         {
-            var r = world.Draw(kit.pulses[2], x, y, 1.7f, 1.7f, "FX", 3);
+            var r = world.Draw(kit.pulses[2], x, y, 1.3f, .75f, "FX", 3);
             r.color = blue ? StageSet.Blue : StageSet.Gold;
             marks.Add(r);
         }
@@ -274,7 +274,7 @@ namespace Ashfall
             if (tale.Trial == Trial.Escape) return "Outrun the fire    /    East door >";
             if (opened) return "Gate open    /    Travel east >";
             if (tale.Trial == Trial.Recall)
-                return !anchor ? "F at the blue tree" : fruit ? "F again to blink back!" : "Touch the gold fruit";
+                return !anchor ? "F at the blue shrine" : fruit ? "F again to blink back!" : "Touch the gold fruit";
             if (tale.Trial == Trial.Vigil) return $"Hold the moon dial    {held:0.0} / 16";
             if (tale.Trial == Trial.Breach) return $"Seals  {score}/3     Guard  {Remaining()}";
             if (marks.Count > 0) return $"{tale.Objective}   {score}/{marks.Count}";
@@ -337,7 +337,7 @@ namespace Ashfall
         {
             if (!ready || Event.current.type != EventType.Repaint) return;
             if (page == StoryPage.Play && Time.timeScale == 0) return;
-            panel.Render(tale, page, Progress(), gear, choice);
+            panel.Render(tale, page, Progress(), gear, choice, marks, fruit);
         }
 
         private void OnDestroy()

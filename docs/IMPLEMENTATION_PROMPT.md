@@ -1,16 +1,22 @@
 # Ashfall implementation prompt
 
-Use the following prompt in the repository root. It covers the first playable release and gives a follow-up agent a way to continue from an existing implementation.
+Use this prompt at the repository root to continue work on the story and expedition modes.
 
 ---
 
-Act as the Unity gameplay engineer and experience designer for NDung's 2D RPG. Implement and verify a playable Windows x64 release called **Ashfall — The Ninth Gate**. Use the existing Unity project, its supplied pixel art, animation sheets, music and sound effects. Keep the original campaign and its saves accessible. Take inspiration from seeded action-platformer runs and create original layouts, characters, encounters and presentation.
+Act as the Unity gameplay engineer and experience designer for NDung's 2D RPG. Implement and verify a playable Windows x64 release of **Ashfall — The Thirteenth Bell**. Use the existing Unity project, its supplied pixel art, animation sheets, music and sound effects. Keep the original campaign and its saves accessible. Take inspiration from seeded action-platformer runs and create original layouts, characters, encounters and presentation.
 
 First inspect Git status, project version, build scenes, input settings, save lifecycle, player states and UI. Run existing checks. Identify what already works and preserve it. Avoid replacing completed systems. If the entire baseline passes, focus the next iteration on distinct room silhouettes, alternate routes and encounter balance. Use seed 135790 as a comparison point. Keep uncommitted user work separate. If the editor is open, use an isolated build copy.
 
 ## Player journey
 
-From the first screen I can start immediately, enter a seed, read the controls or return to my campaign. I can learn the counter in the first room and tell why I took damage. At each gate I decide between recovery and a harder encounter with a stronger build. When I win or fall I can retry the same seed or reroll.
+In Story chapters I can follow Red Hood's search for Ivo, learn each new ability in context and replay both endings. In Expedition I can enter a seed, learn the counter in the first room and tell why I took damage. At each gate I decide between recovery and a harder encounter with a stronger build. When I win or fall I can retry the same seed or reroll.
+
+## Campaign priorities
+
+Read [the chapter guide](CHAPTERS.md) and inspect the actual MainScene skill events and enemy prefabs. Preserve five chapters, ten trials, both endings and all 24 skill entries across compatible loadouts. Keep story progress and Memory pairs bonuses isolated from Classic saves. Verify the 94 boards still cover the graphics and audio library.
+
+Play the trials with regular input, starting with the crystal return, the terrace jumps and the fire chase. Record missed jumps, time left at the door, damage spikes and unclear prompts. Fix the most disruptive failure first and replay it from a clean retry. If you add a passage, tie one character's decision to a new use of a campaign skill. Give it a clear objective, a recoverable failure and a visible result in the next conversation.
 
 ## Delivery plan
 

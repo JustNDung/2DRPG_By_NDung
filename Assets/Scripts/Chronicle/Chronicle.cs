@@ -60,7 +60,7 @@ namespace Ashfall
                 "Defeat the captain and his patrol", "The bouncing sword chains between nearby enemies.", 54,
                 FoeKind.Archer, FoeKind.Shady, FoeKind.Skeleton, FoeKind.Skeleton),
             new Tale(Trial.Recall, "Two places at once", Cast.Spirit,
-                "I grew these crystals from the last minute of every life. Leave one at the blue tree. Take its fruit, then blink back to me.",
+                "I grew these crystals from the last minute of every life. Leave one at the blue shrine. Take its fruit, then blink back to me.",
                 "Inside the fruit you see the keeper winding the bell backwards. The missing hour has been stored here for years.",
                 "Anchor a crystal and blink home", "F at blue, touch gold, then F again before the crystal fades.", 36,
                 FoeKind.Shady, FoeKind.Lizard),

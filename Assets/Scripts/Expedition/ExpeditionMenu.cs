@@ -56,7 +56,7 @@ namespace Ashfall
                 Box(71, 53, 28, 1, Gold);
                 Label("N D U N G    /    0 2", 108, 53, 194, 10, Gold);
                 Label("ASHFALL", 50, 96, 330, 62, Paper, MiddleLeft, true);
-                Label("T H E   N I N T H   G A T E", 56, 132, 310, 11, Mint);
+                Label("T H E   T H I R T E E N T H   B E L L", 56, 132, 310, 11, Mint);
                 Rows(page, selected, StartRows);
                 Label(selected == 1 ? $"SEED  {seed:D6}     [R] Reroll    [0-9] Edit" :
                     selected == 0 ? "The Thirteenth Bell    /    5 chapters" : "Ashfall    /    The Ninth Gate", 55, 312, 351, 10, Paper);

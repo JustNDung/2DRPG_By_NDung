@@ -1,14 +1,24 @@
-﻿# Ashfall — The Ninth Gate
+﻿# Ashfall — The Thirteenth Bell
 
-A 2D action RPG by NDung. **Expedition** is a nine-room, seed-based challenge. **Campaign** opens the original castle adventure, with its skill tree, crafting, equipment, checkpoints and Bringer of Death fight.
+A 2D action RPG by NDung. **Story chapters** follows Red Hood and the warrior through five chapters, ten playable stages and a final choice. **Expedition** is a nine-room, seed-based challenge. **Classic campaign** opens the original castle adventure, with its skill tree, crafting, equipment, checkpoints and Bringer of Death fight.
 
 ![Moonlit title screen with the warrior above the castle](docs/title.png)
 
 ## Play on Windows
 
-Open `Builds/Ashfall-Win64/Ashfall.exe` in the release workspace or extract the entire `Builds/Ashfall-Win64.zip` archive first. Keep the executable, data folder, DLLs and Mono runtime together. Builds are local artifacts excluded from Git.
+Open `Builds/ThirteenthBell/Ashfall.exe` in the release workspace or extract the entire `Builds/ThirteenthBell.zip` archive first. Keep the executable, data folder, DLLs and Mono runtime together. Builds are local artifacts excluded from Git.
 
-Press **Enter** on Start expedition. Type up to six digits on the title screen to set a seed or press **R** to reroll. Try **135790**. Repeating the seed and route choices reproduces the layout and equipment offers in this build.
+## Story chapters
+
+Choose **Story chapters → The unlit road**, then press **Enter**. Use A/D to move, Shift to dash through the three lamp markers, Space to jump and left click to strike. Press E at the glowing door. Esc shows the controls and current objective.
+
+![The first chapter begins at Red Hood's village](docs/unlit-road.png)
+
+Each stage teaches a different combination of campaign abilities. Story kits cover every skill-tree entry across the ten stages. Reach the eastern gate to save the next unlock. In the chapter book press Tab to play Memory pairs for an optional health bonus. See the [chapter guide, controls and story](docs/CHAPTERS.md) for the other trials.
+
+## Expedition
+
+Highlight **Start expedition**. Type up to six digits to set a seed or press **R** to reroll, then press Enter. Try **135790**. Repeating the seed and route choices reproduces the layout and equipment offers in this build.
 
 | Expedition input | Action |
 | --- | --- |
@@ -40,7 +50,7 @@ Briar Cats pounce, Lamplost fire from the air and Veil Runners lunge across a lo
 
 ## Original campaign
 
-Choose **Campaign → Play campaign** to load existing progress or begin if no save exists. **New campaign** asks before deleting the previous save. The campaign retains the original Unity product name and save location.
+Choose **Classic campaign → Play campaign** to load existing progress or begin if no save exists. **New campaign** asks before deleting the previous save. The campaign retains the original Unity product name and save location.
 
 Move with A/D, jump with Space and strike with left mouse. Unlocked abilities use Shift for dash, Q for counter, right mouse for sword, F for crystal and R for black hole. Use 1 for an equipped flask. C opens character equipment, B opens crafting, K opens skills and O opens options.
 
@@ -60,8 +70,8 @@ Build with MainMenu first and MainScene second in the Windows build profile. Fro
 
 ```powershell
 $unity = "C:\Program Files\Unity\Hub\Editor\6000.3.10f1\Editor\Unity.exe"
-New-Item -ItemType Directory -Force Builds/Ashfall-Win64
-& $unity -batchmode -nographics -quit -projectPath "$PWD" -logFile "$PWD\Builds\windows.log" -buildWindows64Player "$PWD\Builds\Ashfall-Win64\Ashfall.exe"
+New-Item -ItemType Directory -Force Builds/ThirteenthBell
+& $unity -batchmode -nographics -quit -projectPath "$PWD" -logFile "$PWD\Builds\windows.log" -buildWindows64Player "$PWD\Builds\ThirteenthBell\Ashfall.exe"
 ```
 
 Check the log for a successful build and open the player in a visible window. Test seed 135790, the pause menu, a raised exit, both rewards, all bosses, defeat and retry. Use an isolated save when testing campaign creation. Review both 1280×720 and a smaller window. Exclude Unity's debug symbols folder from the release archive.

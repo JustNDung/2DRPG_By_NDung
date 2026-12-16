@@ -8,11 +8,24 @@ namespace Ashfall
         private readonly ChapterAssets kit;
         public ChapterPanel(ExpeditionArt art, ChapterAssets kit) : base(art) { this.kit = kit; }
 
-        public void Render(Tale t, StoryPage page, string status, string gear, bool choice)
+        public void Render(Tale t, StoryPage page, string status, string gear, bool choice,
+            System.Collections.Generic.List<SpriteRenderer> marks, bool fruit)
         {
             BeginFrame(true);
             if (page == StoryPage.Play)
             {
+                for (int i = 0; i < marks.Count; i++)
+                {
+                    if (!marks[i].enabled || (fruit && i == 1)) continue;
+                    var where = Pointer(Camera.main.WorldToScreenPoint(marks[i].transform.position));
+                    float y = where.y - 24 + 2 * Mathf.Sin(3 * Time.time + i);
+                    if (y < 60 || where.x < -10 || where.x > 650) continue;
+                    Color color = t.Trial == Trial.Recall && i == 0 ? Mint : Gold;
+                    Glow(where.x, y, 40, Alpha(color, .68f));
+                    Gem(where.x, y, 7, Ink);
+                    Gem(where.x, y, 5, color);
+                    Gem(where.x, y, 2, Paper);
+                }
                 Box(160, 9, 320, 36, Alpha(Ink, .91f));
                 Label($"0{t.Chapter + 1}   /   {t.Title}     [Esc]", 162, 19, 316, 9, Gold, MiddleCenter);
                 Label(status, 162, 34, 316, 11, Paper, MiddleCenter, true);
@@ -66,7 +79,7 @@ namespace Ashfall
             Cast role = page == StoryPage.Choice || page == StoryPage.End ? choice ? Cast.Shady : Cast.Hood : t.Speaker;
             Portrait(role);
             Label(speaker, 202, 136, 380, 12, Mint, MiddleLeft, true);
-            float y = 157;
+            float baseline = 157;
             foreach (var line in body.Split('\n'))
             {
                 string rest = line;
@@ -74,8 +87,8 @@ namespace Ashfall
                 {
                     int cut = rest.Length > 53 ? rest.LastIndexOf(' ', 53) : rest.Length;
                     if (cut < 1) cut = rest.Length;
-                    Label(rest.Substring(0, cut), 202, y, 378, 11, Paper);
-                    y += 15;
+                    Label(rest.Substring(0, cut), 202, baseline, 378, 11, Paper);
+                    baseline += 15;
                     rest = rest.Substring(cut).TrimStart();
                 }
             }
