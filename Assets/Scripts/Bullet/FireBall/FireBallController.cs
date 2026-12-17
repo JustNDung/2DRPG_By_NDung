@@ -38,8 +38,12 @@ public class FireBallController : MonoBehaviour
     {
         if (other.gameObject.layer == LayerMask.NameToLayer("Player"))
         {
-            stats.DoDamage(other.GetComponent<CharacterStats>()); // Gọi phương thức DoDamage trên stats
-            ailmentApplier.ApplyTo(other.gameObject);
+            if (other.TryGetComponent(out PlayerStats target) && !target.isDead && !target.isInvincible)
+            {
+                if (stats) stats.DoDamage(target);
+                else target.TakeDamage(damage);
+                if (ailmentApplier && !target.isDead) ailmentApplier.ApplyTo(target.gameObject);
+            }
             PoolManager.Instance.Return("FireballPool", gameObject, 0);
         }
     }

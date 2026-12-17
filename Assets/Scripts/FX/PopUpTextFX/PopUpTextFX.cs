@@ -8,7 +8,7 @@ public class PopUpTextFX : MonoBehaviour
     [SerializeField] private float disappearSpeed;
     [SerializeField] private float colorLooseSpeed;
     [SerializeField] private float lifeTime = 2f;
-    private float textTimer;
+    private float textTimer, riseSpeed;
 
     void Awake()
     {
@@ -35,12 +35,13 @@ public class PopUpTextFX : MonoBehaviour
         myText.color = new Color(myText.color.r, myText.color.g, myText.color.b, 1f);
         transform.position = textPosition;
         textTimer = lifeTime;
+        riseSpeed = speed;
     }
 
     // Update is called once per frame
     void Update()
     {
-        transform.position = Vector2.MoveTowards(transform.position, new Vector2(transform.position.x, transform.position.y + 1), speed * Time.deltaTime);
+        transform.position = Vector2.MoveTowards(transform.position, new Vector2(transform.position.x, transform.position.y + 1), riseSpeed * Time.deltaTime);
         textTimer -= Time.deltaTime;
 
         if (textTimer < 0)
@@ -48,13 +49,13 @@ public class PopUpTextFX : MonoBehaviour
             float alpha = myText.color.a - colorLooseSpeed * Time.deltaTime;
             myText.color = new Color(myText.color.r, myText.color.g, myText.color.b, alpha);
 
-            if (myText.color.a < 50) {
-                speed = disappearSpeed;
+            if (myText.color.a < .5f) {
+                riseSpeed = disappearSpeed;
             }
 
             if (myText.color.a <= 0) {
                 // Return to pool when the text is completely transparent
-                PoolManager.Instance.Return("PopUpTextPool", gameObject, 0.1f);
+                PoolManager.Instance.Return("PopUpTextPool", gameObject, 0);
             }
         }
     }

@@ -16,6 +16,7 @@ public class ShadyIdleState : ShadyGroundedState
     public override void Update()
     {
         base.Update();
+        if (stateMachine.currentState != this) return;
 
         if (stateTimer < 0) {
             stateMachine.ChangeState(enemyShady.moveState);

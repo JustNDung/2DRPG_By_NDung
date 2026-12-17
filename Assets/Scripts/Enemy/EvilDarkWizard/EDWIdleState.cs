@@ -15,6 +15,7 @@ public class EDWIdleState : EDWGroundedState
     public override void Update()
     {
         base.Update();
+        if (stateMachine.currentState != this) return;
 
         if (stateTimer < 0) {
             stateMachine.ChangeState(enemyEDW.moveState);

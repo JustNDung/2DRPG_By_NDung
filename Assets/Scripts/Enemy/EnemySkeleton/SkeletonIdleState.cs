@@ -15,6 +15,7 @@ public class SkeletonIdleState : SkeletonGroundedState
     public override void Update()
     {
         base.Update();
+        if (stateMachine.currentState != this) return;
 
         if (stateTimer < 0) {
             stateMachine.ChangeState(enemySkeleton.moveState);

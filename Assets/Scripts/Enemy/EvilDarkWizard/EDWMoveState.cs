@@ -15,6 +15,7 @@ public class EDWMoveState : EDWGroundedState
     public override void Update()
     {
         base.Update();
+        if (stateMachine.currentState != this) return;
  
         enemyEDW.SetVelocity(enemyEDW.moveSpeed * enemyEDW.facingDirection, rb.linearVelocity.y);
         

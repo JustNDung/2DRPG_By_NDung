@@ -14,6 +14,7 @@ public class SlimeMoveState : SlimeGroundedState
     public override void Update()
     {
         base.Update();
+        if (stateMachine.currentState != this) return;
  
         enemySlime.SetVelocity(enemySlime.moveSpeed * enemySlime.facingDirection, rb.linearVelocity.y);
         

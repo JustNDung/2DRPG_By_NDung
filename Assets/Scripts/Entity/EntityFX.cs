@@ -27,7 +27,7 @@ public class EntityFX : MonoBehaviour
     protected virtual void Start()
     {
         spriteRenderer = GetComponentInChildren<SpriteRenderer>(); 
-        defaultMaterial = spriteRenderer.material;   
+        defaultMaterial = spriteRenderer.sharedMaterial;
         player = PlayerManager.instance.player;
 
         myHealthBar = GetComponentInChildren<UI_HealthBar>().gameObject;
@@ -67,12 +67,12 @@ public class EntityFX : MonoBehaviour
 
     private IEnumerator FlashFX()
     {
-        spriteRenderer.material = hitMaterial;
+        spriteRenderer.sharedMaterial = hitMaterial;
         Color currentColor = spriteRenderer.color;
         spriteRenderer.color = Color.white;
         yield return new WaitForSeconds(flashDuration);
         spriteRenderer.color = currentColor;
-        spriteRenderer.material = defaultMaterial;
+        spriteRenderer.sharedMaterial = defaultMaterial;
     }
 
     private void RedColorBlink() {
@@ -172,7 +172,7 @@ public class EntityFX : MonoBehaviour
     private GameObject HitFXCriticalSetup()
     {
         GameObject hitPrefab = PoolManager.Instance.Get("HitFXCriticalPool");
-        PoolManager.Instance.Return("HitFX00Pool", hitPrefab, 0.5f);
+        PoolManager.Instance.Return("HitFXCriticalPool", hitPrefab, 0.5f);
         hitPrefab.transform.localScale = new Vector3(GetComponent<Entity>().facingDirection, 1, 1);
         hitPrefab.transform.rotation = Quaternion.Euler(0, 0, Random.Range(-45, 45));
         return hitPrefab;
@@ -181,7 +181,8 @@ public class EntityFX : MonoBehaviour
     private GameObject HitFX00Setup(float randomZRotation)
     {
         GameObject hitPrefab = PoolManager.Instance.Get("HitFX00Pool");
-        PoolManager.Instance.Return("HitFXCriticalPool", hitPrefab, 0.5f);
+        PoolManager.Instance.Return("HitFX00Pool", hitPrefab, 0.5f);
+        hitPrefab.transform.localScale = Vector3.one;
         hitPrefab.transform.rotation = Quaternion.Euler(0, 0, randomZRotation);
         return hitPrefab;
     }

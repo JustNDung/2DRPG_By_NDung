@@ -5,6 +5,9 @@ using System.Collections.Generic;
 public class ObjectPool
 {    
     private Queue<GameObject> pool = new Queue<GameObject>();
+    // A projectile may hit early and be borrowed again before its lifetime expires.
+    private readonly Dictionary<GameObject, int> deadlines = new Dictionary<GameObject, int>();
+    private int generation;
     private GameObject prefab;
     private Transform parent;
     
@@ -60,13 +63,17 @@ public class ObjectPool
 
     public void Return(GameObject obj, float delay)
     {
-        if (delay <= 0) { Recycle(obj); return; }
-        CoroutineHelper.Instance.StartCoroutine(ReturnAfter(obj, delay));
+        if (!obj) return;
+        if (delay <= 0) { deadlines.Remove(obj); Recycle(obj); return; }
+        deadlines[obj] = ++generation;
+        CoroutineHelper.Instance.StartCoroutine(ReturnAfter(obj, delay, generation));
     }
 
-    private IEnumerator ReturnAfter(GameObject obj, float delay)
+    private IEnumerator ReturnAfter(GameObject obj, float delay, int token)
     {
         yield return new WaitForSeconds(delay);
+        if (!deadlines.TryGetValue(obj, out int current) || current != token) yield break;
+        deadlines.Remove(obj);
         Recycle(obj);
     }
 

@@ -15,6 +15,7 @@ public class ShadyMoveState : ShadyGroundedState
     public override void Update()
     {
         base.Update();
+        if (stateMachine.currentState != this) return;
  
         enemyShady.SetVelocity(enemyShady.moveSpeed * enemyShady.facingDirection, rb.linearVelocity.y);
         

@@ -27,7 +27,7 @@ public class ThunderSplash : MonoBehaviour
         Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, 2f, LayerMask.GetMask("Player"));
         foreach (Collider2D collider in colliders)
         {
-            if (collider.TryGetComponent(out Player player))
+            if (sourceStats && collider.TryGetComponent(out Player player) && !player.characterStats.isInvincible)
             {
                 sourceStats.DoDamage(player.GetComponent<CharacterStats>());
                 ailmentApplier.ApplyTo(collider.gameObject);

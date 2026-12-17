@@ -15,6 +15,7 @@ public class SkeletonMoveState : SkeletonGroundedState
     public override void Update()
     {
         base.Update();
+        if (stateMachine.currentState != this) return;
  
         enemySkeleton.SetVelocity(enemySkeleton.moveSpeed * enemySkeleton.facingDirection, rb.linearVelocity.y);
         

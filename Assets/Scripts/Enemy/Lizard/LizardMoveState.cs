@@ -15,6 +15,7 @@ public class LizardMoveState : LizardGroundedState
     public override void Update()
     {
         base.Update();
+        if (stateMachine.currentState != this) return;
  
         enemyLizard.SetVelocity(enemyLizard.moveSpeed * enemyLizard.facingDirection, rb.linearVelocity.y);
         

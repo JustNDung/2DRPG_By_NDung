@@ -15,6 +15,7 @@ public class EFWIdleState : EFWGroundedState
     public override void Update()
     {
         base.Update();
+        if (stateMachine.currentState != this) return;
     }
 
     public override void Exit()

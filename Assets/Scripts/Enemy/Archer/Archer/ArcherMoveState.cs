@@ -15,6 +15,7 @@ public class ArcherMoveState : ArcherGroundedState
     public override void Update()
     {
         base.Update();
+        if (stateMachine.currentState != this) return;
  
         enemyArcher.SetVelocity(enemyArcher.moveSpeed * enemyArcher.facingDirection, rb.linearVelocity.y);
         

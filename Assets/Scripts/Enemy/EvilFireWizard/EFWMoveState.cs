@@ -15,6 +15,7 @@ public class EFWMoveState : EFWGroundedState
     public override void Update()
     {
         base.Update();
+        if (stateMachine.currentState != this) return;
  
         enemyEFW.SetVelocity(enemyEFW.moveSpeed * enemyEFW.facingDirection, rb.linearVelocity.y);
         

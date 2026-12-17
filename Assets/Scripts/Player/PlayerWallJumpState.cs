@@ -21,8 +21,9 @@ public class PlayerWallJumpState : PlayerState
         base.Update();
         if (stateTimer < 0) {
             stateMachine.ChangeState(player.airState);
+            return;
         }
-        if (player.IsGroundedDetected()) {
+        if (rb.linearVelocity.y <= 0 && player.IsGroundedDetected()) {
             stateMachine.ChangeState(player.idleState);
         }
     }

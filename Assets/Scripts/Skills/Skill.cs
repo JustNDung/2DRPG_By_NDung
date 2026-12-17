@@ -62,7 +62,7 @@ public class Skill : MonoBehaviour
 
         foreach (var hit in colliders)
         {
-            if (hit.TryGetComponent(out Enemy enemy))
+            if (hit.TryGetComponent(out Enemy enemy) && !enemy.GetComponent<EnemyStats>().isDead)
             {
                 float distanceToEnemy = Vector2.Distance(checkTransform.position, hit.transform.position);
 
