@@ -25,9 +25,34 @@ static class Program
                 p.X + p.Width > room.GateX && p.Y <= 90), "Gate landing");
             Check(room.Ledges.All(p => p.Y <= 90 || room.Ledges.Any(q =>
                 q.Y < p.Y && p.Y - q.Y <= 85 && Math.Abs(p.X - q.X) <= 145)), "Unreachable ledge");
+            Check(room.Ledges.Any(p => p.X + 48 == room.EastLift && p.Y == room.LiftY), "Arch landing");
+            Check(room.Ledges.Any(p => p.X + 48 == room.CacheX && p.Y == room.CacheY), "Cache landing");
+            Check(Math.Abs(room.BladeX - room.WestLift) > 80 && Math.Abs(room.BladeX - room.EastLift) > 80,
+                "Blade on arch");
         }
         Console.WriteLine("18,000 route checks passed.");
         var battle = new Encounter();
+        battle.Begin(135790);
+        battle.X = battle.Room.WestLift;
+        Check(battle.UseLift() && battle.NearEast && !battle.AtGate && !battle.Clear, "Lift skipped combat");
+        Check(battle.UseLift() && battle.NearWest && battle.Grounded, "Lift return");
+        battle.Pause = .03f;
+        battle.Tick(new Command { Dash = true });
+        for (int i = 0; i < 6; i++) battle.Tick(default);
+        Check(battle.Dash > 0, "Dropped dash during hit pause");
+        battle.Begin(135790);
+        battle.Hp = 30;
+        battle.X = battle.Room.CacheX;
+        battle.Y = battle.Room.CacheY;
+        battle.Tick(default);
+        battle.Tick(default);
+        Check(battle.Hp == 55 && !battle.Cache && battle.Energy == 50, "Single-use cache");
+        battle.X = battle.Room.BladeX;
+        battle.Y = 0;
+        battle.Elapsed = (float)Math.PI / 2.35f;
+        battle.Tick(default);
+        Check(battle.Hp == 46, "Blade collision");
+        battle.Begin(72);
         battle.Enter(Route.Make(72, 0, false));
         battle.Tick(new Command { Jump = true, Hold = true });
         for (int i = 0; i < 48; i++) battle.Tick(new Command { Hold = true });
@@ -72,7 +97,7 @@ static class Program
         Console.WriteLine("10 stages, 24 campaign skills and all 10 enemy prefabs covered.");
         Check(PassagePlan.Rooms.Length == Chronicle.Levels.Length * 2, "Missing approach");
         Check(PassagePlan.Rooms.Select(p => p.Name).Distinct().Count() == 20, "Duplicate room");
-        foreach (var room in PassagePlan.Rooms)
+        foreach (var room in PassagePlan.Rooms.Concat(PassagePlan.Vaults))
         {
             Check(room.Width < 70 && room.Vents.All(x => x > 8 && x < room.Width - 5), room.Name + " unsafe gate");
             Check(room.Profile.All(c => c >= '0' && c <= '4'), "Invalid height");
@@ -84,7 +109,7 @@ static class Program
                         reachable.Add(i);
             Check(reachable.Count == room.Profile.Length, room.Name + " isolated ledge");
         }
-        Console.WriteLine("20 approaches have reachable ledges and clear gate landings.");
+        Console.WriteLine("20 approaches and two castle vaults have reachable ledges and clear gate landings.");
         var pictures = new System.Collections.Generic.HashSet<int>();
         var data = System.IO.File.ReadAllLines("Assets/Resources/Memories.asset");
         int count = data.Count(line => line.Contains("fileID: 2800000"));

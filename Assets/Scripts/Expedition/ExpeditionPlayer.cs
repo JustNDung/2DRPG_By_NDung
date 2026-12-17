@@ -147,11 +147,12 @@ namespace Ashfall
                     Sound(art.heal, .4f);
                     return;
                 }
+                if (Press(KeyCode.E) && run.UseLift()) view.Snap(run);
                 pending.Move = (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow) ? 1 : 0)
                     - (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow) ? 1 : 0);
                 pending.Hold = Input.GetKey(KeyCode.Space);
                 pending.Drop = Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow);
-                pending.Attack = Input.GetKey(KeyCode.J) || Input.GetMouseButton(0);
+                pending.Attack |= Input.GetKey(KeyCode.J) || Input.GetMouseButton(0);
                 pending.Jump |= Press(KeyCode.Space);
                 pending.Pulse |= Press(KeyCode.K) || Input.GetMouseButtonDown(1);
                 pending.Dash |= Press(KeyCode.LeftShift) || Press(KeyCode.RightShift);
@@ -160,6 +161,7 @@ namespace Ashfall
                 {
                     run.Tick(pending);
                     pending.Jump = pending.Dash = pending.Pulse = false;
+                    pending.Attack = Input.GetKey(KeyCode.J) || Input.GetMouseButton(0);
                     accumulator -= Encounter.Step;
                 }
                 if (run.Hp <= 0) { Sound(art.death, .4f); Show(Page.Defeat); }

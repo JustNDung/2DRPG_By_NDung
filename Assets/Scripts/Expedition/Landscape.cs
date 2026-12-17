@@ -5,7 +5,7 @@ namespace Ashfall
 {
     internal class Landscape : Canvas2D
     {
-        protected const int Ground = 305;
+        private float Ground = 305;
         private readonly Particle[] sparks = new Particle[144];
         private int slot;
         private float shake, scroll, echo, pulse, pulseX, pulseY, wound;
@@ -17,6 +17,7 @@ namespace Ashfall
 
         public void Reset()
         {
+            Ground = 305;
             scroll = pulse = echo = shake = wound = 0;
             System.Array.Clear(sparks, 0, sparks.Length);
         }
@@ -46,6 +47,7 @@ namespace Ashfall
         {
             clock += dt;
             if (b.Room == null) return;
+            Ground = Lerp(Ground, 305 + Max(0, b.Y - 172), 1 - Exp(-14 * dt));
             scroll = Lerp(scroll, Clamp(b.X - 300, 0, b.Room.Width - 640), 1 - Exp(-10 * dt));
             shake = Max(0, shake - 23 * dt);
             echo -= dt;
@@ -108,6 +110,53 @@ namespace Ashfall
             Shade(367, Alpha(Ink, .8f));
         }
 
+        public void Snap(Encounter run)
+        {
+            scroll = Clamp(run.X - 300, 0, run.Room.Width - 640);
+            Ground = 305 + Max(0, run.Y - 172);
+        }
+
+        private void Arch(float x, float y)
+        {
+            if (x < -42 || x > 682) return;
+            Image(art.door, x - 19, y - 58, 38, 58, Mint);
+            Glow(x, y - 27, 85, Alpha(Mint, .68f));
+            for (int i = 0; i < 9; i++)
+            {
+                float a = i * .698f + (Calm ? 0 : clock);
+                Gem(x + 14 * Cos(a), y - 25 + 21 * Sin(a), 2, Paper);
+            }
+        }
+
+        private void Crossing(Encounter run, float cam)
+        {
+            var room = run.Room;
+            Arch(room.WestLift - cam, Ground);
+            Arch(room.EastLift - cam, Ground - room.LiftY);
+            if (run.Cache)
+            {
+                float x = room.CacheX - cam, y = Ground - room.CacheY - 20;
+                Glow(x, y, 61, Alpha(Gold, .8f));
+                Gem(x, y, 10, Ink);
+                Gem(x, y, 8, Gold);
+                Gem(x, y, 4, Paper);
+            }
+            float bx = room.BladeX - cam;
+            if (bx < -20 || bx > 660) return;
+            float by = Ground - room.BladeY(run.Elapsed);
+            Box(bx - 1, 0, 3, by, Ink);
+            for (int i = 0; i < by; i += 9) Box(bx - 2, i, 5, 4, Soft);
+            Glow(bx, by, 62, Alpha(Red, .62f));
+            for (int i = 0; i < 8; i++)
+            {
+                float angle = i * PI / 4 + (Calm ? 0 : run.Elapsed * 4);
+                Gem(bx + 12 * Cos(angle), by + 12 * Sin(angle), 5, Red);
+            }
+            Gem(bx, by, 14, Ink);
+            Gem(bx, by, 10, Red);
+            Gem(bx, by, 5, Gold);
+        }
+
         protected void World(Encounter b)
         {
             float cam = Round(scroll + (Calm ? 0 : Sin(clock * 163) * shake));
@@ -118,10 +167,11 @@ namespace Ashfall
             for (int i = 0; i < room.Width; i += 32)
             {
                 float x = i - cam;
+                if (x < -45 || x > 660) continue;
                 if (i % 320 == 128)
                 {
                     Image(art.lamp, x, Ground - 68, 28, 69, stone);
-                    Glow(x + 14, Ground - 51, 86, Alpha(Gold, .58f));
+                    Glow(x + 14, Ground - 51, Calm ? 86 : 86 + 8 * Sin(i + clock * 4), Alpha(Gold, .58f));
                 }
                 if (i % 160 == 32)
                     Image(region == 0 ? art.grass : art.rock, x, Ground - 15, 30, 17, stone);
@@ -136,6 +186,7 @@ namespace Ashfall
                 if (region != 0 && p.Y > 90)
                     Image(region == 1 ? art.flag : art.redFlag, x + 7, y + 10, 19, 34, stone);
             }
+            Crossing(b, cam);
             foreach (int vent in room.Vents)
             {
                 float x = vent - cam;

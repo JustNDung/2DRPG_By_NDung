@@ -78,7 +78,7 @@ namespace Ashfall
                         "K / RMB     At full charge, burst and erase projectiles",
                         "E           Enter the right gate after clearing the room",
                         "Esc         Pause, inspect relics or change settings",
-                        "Green vials restore 18 health and grant 25 charge."
+                        "E at blue arches warps. Climb for the gold cache."
                     };
                     for (int i = 0; i < lines.Length; i++) Label(lines[i], 108, 115 + 20 * i, 462, 11, i == 6 ? Mint : Paper);
                     Rows(page, selected, "Back");
@@ -213,7 +213,8 @@ namespace Ashfall
                 }
             }
             Box(0, 330, 640, 30, Alpha(Ink, .94f));
-            Center(b.AtGate ? "[E]   Cross the gate" : b.Clear ? (b.Room.GateY > 0 ?
+            Center(b.AtGate ? "[E]   Cross the gate" : b.NearWest ? "[E]   Warp to the east balcony" :
+                b.NearEast ? "[E]   Return to the west arch" : b.Clear ? (b.Room.GateY > 0 ?
                 "Room clear   /   Jump up to the glowing gate on the right" : "Room clear   /   Find the gate on the right  >") :
                 b.Room.Index == 0 ? "A/D Move   Space Jump   J Strike   Shift Dash   K Burst   Esc Pause" :
                 "Dash through a red ! to counter    /    Green vials restore health", 345, 11, b.Clear ? Mint : Paper);

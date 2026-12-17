@@ -39,7 +39,23 @@ namespace Ashfall
         public Route Room { get; private set; }
         public int Hp = 100, MaxHp = 100, Energy, Facing, Combo, Kills;
         public float X, Y, Vy, Dash, Cooldown, Invulnerable, Swing, Pause, Elapsed;
-        public bool Grounded, Moving, Spring;
+        public bool Grounded, Moving, Spring, Cache;
+        public bool NearWest => Abs(X - Room.WestLift) < 28 && Y < 30;
+        public bool NearEast => Abs(X - Room.EastLift) < 28 && Abs(Y - Room.LiftY) < 30;
+        private bool queuedPulse, queuedDash;
+
+        public bool UseLift()
+        {
+            if (Hp <= 0 || (!NearWest && !NearEast)) return false;
+            bool eastbound = NearWest;
+            X = eastbound ? Room.EastLift : Room.WestLift;
+            Y = eastbound ? Room.LiftY : 0;
+            Swing = Dash = Vy = dropTimer = 0;
+            Grounded = true;
+            Invulnerable = Max(Invulnerable, .45f);
+            Emit(Cue.Heal);
+            return true;
+        }
         public int SpringY { get; private set; }
         public bool Clear => Enemies.Count == 0;
         public bool AtGate => Clear && Abs(X - Room.GateX) < 41 && Abs(Y - Room.GateY) < 45;
@@ -52,7 +68,8 @@ namespace Ashfall
             Room = room;
             X = 68;
             Facing = 1;
-            Grounded = Spring = true;
+            Grounded = Spring = Cache = true;
+            queuedPulse = queuedDash = false;
             Moving = echo = false;
             Y = Vy = Dash = Cooldown = Invulnerable = Swing = Pause = Elapsed = 0;
             coyote = buffer = chain = attackBuffer = dropTimer = 0;
@@ -72,7 +89,12 @@ namespace Ashfall
             if (Hp <= 0) return;
             if (input.Jump) buffer = .13f;
             if (input.Attack) attackBuffer = .14f;
+            queuedPulse |= input.Pulse;
+            queuedDash |= input.Dash;
             if (Pause > 0) { Pause -= Step; return; }
+            input.Pulse = queuedPulse;
+            input.Dash = queuedDash;
+            queuedPulse = queuedDash = false;
             Elapsed += Step;
             Invulnerable -= Step;
             Cooldown -= Step;
@@ -80,6 +102,13 @@ namespace Ashfall
             Swing -= Step;
             Dash -= Step;
             Travel(input);
+            if (Cache && Abs(X - Room.CacheX) < 24 && Abs(Y - Room.CacheY) < 16)
+            {
+                Cache = false;
+                Heal(25);
+                Charge(50);
+            }
+            if (Abs(X - Room.BladeX) < 22 && Abs(Y + 17 - Room.BladeY(Elapsed)) < 28) Hurt(9);
             foreach (int vent in Room.Vents)
                 if (Y < 38 && Abs(X - vent) < 30 && Room.VentTime(vent, Elapsed) >= 0)
                     Hurt(10);
@@ -114,7 +143,7 @@ namespace Ashfall
                 if (hit) Hurt(13);
                 if (h.Life <= 0 || (hit && !h.Pillar)) Hazards.RemoveAt(i);
             }
-            if (Spring && Abs(X - Room.SpringX) < 20 && Abs(Y + 16 - SpringY) < 25)
+            if (Hp > 0 && Spring && Abs(X - Room.SpringX) < 20 && Abs(Y + 16 - SpringY) < 25)
             {
                 Spring = false;
                 Heal(18);
