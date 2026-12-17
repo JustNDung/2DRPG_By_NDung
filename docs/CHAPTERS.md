@@ -1,6 +1,23 @@
 # The Thirteenth Bell
 
-Choose **Story chapters** at the title. The book selects the latest unlocked passage. Arrows or a click choose the level. Press Enter to begin the dialogue, then Enter again to take control. Clear its objective and press E at the eastern door. The next passage unlocks immediately. The last duel offers a choice with two endings.
+Choose **Story chapters** at the title. The book selects the latest unlocked passage. Arrows or a click choose the level. Press Enter to begin the dialogue, then Enter again to take control. Each passage has two approach rooms and a final trial. Clear the objective shown in each room, then press **E** at the eastern door. Finishing the trial unlocks the next passage. The last duel offers a choice with two endings.
+
+## Routes through the ward
+
+| Passage | First room | Second room | Final trial |
+| --- | --- | --- | --- |
+| 1 | Candle lane | Mill yard | The unlit road |
+| 2 | Crooked boughs | The reed beds | Names in the moss |
+| 3 | West abutment | The ferry loft | The bell bridge |
+| 4 | Oath keep | Captain's walk | A captain's oath |
+| 5 | Mirror nursery | The hive | Two places at once |
+| 6 | Sap well | Fruit market | The keeper's harvest |
+| 7 | The bindery | Ink cistern | The furnace ledger |
+| 8 | Chimney steps | Cinder flue | A burning signature |
+| 9 | Vesper hall | The silent nave | Choir of the lost |
+| 10 | Rope gallery | The last watch | The thirteenth bell |
+
+Hold Space for high ledges. A red **!** warns that spikes are about to rise. In the second room, press **E** at the blue lift for a shortcut and up to 30 HP. Crossing an approach room's eastern door restores up to 55 HP and carries your gear into the next room.
 
 ## The story
 
@@ -49,7 +66,7 @@ At midnight the village clock strikes thirteen. Red Hood's brother Ivo disappear
 
 The story uses the original MainScene player, skill components, animation events, item effects, inventory, crafting, pools and enemy controllers. Each stage supplies a fresh kit. Open K to inspect its skills. Buying nodes is reserved for Classic campaign. The 24 entries rotate across levels to preserve incompatible sword and crystal forms. The five featured weapons are Wooden Sword, Stolen sword, Thunder claw, Ice and Fire and Dracula sword. Coats and flasks rotate independently. The Amulet of God joins in the captain encounter.
 
-Progress saves locally when you cross an exit. A retry resets the current room, gear and temporary loot. The chapter book and memory rewards use separate PlayerPrefs keys. They do not read, write or delete the classic campaign file.
+Pause with **Esc** and press **T** to retry the current room with a fresh kit. Retrying clears temporary loot. Room checkpoints last for this session. Leaving for the book and reselecting a passage starts it in the first room. Completed trials and memory rewards persist locally under separate PlayerPrefs keys. They do not read, write or delete the classic campaign file.
 
 ## The keeper's memory
 
@@ -58,6 +75,7 @@ In the book, highlight a passage and press Tab or click **Memory pairs**. Choose
 ## Extending the campaign
 
 - `Assets/Scripts/Chronicle/Chronicle.cs` holds the dialogue, roster and loadouts. The skill keys match MainScene, including original spellings.
+- `PassagePlan.cs` defines the terrain, objectives, enemies and hazards for each approach room and both Classic vaults. `Passage.cs` runs these encounters.
 - `ChapterSession.cs` owns scene transitions and isolated progress. `ChapterDirector.cs` builds trials and evaluates completion. `StageSet.cs` handles physical terrain, scenery and the follow camera.
 - `ChapterPanel.cs` renders the objective, speaker, prompts and endings. `Assets/Resources/Chapters.asset` holds ordered references to original project assets. Keep enemy order aligned with FoeKind.
 - `MemoryBoard.cs` is the independent matching model. `Memories.asset` is loaded on demand when opening the side game. When changing this collection, update the deal and asset coverage checks together.

@@ -1,5 +1,8 @@
 using System;
 using System.Linq;
+using System.IO;
+using System.Globalization;
+using System.Text.RegularExpressions;
 using Ashfall;
 
 static class Program
@@ -11,6 +14,7 @@ static class Program
 
     static void Main()
     {
+        CheckClips();
         for (int seed = 0; seed < 1000; seed++)
         for (int index = 0; index < Route.Count; index++)
         foreach (bool peril in new[] { false, true })
@@ -126,5 +130,34 @@ static class Program
         }
         Check(count == pictures.Count, "Missing art");
         Console.WriteLine("All 94 memory sets solved.");
+    }
+
+    static void CheckClips()
+    {
+        const SearchOption recursive = SearchOption.AllDirectories;
+        var methods = Directory.EnumerateFiles("Assets/Scripts", "*.cs", recursive)
+            .SelectMany(path => Regex.Matches(File.ReadAllText(path), @"\bvoid\s+(\w+)\s*\(\s*\)"))
+            .Select(match => match.Groups[1].Value).ToHashSet();
+        int clips = 0, events = 0;
+        foreach (var path in Directory.EnumerateFiles("Assets/Animation", "*.anim", recursive))
+        {
+            clips++;
+            string clip = File.ReadAllText(path);
+            var stop = Regex.Match(clip, @"m_StopTime: ([\d.]+)");
+            float duration = float.Parse(stop.Groups[1].Value, CultureInfo.InvariantCulture);
+            var callbacks = Regex.Matches(clip, @"- time: ([\d.]+)\s+functionName: (\w+)");
+            Check(callbacks.Count == Regex.Matches(clip, "functionName:").Count, "Unparsed event " + path);
+            foreach (Match callback in callbacks)
+            {
+                events++;
+                var time = float.Parse(callback.Groups[1].Value, CultureInfo.InvariantCulture);
+                Check(time <= duration + .001f && methods.Contains(callback.Groups[2].Value), "Check event in " + path);
+            }
+            if (Path.GetFileName(path).StartsWith("playerAttack"))
+                Check(callbacks.Select(e => e.Groups[2].Value).SequenceEqual(new[] { "AttackTrigger", "AnimationTrigger" }),
+                    "Swing needs one impact before recovery " + path);
+        }
+        Check(clips > 0 && events > 0, "Missing combat animation assets");
+        Console.WriteLine($"{clips} clips scanned, {events} event times and method names checked.");
     }
 }
