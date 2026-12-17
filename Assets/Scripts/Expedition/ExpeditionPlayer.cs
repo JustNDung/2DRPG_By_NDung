@@ -84,7 +84,7 @@ namespace Ashfall
                     else if (selected == 1) StartRun();
                     else if (selected == 2) Show(Page.Campaign);
                     else if (selected == 3) Show(Page.Guide);
-                    else Application.Quit();
+                    else quitAfter = Time.unscaledTime + .15f;
                     break;
                 case Page.Book: ChapterSession.Enter(selected); break;
                 case Page.Guide: Show(Page.Title); break;
@@ -124,8 +124,20 @@ namespace Ashfall
 
         private static bool Press(KeyCode key) => Input.GetKeyDown(key);
 
+        private float quitAfter;
+
         private void Update()
         {
+            // Finish the menu click and release pointer capture before shutdown.
+            if (quitAfter > 0f)
+            {
+                if (Time.unscaledTime >= quitAfter && !Input.GetMouseButton(0))
+                {
+                    quitAfter = 0f;
+                    Application.Quit();
+                }
+                return;
+            }
             if (memories != null)
             {
                 if (!memories.Tick())
