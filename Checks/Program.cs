@@ -70,6 +70,21 @@ static class Program
         }
         Check(Chronicle.Levels.SelectMany(l => l.Guard).Distinct().Count() == Enum.GetValues<FoeKind>().Length, "Enemy roster");
         Console.WriteLine("10 stages, 24 campaign skills and all 10 enemy prefabs covered.");
+        Check(PassagePlan.Rooms.Length == Chronicle.Levels.Length * 2, "Missing approach");
+        Check(PassagePlan.Rooms.Select(p => p.Name).Distinct().Count() == 20, "Duplicate room");
+        foreach (var room in PassagePlan.Rooms)
+        {
+            Check(room.Width < 70 && room.Vents.All(x => x > 8 && x < room.Width - 5), room.Name + " unsafe gate");
+            Check(room.Profile.All(c => c >= '0' && c <= '4'), "Invalid height");
+            // A 15 unit/s jump under 3.5x gravity reaches about 3.1 units.
+            var reachable = Enumerable.Range(0, room.Profile.Length).Where(i => room.Y(i) <= 2.2f).ToHashSet();
+            for (int step = 0; step < room.Profile.Length; step++)
+                for (int i = 0; i < room.Profile.Length; i++)
+                    if (reachable.Any(j => Math.Abs(room.X(i) - room.X(j)) <= 6 && room.Y(i) - room.Y(j) < 2.3f))
+                        reachable.Add(i);
+            Check(reachable.Count == room.Profile.Length, room.Name + " isolated ledge");
+        }
+        Console.WriteLine("20 approaches have reachable ledges and clear gate landings.");
         var pictures = new System.Collections.Generic.HashSet<int>();
         var data = System.IO.File.ReadAllLines("Assets/Resources/Memories.asset");
         int count = data.Count(line => line.Contains("fileID: 2800000"));

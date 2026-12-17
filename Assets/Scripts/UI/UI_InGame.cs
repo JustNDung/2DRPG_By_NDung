@@ -49,6 +49,7 @@ public class UI_InGame : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (!SaveManager.isLoaded) return;
         soulsAmount = Mathf.MoveTowards(soulsAmount, PlayerManager.instance.CurrentCurrencyAmount(), increaseRate * Time.deltaTime);
         if ((int)soulsAmount != displayed)
         {

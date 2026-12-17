@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Ashfall
 {
     // Reuse each texture once per scene. The original sprite slicing stays untouched.
-    internal sealed class StageSet
+    internal sealed partial class StageSet
     {
         private readonly Dictionary<Texture2D, Sprite> sprites = new Dictionary<Texture2D, Sprite>();
         private readonly List<(Transform root, float factor)> layers = new List<(Transform, float)>();
@@ -40,6 +40,8 @@ namespace Ashfall
             camera.backgroundColor = new Color32(16, 19, 40, 255);
             SkyLayers();
             Scenery();
+            Plant(0, tale.Width);
+            east = tale.Width;
             Ground(centre, 0, tale.Width, true);
             Collider(-.65f, 7, 1.3f, 32);
             Collider(tale.Width + .65f, 7, 1.3f, 32);
@@ -56,12 +58,13 @@ namespace Ashfall
         public void Follow(float x, float y, float dt)
         {
             float half = camera.orthographicSize * camera.aspect;
-            float target = half >= centre ? centre : Mathf.Clamp(x + 2, half, tale.Width - half);
+            float target = half * 2 >= east - west ? (east + west) / 2 : Mathf.Clamp(x + 2, west + half, east - half);
             follow = Mathf.Lerp(follow, target, 1 - Mathf.Exp(-10 * dt));
-            float cy = 4.65f + Mathf.Clamp((y - 4) * .55f, 0, 3);
+            Breeze();
+            float cy = cameraY = Mathf.Lerp(cameraY, 4.65f + Mathf.Clamp((y - 4) * .8f, 0, 4.5f), 1 - Mathf.Exp(-9 * dt));
             camera.transform.position = new Vector3(follow, cy, -10);
             foreach (var layer in layers)
-                layer.root.position = new Vector3(follow * layer.factor, cy - 8, 0);
+                layer.root.position = new Vector3(follow - Mathf.Repeat(follow * (1 - layer.factor) + 16, 32) + 16, cy - 8, 0);
         }
 
         private void SkyLayers()
@@ -189,6 +192,7 @@ namespace Ashfall
         public void Dispose()
         {
             foreach (var sprite in sprites.Values) Object.Destroy(sprite);
+            foreach (var sprite in steps) if (sprite) Object.Destroy(sprite);
             foreach (var sprite in flames) Object.Destroy(sprite);
         }
     }

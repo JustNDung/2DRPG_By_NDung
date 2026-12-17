@@ -130,6 +130,12 @@ public class Crystal_Skill : Skill
         }
     }
 
+    public void DiscardAnchor()
+    {
+        if (currentCrystal) Destroy(currentCrystal);
+        currentCrystal = null;
+    }
+
     public void CreateCrystal()
     {
         currentCrystal = Instantiate(crystalPrefab, player.transform.position, Quaternion.identity);

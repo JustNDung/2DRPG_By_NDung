@@ -45,10 +45,7 @@ public class Clone_Skill_Controller : MonoBehaviour
         , Vector3 offset, Transform closestEnemy, bool canDuplicateClone
         , float createClonerate, Player player, float attackMultiplier)
     {
-        if (canAttack)
-        {
-            anim.SetInteger(attackNumber, Random.Range(minAttackNumber, maxAttackNumber));
-        }
+        anim.SetInteger(attackNumber, canAttack ? Random.Range(minAttackNumber, maxAttackNumber + 1) : 0);
 
         transform.rotation = Quaternion.identity;
         facingDirection = 1;

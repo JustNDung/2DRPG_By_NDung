@@ -6,6 +6,7 @@
   <ItemGroup>
     <Compile Include="../Assets/Scripts/Expedition/Model/*.cs" />
     <Compile Include="../Assets/Scripts/Chronicle/Chronicle.cs" />
+    <Compile Include="../Assets/Scripts/Chronicle/PassagePlan.cs" />
     <Compile Include="../Assets/Scripts/Chronicle/MemoryBoard.cs" />
   </ItemGroup>
 </Project>

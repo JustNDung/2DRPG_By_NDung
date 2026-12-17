@@ -8,13 +8,60 @@ namespace Ashfall
         private readonly ChapterAssets kit;
         public ChapterPanel(ExpeditionArt art, ChapterAssets kit) : base(art) { this.kit = kit; }
 
+        private Vector2 Project(Vector2 point) => Pointer(Camera.main.WorldToScreenPoint(point));
+
+        public void Beacon(Vector2 point, bool blue, float time)
+        {
+            Vector2 p = Project(point);
+            p.y += Mathf.Sin(time * 3 + point.x) * 3;
+            var color = blue ? Mint : Gold;
+            Glow(p.x, p.y, 55, Alpha(color, .76f));
+            Gem(p.x, p.y, 8, Ink);
+            Gem(p.x, p.y, 6, color);
+            Gem(p.x, p.y, 3, Paper);
+        }
+
+        public void Spikes(float x, float phase)
+        {
+            Vector2 p = Project(new Vector2(x, 0));
+            if (p.x < -50 || p.x > 690) return;
+            float unit = Project(new Vector2(x + 1, 0)).x - p.x;
+            bool warn = phase >= -.85f;
+            float h = phase < 0 ? 4 : unit * 1.55f;
+            Box(p.x - unit, p.y - 1, 2 * unit, 4, warn ? Red : Ink);
+            if (warn) Glow(p.x, p.y - 5, 82, Alpha(Red, .65f));
+            if (warn && phase < 0) Label("!", p.x - 12, p.y - 22, 24, 15, Red, MiddleCenter, true);
+            for (int i = -2; i <= 2; i++)
+            {
+                float cx = p.x + i * unit * .4f;
+                Box(cx - 3, p.y - h, 6, h, warn ? Red : Soft);
+                Gem(cx, p.y - h, 4, warn ? Gold : Red);
+            }
+        }
+
+        private void Weather(int chapter)
+        {
+            float t = Time.time;
+            float cam = Camera.main.transform.position.x;
+            for (int i = 0; i < 32; i++)
+            {
+                float x = Mathf.Repeat(i * 83 - cam * 12 + Mathf.Sin(t + i) * 11, 640);
+                float y = 315 - Mathf.Repeat(i * 139 + t * (6 + i % 11), 300);
+                Color c = Alpha(chapter == 3 ? Red : chapter % 2 == 0 ? Gold : Mint, .49f + .32f * Mathf.Sin(t * 2 + i));
+                if (i % 4 == 0) Glow(x, y, 17, c);
+                Box(x, y, 2, i % 3 + 1, c);
+            }
+        }
+
         public void Render(Tale t, StoryPage page, string status, string gear, bool choice,
-            System.Collections.Generic.List<SpriteRenderer> marks, bool fruit)
+            System.Collections.Generic.List<SpriteRenderer> marks, bool fruit, Passage passage)
         {
             BeginFrame(true);
             if (page == StoryPage.Play)
             {
-                for (int i = 0; i < marks.Count; i++)
+                Weather(t.Chapter);
+                passage?.Paint(this);
+                for (int i = 0; passage == null && i < marks.Count; i++)
                 {
                     if (!marks[i].enabled || (fruit && i == 1)) continue;
                     var where = Pointer(Camera.main.WorldToScreenPoint(marks[i].transform.position));
@@ -27,7 +74,7 @@ namespace Ashfall
                     Gem(where.x, y, 2, Paper);
                 }
                 Box(160, 9, 320, 36, Alpha(Ink, .91f));
-                Label($"0{t.Chapter + 1}   /   {t.Title}     [Esc]", 162, 19, 316, 9, Gold, MiddleCenter);
+                Label($"{ChapterSession.Room + 1}/3   /   {passage?.Name ?? t.Title}     [Esc]", 162, 19, 316, 9, Gold, MiddleCenter);
                 Label(status, 162, 34, 316, 11, Paper, MiddleCenter, true);
                 EndFrame();
                 return;
@@ -73,6 +120,11 @@ namespace Ashfall
                 task = "The end    /    All ten passages unlocked";
                 hint = "Replay the final duel to choose the other ending.";
                 keys = "Enter   Return to title";
+            }
+            if (passage != null && (page == StoryPage.Intro || page == StoryPage.Pause || page == StoryPage.Lost))
+            {
+                task = $"{passage.Name}   /   {status}";
+                hint = ChapterSession.Room == 0 ? "Hold Space to climb. Jump red spikes. E at the east gate." : "E at the blue lift for health. The east door leads to the trial.";
             }
             Label(title, 64, 93, 510, 23, Paper, MiddleLeft, true);
             Box(66, 116, 506, 1, C(0x324258));

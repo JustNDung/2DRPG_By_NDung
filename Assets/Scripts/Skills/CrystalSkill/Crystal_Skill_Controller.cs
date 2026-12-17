@@ -91,6 +91,8 @@ public class Crystal_Skill_Controller : MonoBehaviour
     }
     public void FinishCrystal()
     {
+        if (canGrow) return;
+        canMove = false;
         if (canExplode)
         {
             canGrow = true; 

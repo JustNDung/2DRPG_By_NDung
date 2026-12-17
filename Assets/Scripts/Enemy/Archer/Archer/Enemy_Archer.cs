@@ -54,7 +54,7 @@ public class Enemy_Archer : Enemy
     {
         base.Update();
         velocity = rb.linearVelocity;
-        Debug.Log(stateMachine.currentState);
+
     }
 
     public override bool CanBeStunned()

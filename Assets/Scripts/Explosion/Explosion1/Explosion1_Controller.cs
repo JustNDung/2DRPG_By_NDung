@@ -9,10 +9,8 @@ public class Explosion1_Controller : MonoBehaviour
     private float explosionRadius;
     private bool canGrow = true;
     [SerializeField] private string explode = "Explode";
-    void Start()
-    {
-        
-    }
+    private float physical, magical;
+    private bool detonated;
 
     // Update is called once per frame
     void Update()
@@ -23,7 +21,7 @@ public class Explosion1_Controller : MonoBehaviour
             );
         }
 
-        if (maxSize - transform.localScale.x < 0.5f) {
+        if (canGrow && maxSize - transform.localScale.x < 0.5f) {
             canGrow = false;
             anim.SetTrigger(explode);
         }
@@ -35,6 +33,13 @@ public class Explosion1_Controller : MonoBehaviour
     {
         anim = GetComponent<Animator>();
         myStats = stats;
+        // Shady can disappear before the blast reaches its damage frame.
+        physical = stats.physicalDamage.GetValue() + stats.strength.GetValue();
+        magical = stats.magicalDamage.GetValue() + stats.intelligence.GetValue() * stats.magicDamageIncreasePerIntelligence;
+        canGrow = true;
+        detonated = false;
+        transform.localScale = Vector3.one * .1f;
+        anim.Rebind();
         this.growSpeed = growSpeed;
         this.maxSize = maxSize;
         this.explosionRadius = explosionRadius;
@@ -44,6 +49,8 @@ public class Explosion1_Controller : MonoBehaviour
 
     private void AnimationExplodeEvent()
     {
+        if (detonated) return;
+        detonated = true;
         Collider2D[] detectedObjects = Physics2D.OverlapCircleAll( 
             transform.position
             , explosionRadius
@@ -52,10 +59,13 @@ public class Explosion1_Controller : MonoBehaviour
         {
             if (detectedObject.TryGetComponent(out CharacterStats targetStats))
             {
-                detectedObject.GetComponent<Entity>().SetupKnockbackDir(transform);
-                if (myStats.GetComponent<IDamageDealer>() != null)
+                if (targetStats.isDead || targetStats.isInvincible || targetStats == myStats) continue;
+                if (myStats) myStats.DoDamage(targetStats);
+                else
                 {
-                    myStats.DoDamage(targetStats);
+                    targetStats.GetComponent<Entity>().SetupKnockbackDir(transform);
+                    targetStats.TakeDamage(Mathf.Max(0, physical - targetStats.armor.GetValue()) +
+                        Mathf.Max(0, magical - targetStats.magicResistance.GetValue()));
                 }
             }
         }

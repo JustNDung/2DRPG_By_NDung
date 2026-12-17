@@ -12,6 +12,7 @@ namespace Ashfall
         private Player player;
         private ChapterAssets kit;
         private StageSet world;
+        private Passage passage;
         private ChapterPanel panel;
         private StoryPage page;
         private Crystal_Skill crystal;
@@ -50,6 +51,7 @@ namespace Ashfall
             crystal.Cast += OnCast;
             crystal.Blink += OnBlink;
             Equip();
+            PrepareRoom();
             AudioManager.instance.playBGM = false;
             var music = gameObject.AddComponent<AudioSource>();
             music.clip = kit.themes[tale.Index == 9 ? 5 : tale.Chapter];
@@ -57,7 +59,31 @@ namespace Ashfall
             music.volume = .2f;
             music.Play();
             ready = true;
-            Show(StoryPage.Intro);
+            if (ChapterSession.Room == 0) Show(StoryPage.Intro);
+            else BeginRoom();
+        }
+
+        private void PrepareRoom()
+        {
+            int room = ChapterSession.Room;
+            passage = room < 2 ? new Passage(world, tale.Index, room, kit, Resources.Load<ExpeditionArt>("Ashfall")) : null;
+            world.Frame(passage);
+            world.Warp(player, new Vector2((passage?.Start ?? 0) + 3, 1.4f));
+        }
+
+        private void BeginRoom()
+        {
+            if (passage != null) passage.Populate(kit);
+            else Spawn(tale.Trial == Trial.Siege || tale.Trial == Trial.Vigil ? 2 : tale.Guard.Length);
+            Show(StoryPage.Play);
+        }
+
+        private void NextRoom()
+        {
+            ChapterSession.Room++;
+            player.characterStats.IncreaseHealthBy(55);
+            PrepareRoom();
+            BeginRoom();
         }
 
         private void Equip()
@@ -84,6 +110,18 @@ namespace Ashfall
         {
             gate = world.Draw(kit.pulses[0], world.Exit, 1.1f, 2, 2, "FX", 3);
             gate.enabled = false;
+            // Alternate high lanes in the final rooms leave the floor route clear.
+            if (tale.Trial == Trial.Relay || tale.Trial == Trial.Breach || tale.Trial == Trial.Recall)
+            {
+                world.Ground(13, 2.25f, 5);
+                world.Ground(19, 4.35f, 6);
+                world.Ground(25, 2.25f, 5);
+            }
+            if (tale.Trial == Trial.Vigil || tale.Trial == Trial.Reckoning)
+            {
+                world.Ground(6, 2.2f, 6);
+                world.Ground(tale.Width - 6, 2.2f, 6);
+            }
             switch (tale.Trial)
             {
                 case Trial.Relay:
@@ -169,6 +207,7 @@ namespace Ashfall
 
         private void OnCast(Vector3 pos)
         {
+            if (passage != null) return;
             if (tale.Trial == Trial.Recall)
             {
                 anchor = Near(marks[0], pos);
@@ -180,7 +219,7 @@ namespace Ashfall
 
         private void OnBlink(Vector3 from, Vector3 to)
         {
-            if (tale.Trial != Trial.Recall) return;
+            if (passage != null || tale.Trial != Trial.Recall) return;
             if (anchor && fruit && Near(marks[0], to)) { Collect(marks[0]); Collect(marks[1]); }
             anchor = fruit = false;
         }
@@ -207,6 +246,12 @@ namespace Ashfall
 
         private void Mission(Vector3 pos)
         {
+            if (passage != null)
+            {
+                bool travel = Input.GetKeyDown(KeyCode.E) && player.stateMachine.currentState != player.blackHoleState;
+                if (passage.Tick(player, travel)) NextRoom();
+                return;
+            }
             elapsed += Time.deltaTime;
             int left = Remaining();
             bool clear = false;
@@ -270,6 +315,7 @@ namespace Ashfall
         private bool AtExit => Mathf.Abs(player.transform.position.x - world.Exit) < 2 && player.transform.position.y < 3.4f;
         private string Progress()
         {
+            if (passage != null) return passage.Goal;
             if (opened && AtExit) return "[E]   Cross the threshold";
             if (tale.Trial == Trial.Escape) return "Outrun the fire    /    East door >";
             if (opened) return "Gate open    /    Travel east >";
@@ -304,7 +350,7 @@ namespace Ashfall
             if (Input.GetKeyDown(KeyCode.M)) { ChapterSession.Leave(); return; }
             if ((page == StoryPage.Pause || page == StoryPage.Lost) && Input.GetKeyDown(KeyCode.T))
             {
-                ChapterSession.Enter(tale.Index);
+                ChapterSession.Retry();
                 return;
             }
             if (page == StoryPage.Choice && (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.RightArrow)))
@@ -313,11 +359,10 @@ namespace Ashfall
             switch (page)
             {
                 case StoryPage.Intro:
-                    Spawn(tale.Trial == Trial.Siege || tale.Trial == Trial.Vigil ? 2 : tale.Guard.Length);
-                    Show(StoryPage.Play);
+                    BeginRoom();
                     break;
                 case StoryPage.Pause: Show(StoryPage.Play); break;
-                case StoryPage.Lost: ChapterSession.Enter(tale.Index); break;
+                case StoryPage.Lost: ChapterSession.Retry(); break;
                 case StoryPage.Cleared:
                     if (tale.Index + 1 < Chronicle.Levels.Length) ChapterSession.Enter(tale.Index + 1);
                     else Show(StoryPage.Choice);
@@ -337,7 +382,7 @@ namespace Ashfall
         {
             if (!ready || Event.current.type != EventType.Repaint) return;
             if (page == StoryPage.Play && Time.timeScale == 0) return;
-            panel.Render(tale, page, Progress(), gear, choice, marks, fruit);
+            panel.Render(tale, page, Progress(), gear, choice, marks, fruit, passage);
         }
 
         private void OnDestroy()

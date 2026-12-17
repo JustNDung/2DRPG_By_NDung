@@ -7,6 +7,7 @@ namespace Ashfall
     {
         private const string Progress = "Ashfall.Chapters.Cleared";
         public static int Current { get; private set; } = -1;
+        public static int Room { get; internal set; }
         public static bool Active => Current >= 0;
         public static bool Recall => Current == (int)Trial.Recall;
         public static int Cleared => Mathf.Clamp(PlayerPrefs.GetInt(Progress, 0), 0, Chronicle.Levels.Length);
@@ -17,6 +18,7 @@ namespace Ashfall
         private static void Reset()
         {
             Current = -1;
+            Room = 0;
             Blocking = false;
         }
 
@@ -24,6 +26,12 @@ namespace Ashfall
         {
             if (stage < 0 || stage > Available) return;
             Current = stage;
+            Room = 0;
+            Retry();
+        }
+
+        public static void Retry()
+        {
             Blocking = false;
             Time.timeScale = 1;
             SceneManager.LoadScene("MainScene");
