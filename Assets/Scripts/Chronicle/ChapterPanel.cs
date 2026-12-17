@@ -53,6 +53,35 @@ namespace Ashfall
             }
         }
 
+        public void Hearths(Vector2[] hearths)
+        {
+            BeginFrame(true);
+            Weather(1);
+            foreach (Vector2 fire in hearths)
+            {
+                Vector2 p = Project(fire);
+                if (p.x < -90 || p.x > 730) continue;
+                float radius = 100 + 7 * Mathf.Sin(Time.time * 4);
+                Glow(p.x, p.y, radius, Alpha(Gold, .4f));
+                for (int i = 0; i < 10; i++)
+                {
+                    float age = Mathf.Repeat(Time.time * .48f + i * .1f, 1);
+                    Box(p.x + Mathf.Sin(i * 31 + age * 8) * 13, p.y - age * 72, 2, 2, Alpha(Gold, 1 - age));
+                }
+            }
+            EndFrame();
+        }
+
+        public void Castle(Passage vault, string prompt)
+        {
+            BeginFrame(true);
+            vault?.Paint(this);
+            Box(160, 9, 320, 36, Alpha(Ink, .91f));
+            Label(vault == null ? "CHECKPOINT" : vault.Name + "    [G] Back", 162, 19, 316, 9, Gold, MiddleCenter);
+            Label(vault?.Goal ?? prompt, 162, 34, 316, 11, Paper, MiddleCenter, true);
+            EndFrame();
+        }
+
         public void Render(Tale t, StoryPage page, string status, string gear, bool choice,
             System.Collections.Generic.List<SpriteRenderer> marks, bool fruit, Passage passage)
         {

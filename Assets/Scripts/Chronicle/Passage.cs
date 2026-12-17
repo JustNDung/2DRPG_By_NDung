@@ -34,13 +34,13 @@ namespace Ashfall
             }
         }
 
-        public Passage(StageSet set, int index, int number, ChapterAssets kit, ExpeditionArt art)
+        public Passage(StageSet set, int index, int number, ChapterAssets kit, ExpeditionArt art, bool vault = false)
         {
             world = set;
             stage = index;
             room = number;
-            plan = PassagePlan.Rooms[index * 2 + number];
-            Start = (number - 2) * 80;
+            plan = vault ? PassagePlan.Vaults[number] : PassagePlan.Rooms[index * 2 + number];
+            Start = (number - (vault ? 5 : 2)) * 80;
             Exit = Start + plan.Width - 3;
             world.Hall(Start, plan.Width, number);
             int top = 0, first = -1, last = 0;
@@ -69,11 +69,11 @@ namespace Ashfall
                 world.Draw(art.brick, Start + vent, -.24f, 2.1f, .32f, "Ground", 5).color = Color.gray;
         }
 
-        public void Populate(ChapterAssets kit)
+        public void Populate(ChapterAssets kit, Transform parent = null)
         {
             void Guard(FoeKind kind, float x)
             {
-                var go = Object.Instantiate(kit.enemies[(int)kind], new Vector3(Start + x, 1.55f), Quaternion.identity);
+                var go = Object.Instantiate(kit.enemies[(int)kind], new Vector3(Start + x, 1.55f), Quaternion.identity, parent);
                 var stats = go.GetComponent<EnemyStats>();
                 stats.maxHp.SetDefaultValue(46 + stage * 7);
                 stats.physicalDamage.SetDefaultValue(9 + stage);

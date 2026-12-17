@@ -23,6 +23,11 @@ namespace Ashfall
             Vents = vents;
         }
 
+        public static readonly PassagePlan[] Vaults = {
+            new PassagePlan("East wind cellar", "11232121", TaskKind.Lights, FoeKind.Small, FoeKind.Lizard, 17, 30, 44),
+            new PassagePlan("Sunken armory", "12102321", TaskKind.Patrol, FoeKind.Fire, FoeKind.Archer, 12, 24, 36, 48)
+        };
+
         public static readonly PassagePlan[] Rooms = {
             new PassagePlan("Candle lane", "12101", TaskKind.Lights, FoeKind.Small, FoeKind.Small, 21),
             new PassagePlan("Mill yard", "10221", TaskKind.Patrol, FoeKind.Small, FoeKind.Medium, 16),

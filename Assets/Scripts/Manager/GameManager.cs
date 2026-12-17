@@ -6,6 +6,8 @@ public class GameManager : MonoBehaviour, ISaveManager
 {
     public static GameManager instance;
     private Transform player;
+    private Ashfall.CastleVaults vaults;
+    private Vector3 SavePosition => vaults && vaults.enabled ? vaults.SavePosition : player.position;
     [SerializeField] private Checkpoint[] checkpoints;
 
     [Header("Lost currency")]
@@ -33,6 +35,7 @@ public class GameManager : MonoBehaviour, ISaveManager
 
     private void Start() {
         player = PlayerManager.instance.player.transform;
+        if (!Ashfall.ChapterSession.Active) vaults = gameObject.AddComponent<Ashfall.CastleVaults>();
     }
     public void RestartGame()
     {
@@ -85,8 +88,8 @@ public class GameManager : MonoBehaviour, ISaveManager
 
     public void SaveData(ref GameData gameData)
     {
-        gameData.lostCurrencyX = player.position.x;
-        gameData.lostCurrencyY = player.position.y;
+        gameData.lostCurrencyX = SavePosition.x;
+        gameData.lostCurrencyY = SavePosition.y;
         gameData.lostCurrencyAmount = lostCurrencyAmount;
 
         if (FindClosestCheckpoint() != null) {
@@ -104,7 +107,7 @@ public class GameManager : MonoBehaviour, ISaveManager
         Checkpoint closestCheckpoint = null;    
 
         foreach (var checkpoint in checkpoints) {
-            float distanceToCheckpoint = Vector2.Distance(checkpoint.transform.position, player.position);
+            float distanceToCheckpoint = Vector2.Distance(checkpoint.transform.position, SavePosition);
 
             if (distanceToCheckpoint < closestDistance && checkpoint.activated) {
                 closestDistance = distanceToCheckpoint;

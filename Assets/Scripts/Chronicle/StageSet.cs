@@ -24,7 +24,7 @@ namespace Ashfall
         private static readonly Color[] Sky = { new Color32(201,177,170,255), new Color32(157,195,255,255),
             new Color32(138,219,226,255), new Color32(255,116,79,255), new Color32(187,164,255,255) };
 
-        public StageSet(Transform parent, Tale level, ChapterAssets assets, ExpeditionArt backdrop)
+        public StageSet(Transform parent, Tale level, ChapterAssets assets, ExpeditionArt backdrop, bool vault = false)
         {
             root = parent;
             kit = assets;
@@ -39,6 +39,7 @@ namespace Ashfall
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = new Color32(16, 19, 40, 255);
             SkyLayers();
+            if (vault) return;
             Scenery();
             Plant(0, tale.Width);
             east = tale.Width;

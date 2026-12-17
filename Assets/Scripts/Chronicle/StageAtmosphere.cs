@@ -80,7 +80,7 @@ namespace Ashfall
             {
                 entry.visitor.sprite = steps[(int)(t * 6) % steps.Length];
                 entry.visitor.flipX = Mathf.Cos(t * .8f) < 0;
-                entry.visitor.transform.position = new Vector3(entry.x + Mathf.Sin(t * .8f) * .5f, .05f, 0);
+                entry.visitor.transform.position = new Vector3(entry.x + Mathf.Sin(t * .8f) * .5f, -.24f, 0);
             }
         }
 
