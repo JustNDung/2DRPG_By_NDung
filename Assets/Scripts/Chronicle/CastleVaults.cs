@@ -11,6 +11,7 @@ namespace Ashfall
         private ChapterAssets kit;
         private ExpeditionArt art;
         private ChapterPanel hud;
+        private CastleWalks walks;
         private readonly Passage[] vaults = new Passage[2];
         private readonly StageSet[] sets = new StageSet[2];
         private readonly GameObject[] roots = new GameObject[2];
@@ -38,6 +39,7 @@ namespace Ashfall
             art = Resources.Load<ExpeditionArt>("Ashfall");
             hud = new ChapterPanel(art, kit);
             for (int i = 0; i < stops.Length; i++) hearths[i] = stops[i].transform.position;
+            walks = new CastleWalks(kit, art, hearths);
         }
 
         private void Travel(Vector3 position)
@@ -64,7 +66,7 @@ namespace Ashfall
             {
                 int level = i == 0 ? 0 : 6;
                 roots[i] = new GameObject(PassagePlan.Vaults[i].Name);
-                sets[i] = new StageSet(roots[i].transform, Chronicle.Levels[level], kit, art, true);
+                sets[i] = new StageSet(roots[i].transform, Chronicle.Levels[level], kit, art, SetMode.Vault);
                 vaults[i] = new Passage(sets[i], level, i, kit, art, true);
                 vaults[i].Populate(kit, roots[i].transform);
             }
@@ -82,7 +84,7 @@ namespace Ashfall
                 hero.characterStats.IncreaseHealthBy(hero.characterStats.GetMaxHp());
                 PlayerManager.instance.currency += 150 * (inside + 1);
             }
-            roots[inside].SetActive(false);
+            if (won) roots[inside].SetActive(false);
             inside = -1;
             Travel(origin);
             cam.transform.position = cameraPosition;
@@ -103,6 +105,8 @@ namespace Ashfall
                 else if (canTravel && !hero.characterStats.isDead && Input.GetKeyDown(KeyCode.G)) Return(false);
                 return;
             }
+            walks.Tick(hero);
+            if (hero.characterStats.isDead) return;
             near = Array.FindIndex(stops, s => s.activated && Vector2.Distance(s.transform.position, hero.transform.position) < 3);
             if (near < 0 || !canTravel) return;
             if (!cleared[near] && Input.GetKeyDown(KeyCode.G)) Enter(near);
@@ -120,7 +124,7 @@ namespace Ashfall
             if (hud == null || !SaveManager.isLoaded || Event.current.type != EventType.Repaint ||
                 Time.timeScale == 0 || hero.characterStats.isDead) return;
             if (inside >= 0) hud.Castle(vaults[inside], null);
-            else hud.Hearths(hearths);
+            else hud.Hearths(hearths, walks);
             if (inside < 0 && near >= 0)
             {
                 string entry = cleared[near] ? "Vault cleared" : "[G] " + PassagePlan.Vaults[near].Name;
@@ -131,6 +135,7 @@ namespace Ashfall
         private void OnDestroy()
         {
             foreach (var set in sets) set?.Dispose();
+            walks?.Dispose();
             hud?.Dispose();
         }
     }

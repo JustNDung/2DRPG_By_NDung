@@ -3,6 +3,8 @@ using UnityEngine;
 
 namespace Ashfall
 {
+    internal enum SetMode { Trial, Vault, Balconies }
+
     // Reuse each texture once per scene. The original sprite slicing stays untouched.
     internal sealed partial class StageSet
     {
@@ -24,7 +26,7 @@ namespace Ashfall
         private static readonly Color[] Sky = { new Color32(201,177,170,255), new Color32(157,195,255,255),
             new Color32(138,219,226,255), new Color32(255,116,79,255), new Color32(187,164,255,255) };
 
-        public StageSet(Transform parent, Tale level, ChapterAssets assets, ExpeditionArt backdrop, bool vault = false)
+        public StageSet(Transform parent, Tale level, ChapterAssets assets, ExpeditionArt backdrop, SetMode mode = SetMode.Trial)
         {
             root = parent;
             kit = assets;
@@ -32,6 +34,7 @@ namespace Ashfall
             art = backdrop;
             centre = tale.Width * .5f;
             camera = Camera.main;
+            if (mode == SetMode.Balconies) return;
             foreach (var behaviour in camera.GetComponents<Behaviour>())
                 if (behaviour.GetType().Name == "CinemachineBrain") behaviour.enabled = false;
             camera.orthographic = true;
@@ -39,7 +42,7 @@ namespace Ashfall
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = new Color32(16, 19, 40, 255);
             SkyLayers();
-            if (vault) return;
+            if (mode == SetMode.Vault) return;
             Scenery();
             Plant(0, tale.Width);
             east = tale.Width;

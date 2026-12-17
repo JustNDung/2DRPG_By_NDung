@@ -21,10 +21,10 @@ namespace Ashfall
             Gem(p.x, p.y, 3, Paper);
         }
 
-        public void Spikes(float x, float phase)
+        public void Spikes(float x, float phase, float floor = 0)
         {
-            Vector2 p = Project(new Vector2(x, 0));
-            if (p.x < -50 || p.x > 690) return;
+            Vector2 p = Project(new Vector2(x, floor));
+            if (p.x < -50 || p.x > 690 || p.y < -40 || p.y > 410) return;
             float unit = Project(new Vector2(x + 1, 0)).x - p.x;
             bool warn = phase >= -.85f;
             float h = phase < 0 ? 4 : unit * 1.55f;
@@ -53,10 +53,11 @@ namespace Ashfall
             }
         }
 
-        public void Hearths(Vector2[] hearths)
+        public void Hearths(Vector2[] hearths, CastleWalks walks)
         {
             BeginFrame(true);
             Weather(1);
+            walks.Paint(this, Camera.main.transform.position);
             foreach (Vector2 fire in hearths)
             {
                 Vector2 p = Project(fire);
