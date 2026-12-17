@@ -25,6 +25,7 @@ public class SkeletonBattleState : EnemyState
         if (player.TryGetComponent(out PlayerStats playerStats)) {
             if (playerStats.isDead) {
                 stateMachine.ChangeState(enemy_Skeleton.idleState);
+                return;
             }
         }
 
@@ -33,11 +34,13 @@ public class SkeletonBattleState : EnemyState
                 stateTimer = enemy_Skeleton.battleTime;
                 if (CanAttack()) {
                     stateMachine.ChangeState(enemy_Skeleton.attackState);
+                    return;
                 }
             }
         } else {
             if (stateTimer < 0 || Vector2.Distance(player.transform.position, enemy_Skeleton.transform.position) > 10) {
                 stateMachine.ChangeState(enemy_Skeleton.idleState);
+                return;
             }
         }
         moveDir = player.position.x > enemy_Skeleton.transform.position.x ? 1 : -1;

@@ -61,7 +61,7 @@ public class PlayerStats : CharacterStats
 
     public void CloneDoDamage(CharacterStats target, float multiplier)
     {
-        if (CanAvoidAttack(target))
+        if (!target || target.isDead || target.isInvincible || CanAvoidAttack(target))
         {
             return;
         }

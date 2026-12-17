@@ -25,6 +25,7 @@ public class ArcherBattleState : EnemyState
             if (playerStats.isDead)
             {
                 stateMachine.ChangeState(enemyArcher.idleState);
+                return;
             }
         }
 
@@ -35,6 +36,7 @@ public class ArcherBattleState : EnemyState
                 if (CanJump())
                 {
                     stateMachine.ChangeState(enemyArcher.jumpState);
+                    return;
                 }
             }
 
@@ -44,6 +46,7 @@ public class ArcherBattleState : EnemyState
                 if (CanAttack())
                 {
                     stateMachine.ChangeState(enemyArcher.attackState);
+                    return;
                 }
             }
         }
@@ -52,6 +55,7 @@ public class ArcherBattleState : EnemyState
             if (stateTimer < 0 || Vector2.Distance(player.transform.position, enemyArcher.transform.position) > 10)
             {
                 stateMachine.ChangeState(enemyArcher.idleState);
+                return;
             }
         }
 

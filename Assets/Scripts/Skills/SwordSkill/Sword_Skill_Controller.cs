@@ -126,7 +126,7 @@ public class Sword_Skill_Controller : MonoBehaviour
 
     private void BouncingLogic()
     {
-        enemyTarget.RemoveAll(t => !t);
+        enemyTarget.RemoveAll(t => !t || !t.gameObject.activeInHierarchy || t.GetComponent<EnemyStats>().isDead);
         if (enemyTarget.Count == 0) { ReturnSword(); return; }
         if (targetIndex >= enemyTarget.Count) targetIndex = 0;
         transform.position = Vector2.MoveTowards(transform.position
@@ -136,7 +136,7 @@ public class Sword_Skill_Controller : MonoBehaviour
 
         if (Vector2.Distance(transform.position, enemyTarget[targetIndex].position) < .1f)
         {
-            SwordSkillDamage(enemyTarget[targetIndex].GetComponent<Enemy>());;
+            SwordSkillDamage(enemyTarget[targetIndex].GetComponent<Enemy>());
             targetIndex++;
             amountOfBounce--;
             if (amountOfBounce <= 0)
@@ -231,12 +231,14 @@ public class Sword_Skill_Controller : MonoBehaviour
     private void SwordSkillDamage(Enemy enemy)
     {
         EnemyStats enemyStats = enemy.GetComponent<EnemyStats>();
+        if (enemyStats.isDead) return;
         
         if (player.characterStats.GetComponent<IDamageDealer>() != null)
         {
             player.characterStats.DoDamage(enemyStats);
         }
 
+        if (enemyStats.isDead) return;
         if (player.skillManager.sword.timeStopUnlocked) {
             enemy.FreezeTimeFor(freezeTimeDuration);
         }

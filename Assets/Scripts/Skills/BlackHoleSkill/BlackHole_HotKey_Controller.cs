@@ -22,10 +22,11 @@ public class BlackHole_HotKey_Controller : MonoBehaviour
     
     private void Update()
     {
-        if (Input.GetKeyDown(myHotKey))
+        if (Time.timeScale > 0 && enemy && Input.GetKeyDown(myHotKey))
         {
             blackHoleSkillController.AddEnemyToList(this.enemy);
 
+            enabled = false;
             myText.color = Color.clear;
             mySpriteRenderer.color = Color.clear;
         }

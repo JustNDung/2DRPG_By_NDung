@@ -4,12 +4,32 @@ using UnityEngine;
 
 public class Player : Entity
 {
-    private float jumpUntil = -1;
+    private float jumpUntil = -1, ledgeUntil = -1, attackUntil = -1;
+    public void LeftLedge() => ledgeUntil = Time.time + .095f;
+    public bool JumpFromLedge() => Time.time <= ledgeUntil && ConsumeJump();
+    public bool ConsumeAttack()
+    {
+        if (Time.time > attackUntil) return false;
+        attackUntil = -1;
+        return true;
+    }
+
+    public void SteerInAir(float direction)
+    {
+        float speed = Mathf.MoveTowards(rb.linearVelocity.x, direction * moveSpeed, 65 * Time.deltaTime);
+        SetVelocity(speed, rb.linearVelocity.y);
+    }
+
+    public override bool IsWallDetected()
+    {
+        var hit = Physics2D.Raycast(wallCheck.position, Vector2.right * facingDirection, wallCheckDistance, whatIsGround);
+        return hit && !hit.collider.usedByEffector;
+    }
 
     public bool ConsumeJump()
     {
         if (Time.time > jumpUntil) return false;
-        jumpUntil = -1;
+        jumpUntil = ledgeUntil = -1;
         return true;
     }
     public GameObject sword; 
@@ -103,6 +123,10 @@ public class Player : Entity
         }
         
         base.Update();
+        if (characterStats.isDead) { SetZeroVelocity(); return; }
+        if (Input.GetMouseButtonDown(0) && (stateMachine.currentState is PlayerGroundedState ||
+            stateMachine.currentState == primaryAttackState || stateMachine.currentState == airState))
+            attackUntil = Time.time + .24f;
         if (Input.GetKeyDown(KeyCode.Space) && (stateMachine.currentState == airState ||
             stateMachine.currentState is PlayerGroundedState)) jumpUntil = Time.time + .12f;
         stateMachine.currentState.Update();
@@ -144,7 +168,8 @@ public class Player : Entity
 
     public void CatchSword()
     {
-        stateMachine.ChangeState(catchSwordState);
+        if (!characterStats.isDead && stateMachine.currentState != blackHoleState)
+            stateMachine.ChangeState(catchSwordState);
         Destroy(sword);
     }
     public IEnumerator BusyFor(float duration) {
@@ -154,7 +179,8 @@ public class Player : Entity
     }
     public void AnimationTrigger() => stateMachine.currentState.AnimationFinishTrigger();
     private void CheckForDashInput() {
-        if (IsWallDetected()) {
+        if (stateMachine.currentState == blackHoleState || stateMachine.currentState == aimSwordState ||
+            (IsWallDetected() && Input.GetAxisRaw("Horizontal") * facingDirection >= 0)) {
             return;
         }
 

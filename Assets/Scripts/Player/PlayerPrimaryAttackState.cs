@@ -16,7 +16,7 @@ public class PlayerPrimaryAttackState : PlayerState
     {
         base.Enter();
         // AudioManager.instance.PlaySFX(2);
-        xInput = 0;
+        xInput = Input.GetAxisRaw("Horizontal");
         if (comboCounter > 2 || Time.time > lastTimeAttacked + comboWindow) {
             comboCounter = 0;
         }
@@ -38,7 +38,7 @@ public class PlayerPrimaryAttackState : PlayerState
             player.SetZeroVelocity();
         }
 
-        if (triggeredCalled) {
+        if (triggeredCalled || stateTimer < -1.6f) {
             stateMachine.ChangeState(player.idleState);
         }
     }
@@ -46,7 +46,7 @@ public class PlayerPrimaryAttackState : PlayerState
     public override void Exit()
     {
         base.Exit();
-        player.StartCoroutine("BusyFor", 0.2f);
+        player.StartCoroutine(player.BusyFor(.055f));
         comboCounter++;
         lastTimeAttacked = Time.time;
     }

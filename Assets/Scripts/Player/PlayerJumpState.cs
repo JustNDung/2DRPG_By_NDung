@@ -22,9 +22,9 @@ public class PlayerJumpState : PlayerState
     {
         base.Update();
 
-        if (player.IsWallDetected()) {
-            stateMachine.ChangeState(player.wallSlideState);    
-        }
+        player.SteerInAir(xInput);
+        if (Input.GetKeyUp(KeyCode.Space) && rb.linearVelocity.y > player.jumpForce * .55f)
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, player.jumpForce * .55f);
 
         if (rb.linearVelocity.y < 0f) {
             stateMachine.ChangeState(player.airState);

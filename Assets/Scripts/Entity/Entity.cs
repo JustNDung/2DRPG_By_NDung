@@ -61,7 +61,7 @@ public class Entity : MonoBehaviour
 
     public virtual void DamageImpact()
     {
-        StartCoroutine(HitKnockback());
+        if (!isKnocked) StartCoroutine(HitKnockback());
     }
 
     public virtual void SetupKnockbackDir(Transform damageDirection) {
@@ -128,7 +128,7 @@ public class Entity : MonoBehaviour
     }
 
     public virtual void FlipController(float x) {
-        if (x >= 0 && !facingRight) {
+        if (x > 0 && !facingRight) {
             Flip();
         } else if (x < 0 && facingRight) {
             Flip();

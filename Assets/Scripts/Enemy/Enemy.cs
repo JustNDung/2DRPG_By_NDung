@@ -24,6 +24,8 @@ public class Enemy : Entity
     public float idleTime = 2f;
     public float battleTime = 7f;
     private float defaultMoveSpeed;
+    private float slowFactor = 1;
+    private int freezes;
     
     [Header("Attack info")]
 
@@ -50,22 +52,23 @@ public class Enemy : Entity
     protected override void Update()
     {
         base.Update();
+        if (Time.timeScale == 0 || (freezes > 0 && !characterStats.isDead)) return;
         stateMachine.currentState.Update();   
     }
     
     public override void SlowEntityBy(float slowPercentage, float duration)
     {
         base.SlowEntityBy(slowPercentage, duration);
-        moveSpeed = moveSpeed * (1 - slowPercentage);
-        anim.speed = anim.speed * (1 - slowPercentage);
-        
-        Invoke("ReturnDefaultSpeed", duration);
+        slowFactor = Mathf.Clamp01(1 - slowPercentage);
+        ApplySpeed();
+        CancelInvoke(nameof(ReturnDefaultSpeed));
+        Invoke(nameof(ReturnDefaultSpeed), duration);
     }
     
     protected override void ReturnDefaultSpeed()
     {
-        base.ReturnDefaultSpeed();
-        moveSpeed = defaultMoveSpeed;
+        slowFactor = 1;
+        ApplySpeed();
     }
 
     public virtual void AssignLastAnimName(string animBoolName)
@@ -75,16 +78,24 @@ public class Enemy : Entity
 
     public virtual void FreezeTime(bool timeFrozen)
     {
-        if (timeFrozen)
-        {
-            moveSpeed = 0;
-            anim.speed = 0;
-        }
-        else
-        {
-            moveSpeed = defaultMoveSpeed;
-            anim.speed = 1;
-        }
+        freezes = Mathf.Max(0, freezes + (timeFrozen ? 1 : -1));
+        if (timeFrozen) SetZeroVelocity();
+        ApplySpeed();
+    }
+
+    private void ApplySpeed()
+    {
+        float speed = freezes > 0 ? 0 : slowFactor;
+        moveSpeed = defaultMoveSpeed * speed;
+        anim.speed = speed;
+    }
+
+    public override void Die()
+    {
+        freezes = 0;
+        anim.speed = 1;
+        if (counterImage) CloseCounterAttackWindow();
+        base.Die();
     }
 
     public virtual void FreezeTimeFor(float duration) => StartCoroutine(FreezeTimeCoroutine(duration));
@@ -124,7 +135,7 @@ public class Enemy : Entity
     }
 
     public virtual RaycastHit2D IsPlayerDetected() 
-    => Physics2D.Raycast(wallCheck.position, Vector2.right * facingDirection, 50, whatIsPlayer);
+    => Physics2D.Raycast(wallCheck.position, Vector2.right * facingDirection, Mathf.Max(attackDistance, 12), whatIsPlayer);
 
     protected override void OnDrawGizmos()
     {

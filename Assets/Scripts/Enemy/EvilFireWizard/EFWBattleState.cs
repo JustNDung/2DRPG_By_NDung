@@ -25,6 +25,7 @@ public class EFWBattleState : EnemyState
         if (player.TryGetComponent(out PlayerStats playerStats)) {
             if (playerStats.isDead) {
                 stateMachine.ChangeState(enemyEFW.idleState);
+                return;
             }
         }
 
@@ -33,11 +34,13 @@ public class EFWBattleState : EnemyState
                 stateTimer = enemyEFW.battleTime;
                 if (CanAttack()) {
                     stateMachine.ChangeState(enemyEFW.attackState);
+                    return;
                 }
             }
         } else {
             if (stateTimer < 0 || Vector2.Distance(player.transform.position, enemyEFW.transform.position) > 10) {
                 stateMachine.ChangeState(enemyEFW.idleState);
+                return;
             }
         }
         moveDir = player.position.x > enemyEFW.transform.position.x ? 1 : -1;

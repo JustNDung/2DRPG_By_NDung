@@ -55,10 +55,7 @@ public class BlackHole_Skill : Skill
 
     public bool BlackHoleFinshed()
     {
-        if (!blackHoleSkillController)
-        {
-            return false;
-        }
+        if (!blackHoleSkillController) return true;
         
         if (blackHoleSkillController.playerCanExitState)
         {

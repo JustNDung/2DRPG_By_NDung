@@ -93,20 +93,20 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
 
     public virtual void DoDamage(CharacterStats target)
     {
-        if (target.isDead || CanAvoidAttack(target))
+        if (!target || target.isDead || target.isInvincible || CanAvoidAttack(target))
         {
             return; 
         }
 
-        if (target.isInvincible) return;
-
         target.GetComponent<Entity>().SetupKnockbackDir(transform);
 
-        DoPhysicalDamage(target);
-        DoMagicalDamage(target);
+        // Treat a weapon strike as a single impact, including its magic component.
+        float damage = PhysicalDamage(target) + CalculateTotalMagicalDamage(target);
+        if (ailmentApplier) ailmentApplier.ApplyTo(target.gameObject);
+        target.TakeDamage(damage);
     }
 
-    private void DoPhysicalDamage(CharacterStats target) {
+    private float PhysicalDamage(CharacterStats target) {
 
         float totalPhysicalDamage = physicalDamage.GetValue() + strength.GetValue();
         
@@ -122,7 +122,7 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
 
         target.GetComponent<EntityFX>().CreateHitFX(target.transform, criticalStrike);
 
-        target.TakeDamage(totalPhysicalDamage);
+        return totalPhysicalDamage;
     }
     
     protected virtual void Die()
@@ -134,6 +134,7 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
     #region Magical Damage and Ailments
     public virtual void DoMagicalDamage(CharacterStats target)
     {
+        if (!target || target.isDead || target.isInvincible) return;
         float totalMagicalDamage = CalculateTotalMagicalDamage(target);
         if (ailmentApplier) ailmentApplier.ApplyTo(target.gameObject);
         target.TakeDamage(totalMagicalDamage);
@@ -153,7 +154,7 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
 
     public virtual void TakeDamage(float damage)
     {
-        if (isDead || isInvincible) return;
+        if (isDead || isInvincible || damage <= 0) return;
         DecreaseHealthBy(damage);
         
         GetComponent<Entity>().DamageImpact();
@@ -219,19 +220,15 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
         }
 
         if (damage > 0) {
-            entityFX.CreatePopUpText(damage.ToString()); 
+            entityFX.CreatePopUpText(Mathf.CeilToInt(damage).ToString());
         }
-        currentHp -= damage;
-        
-        if (onHealthChanged != null)
-        {
-            onHealthChanged();
-        }
+        currentHp = Mathf.Max(0, currentHp - damage);
         // giảm máu chir là giảm máu đơn thuaanf thôi chứ ko apply effect.
     }
 
     public virtual void IncreaseHealthBy(float amount)
     {
+        if (isDead) return;
         currentHp += amount;
 
         if (currentHp > GetMaxHp()) {
@@ -246,14 +243,14 @@ public class CharacterStats : MonoBehaviour, IDamageable, IDamageDealer
     protected float CalculateTotalDamageWithCritical(float damage)
     {
         float totalCritPower = (critPower.GetValue() + strength.GetValue()) * .01f; 
-        float totalDamage = damage * totalCritPower;
+        float totalDamage = damage * Mathf.Max(1.25f, totalCritPower);
 
         return totalDamage;
     }
     
     protected float CalculateTotalDamageWithArmor(CharacterStats target, float totalDamage)
     {
-        if (status && status.HasAilment(AilmentType.Chill))
+        if (target.status && target.status.HasAilment(AilmentType.Chill))
         {
             totalDamage -= target.armor.GetValue() * armorReductionWhenChilled;
         }

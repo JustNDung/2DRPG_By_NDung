@@ -13,6 +13,7 @@ public class BlackHole_Skill_Controller : MonoBehaviour
     private float shrinkSpeed;
     private float blackHoleTimer;
     
+    private readonly HashSet<Enemy> held = new HashSet<Enemy>();
     private bool canGrow = true;
     private bool canShrink;
     private bool playerCanDisappear = true;
@@ -46,6 +47,7 @@ public class BlackHole_Skill_Controller : MonoBehaviour
     }
     private void Update()
     {
+        if (Time.timeScale == 0) return;
         cloneAttackTimer -= Time.deltaTime;
         blackHoleTimer -= Time.deltaTime;
         
@@ -91,7 +93,7 @@ public class BlackHole_Skill_Controller : MonoBehaviour
 
     private void ReleaseCloneAttack()
     {
-        if (targets.Count <= 0)
+        if (cloneAttackRelease || canShrink || targets.Count <= 0)
         {
             return;
         }
@@ -110,7 +112,7 @@ public class BlackHole_Skill_Controller : MonoBehaviour
     {
         if (cloneAttackTimer < 0 && cloneAttackRelease && amountOfAttacks > 0)
         {
-            targets.RemoveAll(t => !t);
+            targets.RemoveAll(t => !t || t.GetComponent<EnemyStats>().isDead);
             if (targets.Count == 0) { FinishBlackHoleAbility(); return; }
             cloneAttackTimer = cloneAttackCooldown;
             int randomIndex = Random.Range(0, targets.Count);
@@ -160,11 +162,12 @@ public class BlackHole_Skill_Controller : MonoBehaviour
         {
             Destroy(hotkeys[i]);
         }
+        hotkeys.Clear();
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.TryGetComponent(out Enemy enemy))
+        if (!canShrink && other.TryGetComponent(out Enemy enemy) && held.Add(enemy))
         {
             enemy.FreezeTime(true);
             CreateHotKey(other);
@@ -173,10 +176,16 @@ public class BlackHole_Skill_Controller : MonoBehaviour
     
     private void OnTriggerExit2D(Collider2D other)
     {
-        if (other.TryGetComponent(out Enemy enemy))
+        if (other.TryGetComponent(out Enemy enemy) && held.Remove(enemy))
         {
             enemy.FreezeTime(false);
         }
+    }
+
+    private void OnDestroy()
+    {
+        foreach (var enemy in held) if (enemy) enemy.FreezeTime(false);
+        DestroyHotKeys();
     }
 
     private void CreateHotKey(Collider2D other)

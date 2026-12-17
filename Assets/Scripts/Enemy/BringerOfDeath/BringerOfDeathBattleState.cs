@@ -25,6 +25,7 @@ public class BringerOfDeathBattleState : EnemyState
         if (player.TryGetComponent(out PlayerStats playerStats)) {
             if (playerStats.isDead) {
                 stateMachine.ChangeState(enemyBOD.idleState);
+                return;
             }
         }
 
@@ -33,8 +34,10 @@ public class BringerOfDeathBattleState : EnemyState
                 stateTimer = enemyBOD.battleTime;
                 if (CanAttack()) {
                     stateMachine.ChangeState(enemyBOD.attackState);
+                    return;
                 } else {
                     stateMachine.ChangeState(enemyBOD.idleState);
+                    return;
                 }
             }
         }

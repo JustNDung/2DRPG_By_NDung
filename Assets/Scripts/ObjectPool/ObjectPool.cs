@@ -32,18 +32,7 @@ public class ObjectPool
 
     public GameObject GetAndReturnAfter(float? lifeTime = null)
     {
-        if (pool.Count == 0)
-        {
-            CreateNewObject();
-        }
-
-        GameObject obj = pool.Dequeue();
-        if (obj == null)
-        {
-            obj = CreateNewObject();
-        }
-        
-        obj.SetActive(true);
+        GameObject obj = Take();
 
         // Kiểm soát thời gian tồn tại
         float timeToLive = lifeTime ?? defaultLifeTime;
@@ -55,19 +44,17 @@ public class ObjectPool
         return obj;
     }
 
-    public GameObject Get() {
-        if (pool.Count == 0)
-        {
-            CreateNewObject();
-        }
-
-        GameObject obj = pool.Dequeue();
-        if (obj == null)
-        {
-            obj = CreateNewObject();
-        }
-        
+    private GameObject Take()
+    {
+        while (pool.Count > 0 && !pool.Peek()) pool.Dequeue();
+        if (pool.Count == 0) CreateNewObject();
+        var obj = pool.Dequeue();
         obj.SetActive(true);
+        return obj;
+    }
+
+    public GameObject Get() {
+        GameObject obj = Take();
         return obj;
     }
 

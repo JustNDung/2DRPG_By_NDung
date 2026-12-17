@@ -20,7 +20,8 @@ public class PlayerAirState : PlayerState
     public override void Update()
     {
         base.Update();
-        if (player.IsGroundedDetected()) {
+        if (player.JumpFromLedge()) { stateMachine.ChangeState(player.jumpState); return; }
+        if (player.IsGroundedDetected() && rb.linearVelocity.y <= 0) {
             stateMachine.ChangeState(player.idleState);
             return;
         }
@@ -28,8 +29,6 @@ public class PlayerAirState : PlayerState
             stateMachine.ChangeState(player.wallSlideState);
             return;
         }
-        if (xInput != 0) {
-            player.SetVelocity(player.moveSpeed * .8f * xInput, rb.linearVelocity.y); 
-        }
+        player.SteerInAir(xInput);
     }
 }

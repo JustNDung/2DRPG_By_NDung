@@ -30,6 +30,7 @@ public class ShadyBattleState : EnemyState
         if (player.TryGetComponent(out PlayerStats playerStats)) {
             if (playerStats.isDead) {
                 stateMachine.ChangeState(enemyShady.idleState);
+                return;
             }
         }
 
@@ -42,6 +43,7 @@ public class ShadyBattleState : EnemyState
         } else {
             if (stateTimer < 0 || Vector2.Distance(player.transform.position, enemyShady.transform.position) > 10) {
                 stateMachine.ChangeState(enemyShady.idleState);
+                return;
             }
         }
         moveDir = player.position.x > enemyShady.transform.position.x ? 1 : -1;

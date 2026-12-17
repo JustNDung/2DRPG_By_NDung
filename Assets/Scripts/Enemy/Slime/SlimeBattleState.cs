@@ -25,6 +25,7 @@ public class SlimeBattleState : EnemyState
         if (player.TryGetComponent(out PlayerStats playerStats)) {
             if (playerStats.isDead) {
                 stateMachine.ChangeState(enemySlime.idleState);
+                return;
             }
         }
 
@@ -33,11 +34,13 @@ public class SlimeBattleState : EnemyState
                 stateTimer = enemySlime.battleTime;
                 if (CanAttack()) {
                     stateMachine.ChangeState(enemySlime.attackState);
+                    return;
                 }
             }
         } else {
             if (stateTimer < 0 || Vector2.Distance(player.transform.position, enemySlime.transform.position) > 10) {
                 stateMachine.ChangeState(enemySlime.idleState);
+                return;
             }
         }
         moveDir = player.position.x > enemySlime.transform.position.x ? 1 : -1;

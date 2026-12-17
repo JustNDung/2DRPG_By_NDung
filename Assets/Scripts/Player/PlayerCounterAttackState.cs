@@ -53,7 +53,7 @@ public class PlayerCounterAttackState : PlayerState
 
     private void SuccessfulCounterAttack()
     {
-        stateTimer = 10; // any value bigger than 1
+        stateTimer = .8f;
         player.anim.SetBool("SuccessfulCounterAttack", true);
     }
 

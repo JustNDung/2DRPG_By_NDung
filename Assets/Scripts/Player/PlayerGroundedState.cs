@@ -17,6 +17,7 @@ public class PlayerGroundedState : PlayerState
         base.Update();
 
         if (!player.IsGroundedDetected()) {
+            player.LeftLedge();
             stateMachine.ChangeState(player.airState);
             return;
         }
@@ -48,7 +49,7 @@ public class PlayerGroundedState : PlayerState
             return;
         }
 
-        if (Input.GetKeyDown(KeyCode.Mouse0)) {
+        if (player.ConsumeAttack()) {
             stateMachine.ChangeState(player.primaryAttackState);
         }
     }

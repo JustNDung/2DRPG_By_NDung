@@ -23,18 +23,20 @@ public class PlayerWallSlideState : PlayerState
 
         if (xInput != 0) {
             if (player.facingDirection != xInput) {
-                stateMachine.ChangeState(player.idleState);
+                stateMachine.ChangeState(player.IsGroundedDetected() ? player.idleState : player.airState);
+                return;
             }
         }
 
         if (player.IsGroundedDetected() || !player.IsWallDetected()) {
-            stateMachine.ChangeState(player.idleState);
+            stateMachine.ChangeState(player.IsGroundedDetected() ? player.idleState : player.airState);
+            return;
         }
 
         if (yInput < 0) {
             rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
         } else {
-            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y * 0.7f);
+            rb.linearVelocity = new Vector2(0, Mathf.Max(-3f, rb.linearVelocity.y));
         }
     }
 

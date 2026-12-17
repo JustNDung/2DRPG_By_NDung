@@ -25,6 +25,7 @@ public class LizardBattleState : EnemyState
         if (player.TryGetComponent(out PlayerStats playerStats)) {
             if (playerStats.isDead) {
                 stateMachine.ChangeState(enemyLizard.moveState);
+                return;
             }
         }
 
@@ -33,11 +34,13 @@ public class LizardBattleState : EnemyState
                 stateTimer = enemyLizard.battleTime;
                 if (CanAttack()) {
                     stateMachine.ChangeState(enemyLizard.attackState);
+                    return;
                 }
             }
         } else {
             if (stateTimer < 0 || Vector2.Distance(player.transform.position, enemyLizard.transform.position) > 10) {
                 stateMachine.ChangeState(enemyLizard.moveState);
+                return;
             }
         }
         moveDir = player.position.x > enemyLizard.transform.position.x ? 1 : -1;

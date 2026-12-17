@@ -23,9 +23,11 @@ public class PlayerDashState : PlayerState
         player.SetVelocity(player.dashSpeed * player.dashDir, 0);
         if (!player.IsGroundedDetected() && player.IsWallDetected()) {
             stateMachine.ChangeState(player.wallSlideState);
+            return;
         }
         if (stateTimer < 0) {
-            stateMachine.ChangeState(player.idleState);
+            stateMachine.ChangeState(player.IsGroundedDetected() ? player.idleState : player.airState);
+            return;
         }   
 
         player.playerFX.CreateAfterImage();

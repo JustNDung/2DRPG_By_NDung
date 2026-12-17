@@ -25,21 +25,25 @@ public class EDWBattleState : EnemyState
         if (player.TryGetComponent(out PlayerStats playerStats)) {
             if (playerStats.isDead) {
                 stateMachine.ChangeState(enemyEDW.idleState);
+                return;
             }
         }
 
-        if (NormalAttack() && Vector2.Distance(player.transform.position, enemyEDW.transform.position) < enemyEDW.attackDistance) {
+        if (Vector2.Distance(player.position, enemyEDW.transform.position) < enemyEDW.attackDistance && NormalAttack()) {
             stateMachine.ChangeState(enemyEDW.attackState);
+            return;
         }
 
         if (enemyEDW.IsPlayerDetected()) {
             if (SpecialAttack()) {
                     
                 stateMachine.ChangeState(enemyEDW.jumpState);
+                return;
             } 
         } else {
             if (stateTimer < 0 || Vector2.Distance(player.transform.position, enemyEDW.transform.position) > 10) {
                 stateMachine.ChangeState(enemyEDW.idleState);
+                return;
             }
         }
         moveDir = player.position.x > enemyEDW.transform.position.x ? 1 : -1;

@@ -38,6 +38,7 @@ public class StatusHandler : MonoBehaviour
 
     private void Update()
     {
+        if (activeAilments.Count == 0 || Time.timeScale == 0) return;
         var keys = new List<AilmentType>(activeAilments.Keys);
 
         foreach (var key in keys)

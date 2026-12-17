@@ -10,6 +10,7 @@ public class PlayerAnimationTriggers : MonoBehaviour
 
     private void AttackTrigger()
     {
+        if (player.stateMachine.currentState != player.primaryAttackState || player.characterStats.isDead) return;
         AudioManager.instance.PlaySFX(sfxIndex, null);
         Collider2D[] detectedObjects =
             Physics2D.OverlapCircleAll(player.attackCheck.position, player.attackCheckRadius);
@@ -39,6 +40,6 @@ public class PlayerAnimationTriggers : MonoBehaviour
 
     private void ThrowSword()
     {
-        SkillManager.instance.sword.CreateSword(); 
+        if (!player.sword && !player.characterStats.isDead) SkillManager.instance.sword.CreateSword();
     }
 }

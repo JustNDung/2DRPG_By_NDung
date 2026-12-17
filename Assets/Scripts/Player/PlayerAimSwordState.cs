@@ -17,16 +17,17 @@ public class PlayerAimSwordState : PlayerState
     {
         base.Update();
         player.SetZeroVelocity();
-        if (Input.GetKeyUp(KeyCode.Mouse1))
+        Flip();
+        if (!Input.GetKey(KeyCode.Mouse1))
         {
             stateMachine.ChangeState(player.idleState);
         }
-        Flip();
     }
 
     public override void Exit()
     {
         base.Exit();
+        player.skillManager.sword.DotsActive(false);
         player.StartCoroutine("BusyFor", .2f);
     }
 

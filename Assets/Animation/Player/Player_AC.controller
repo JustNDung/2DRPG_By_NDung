@@ -692,7 +692,7 @@ AnimatorState:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: playerAttack1
-  m_Speed: 1
+  m_Speed: 1.32
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 586302043118148896}
@@ -836,7 +836,7 @@ AnimatorState:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: playerAttack2
-  m_Speed: 1
+  m_Speed: 1.12
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 6050251001480014648}
@@ -1165,7 +1165,7 @@ AnimatorState:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: playerAttack3
-  m_Speed: 1
+  m_Speed: 1.2
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 4343844443885917874}

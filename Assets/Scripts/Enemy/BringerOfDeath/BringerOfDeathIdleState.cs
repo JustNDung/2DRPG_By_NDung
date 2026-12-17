@@ -18,9 +18,7 @@ public class BringerOfDeathIdleState : EnemyState
     {
         base.Update();
 
-        if (Input.GetKeyDown(KeyCode.V)) {
-            stateMachine.ChangeState(enemyBOD.teleportState);
-        }
+
 
         if (stateTimer < 0 && enemyBOD.bostFightBegun) {
             stateMachine.ChangeState(enemyBOD.battleState);

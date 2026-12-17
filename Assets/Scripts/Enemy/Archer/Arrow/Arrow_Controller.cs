@@ -20,7 +20,10 @@ public class Arrow_Controller : MonoBehaviour
 
     public void SetupArrow(Transform arrowPosition, CharacterStats characterStats, float speed, int direction) {
 
-        transform.position = arrowPosition.position;
+        transform.SetParent(null);
+        transform.SetPositionAndRotation(arrowPosition.position, Quaternion.Euler(0, direction < 0 ? 180 : 0, 0));
+        flipped = false;
+        GetComponentInChildren<ParticleSystem>()?.Play();
         this.characterStats = characterStats;
         this.direction = direction;
 
@@ -30,8 +33,15 @@ public class Arrow_Controller : MonoBehaviour
         arrowCollider.enabled = true;
         rb.bodyType = RigidbodyType2D.Dynamic;
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+        rb.linearVelocity = new Vector2(speed * direction, 0);
         canMove = true;
+        Invoke(nameof(Expire), 7);
 
+    }
+
+    private void Expire()
+    {
+        if (canMove) PoolManager.Instance.Return("ArrowPool", gameObject, 0);
     }
 
     private void Update()
@@ -43,11 +53,12 @@ public class Arrow_Controller : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        if (!canMove) return;
         if (collision.gameObject.layer == LayerMask.NameToLayer(targetLayerName))
         {
-            if (characterStats.GetComponent<IDamageDealer>() != null)
+            if (characterStats && collision.TryGetComponent(out CharacterStats target))
             {
-                characterStats.DoDamage(collision.gameObject.GetComponent<CharacterStats>());
+                characterStats.DoDamage(target);
             }
             StuckInto(collision);
         }
@@ -59,7 +70,8 @@ public class Arrow_Controller : MonoBehaviour
 
     private void StuckInto(Collider2D collision)
     {
-        GetComponentInChildren<ParticleSystem>().Stop();
+        CancelInvoke(nameof(Expire));
+        GetComponentInChildren<ParticleSystem>()?.Stop();
         arrowCollider.enabled = false;
 
         canMove = false;
